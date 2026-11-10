@@ -179,6 +179,8 @@ function draw() {
   if (loaded) {
     forces = analyzeForces(truss, loadN, loadPos);
     // 變形：用求解器內力估算出的節點位移畫變形形狀（放大 DEFL_SCALE 倍才看得出來）
+    // 先記下原位，支承的地面要畫在原位（滾支承的節點會沿地面滑動，地面本身不動）
+    truss.nodes.forEach(n => { n.x0 = n.x; n.y0 = n.y; });
     truss.nodes.forEach((n, k) => {
       n.x += forces.disp[k].dx * DEFL_SCALE * animProgress;
       n.y += forces.disp[k].dy * DEFL_SCALE * animProgress;
@@ -213,8 +215,11 @@ function draw() {
     ctx.fill();
   });
 
-  // 支承
-  truss.nodes.filter(n => n.fixed).forEach(n => {
+  // 支承：左端鉸支承（三角形＋地面斜線），右端滾支承（三角形坐在兩顆滾輪上、只擋垂直方向）
+  const sup = truss.nodes.filter(n => n.fixed);
+  sup.forEach((n, k) => {
+    const roller = k === sup.length - 1;
+    const gx = n.x0 ?? n.x, gy = (n.y0 ?? n.y) + (roller ? 22 : 14); // 地面在原位
     ctx.fillStyle = '#fbbf24';
     ctx.beginPath();
     ctx.moveTo(n.x - 12, n.y + 14);
@@ -223,10 +228,22 @@ function draw() {
     ctx.closePath();
     ctx.fill();
     ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 1.5;
+    if (roller) {
+      [-6, 6].forEach(dx => {
+        ctx.beginPath();
+        ctx.arc(n.x + dx, n.y + 18, 4, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+    }
+    ctx.beginPath();
+    ctx.moveTo(gx - 16, gy);
+    ctx.lineTo(gx + 16, gy);
+    ctx.stroke();
     for (let i = 0; i < 5; i++) {
       ctx.beginPath();
-      ctx.moveTo(n.x - 12 + i * 6, n.y + 16);
-      ctx.lineTo(n.x - 8 + i * 6, n.y + 22);
+      ctx.moveTo(gx - 12 + i * 6, gy + 2);
+      ctx.lineTo(gx - 16 + i * 6, gy + 8);
       ctx.stroke();
     }
   });
