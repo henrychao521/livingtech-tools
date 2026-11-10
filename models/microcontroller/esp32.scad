@@ -1,57 +1,36 @@
-// ESP32 DevKit — 窄型開發板 + WiFi/藍牙天線
-$fn = 32;
+// ESP32-DevKitC V4 — 依官方尺寸（與網頁 3D 模型 models/tool-glb/esp32.py 同一份數據）
+// 2026-11 重畫：原本深藍板、排針朝上像柵欄。
+// 板 54.4 × 27.9 mm：Espressif ESP32-DevKitC V4 Getting Started Guide（Board Dimensions）；
+// J2／J3 各 19 腳、腳距 2.54、兩排相距 25.4 mm，排針朝下（插麵包板）；
+// ESP32-WROOM-32 模組 18 × 25.5 × 3.1 mm（屏蔽罩＋PCB 天線）：ESP32-WROOM-32 Datasheet。
+// 擺法：元件面朝上，天線端朝 +X、Micro-USB 朝 -X；原點在板子中心。
+$fn = 24;
+L = 54.4; W = 27.9; T = 1.6; P = 2.54; ROW = 25.4;
+BLK = [0.10, 0.10, 0.11]; MET = [0.78, 0.79, 0.81]; GOLD = [0.85, 0.68, 0.35];
 
-// PCB（深藍色窄長板）
-color([0.05, 0.12, 0.45])
-  translate([-14, -24, 0]) cube([28, 48, 1.5]);
-
-// ESP32 主模組（黑色金屬屏蔽罩）— 位在天線端
-color([0.18, 0.18, 0.20])
-  translate([-9, -20, 1.5]) cube([18, 14, 3]);
-// PCB 天線區（白色，模組尾端、略伸出板緣）
-color([0.88, 0.88, 0.90])
-  translate([-4, -25, 1.5]) cube([8, 6, 2]);
-
-// USB Micro-B 接頭（與天線相對的另一端）
-color([0.72, 0.72, 0.75])
-  translate([-4, 19, 1.5]) cube([8, 6, 5]);
-
-// EN（重置）按鈕 — USB 端左側
-color([0.50, 0.08, 0.08])
-  translate([-9, 14, 1.5]) cylinder(h = 4, r = 2.5);
-
-// BOOT 按鈕 — USB 端右側
-color([0.50, 0.08, 0.08])
-  translate([9, 14, 1.5]) cylinder(h = 4, r = 2.5);
-
-// CP2102 USB 轉串口晶片（靠 USB 端）
-color([0.15, 0.15, 0.18])
-  translate([-5, 4, 1.5]) cube([10, 8, 2]);
-
-// 電壓穩壓器（AMS1117，板中段）
-color([0.15, 0.15, 0.18])
-  translate([-5, -4, 1.5]) cube([8, 6, 4]);
-
-// 電容
-color([0.10, 0.50, 0.20]) {
-  translate([8, 0, 1.5]) cylinder(h = 6, r = 2);
-  translate([8, 8, 1.5]) cylinder(h = 4, r = 1.5);
+color(BLK) translate([-L / 2, -W / 2, 0]) cube([L, W, T]);
+// 排針：板下黑色塑膠座＋往下的鍍金腳，板面露出焊點
+for (s = [-1, 1]) {
+  color([0.05, 0.05, 0.05]) translate([-19 * P / 2, s * ROW / 2 - P / 2, -2.5]) cube([19 * P, P, 2.5]);
+  color(GOLD) for (i = [0:18]) {
+    translate([(i - 9) * P - 0.32, s * ROW / 2 - 0.32, -8.5]) cube([0.64, 0.64, 6]);
+    translate([(i - 9) * P, s * ROW / 2, T]) cylinder(h = 0.6, r = 0.75);
+  }
 }
-
-// 左側接頭（19 pin）
-color([0.12, 0.12, 0.14])
-  translate([-15, -23, 1.5]) cube([3, 46, 5]);
-color([0.82, 0.82, 0.85])
-  for (i = [0:18])
-    translate([-15, -22 + i*2.5, 6.5]) cylinder(h = 6, r = 0.6);
-
-// 右側接頭（19 pin）
-color([0.12, 0.12, 0.14])
-  translate([12, -23, 1.5]) cube([3, 46, 5]);
-color([0.82, 0.82, 0.85])
-  for (i = [0:18])
-    translate([14.5, -22 + i*2.5, 6.5]) cylinder(h = 6, r = 0.6);
-
-// 電源 LED（藍色）
-color([0.10, 0.30, 0.90])
-  translate([-9, 2, 1.5]) cylinder(h = 3, r = 1.2);
+// WROOM-32 模組：載板＋屏蔽罩＋蛇形天線
+MX = L / 2 - 25.5;
+color([0.12, 0.12, 0.14]) translate([MX, -9, T]) cube([25.5, 18, 0.8]);
+color(MET) translate([MX + 0.6, -8.3, T + 0.8]) cube([18, 16.6, 2.3]);
+color(GOLD) translate([MX + 19.6, 0, T + 0.8]) for (k = [0:5]) {
+  translate([0, -7 + k * 2.8, 0]) cube([4.3, 0.5, 0.05]);
+  if (k < 5) translate([(k % 2 == 0) ? 3.8 : 0, -7 + k * 2.8, 0]) cube([0.5, 2.8, 0.05]);
+}
+// Micro-USB（凸出板緣 1 mm）、EN／BOOT 按鍵
+color(MET) difference() { translate([-L / 2 - 1, -3.75, T]) cube([5, 7.5, 2.6]); translate([-L / 2 - 2, -3, T + 0.5]) cube([3, 6, 1.6]); }
+for (s = [-1, 1]) {
+  color(MET) translate([-L / 2 + 1.25, s * 7.8 - 3, T]) cube([3.5, 6, 1.6]);
+  color([0.42, 0.44, 0.47]) translate([-L / 2 + 2.2, s * 7.8 - 1.5, T + 1.6]) cube([1.6, 3, 0.5]);
+}
+// CP2102N、AMS1117、電源 LED
+color([0.06, 0.06, 0.07]) { translate([-14.5, -6, T]) cube([5, 5, 0.9]); translate([-14.75, 4.25, T]) cube([6.5, 3.5, 1.7]); }
+color([0.85, 0.12, 0.10]) translate([-5.3, 8.1, T]) cube([1.6, 0.8, 0.6]);

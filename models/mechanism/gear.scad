@@ -1,14 +1,18 @@
-// 齒輪組 Gear Pair — 兩個嚙合齒輪
+// 齒輪組 Gear Pair — 兩個嚙合的漸開線正齒輪
+// 2026-11 重畫：原本齒形是梯形、兩輪「齒根圓」相切，齒互相穿透。
+// 改成模數 2.4、壓力角 20° 的漸開線齒：大輪 24 齒（節圓 R28.8）、小輪 12 齒（節圓 R14.4），
+// 中心距＝兩節圓半徑和 43.2；小輪轉半齒（15°）讓齒對進大輪齒槽。齒數比 2:1。
 include <_common.scad>
 
-// 大齒輪（N1 = 24 齒，r = 28）
-translate([-22, 0, 0]) rotate([90, 0, 0])
-  color([0.08, 0.71, 0.65]) simple_gear(N = 24, r = 28, h = 4, thick = 8);
-
-// 小齒輪（N2 = 12 齒，r = 14；嚙合到大齒輪右側）
-// 兩齒輪節圓相切：圓心距 = r1 + r2 = 28 + 14 = 42
-// 偏轉半齒（12 齒一齒 30°，半齒 15°）讓齒對到大齒輪的齒槽。
-// 注意要先繞齒輪自己的軸（Z）轉，再 rotate([90,0,0]) 立起來；
-// 寫成 rotate([90,0,15]) 會變成繞世界 Z 軸轉，小齒輪整個歪掉、和大齒輪不共面
-translate([20, 0, 0]) rotate([90, 0, 0]) rotate([0, 0, 360/12/2])
-  color([0.86, 0.4, 0.2]) simple_gear(N = 12, r = 14, h = 4, thick = 8);
+M = 2.4; N1 = 24; N2 = 12; T = 8;
+R1 = M * N1 / 2; R2 = M * N2 / 2;
+X1 = -R1; X2 = R2;          // 兩節圓在原點相切（嚙合點）
+// 大輪（主動，減重孔 4 個）
+color(TEAL) translate([X1, 0, 0]) layer(0, T)
+  difference() { gear2d(N1, M, 4); for (a = [45:90:315]) rotate(a) translate([R1 * 0.55, 0]) circle(r = 5.5); }
+color(TEAL) translate([X1, 0, 0]) layer(0, T + 4) difference() { circle(r = 8); circle(r = 4); }
+// 小輪（從動）
+color(ORANGE) translate([X2, 0, 0]) layer(0, T) rotate(180 / N2) gear2d(N2, M, 3);
+color(ORANGE) translate([X2, 0, 0]) layer(0, T + 4) difference() { circle(r = 6); circle(r = 3); }
+// 軸
+color(PIN) { pin(X1, 0, -12, 12, 4); pin(X2, 0, -12, 12, 3); }

@@ -5,12 +5,16 @@ include <_common.scad>
 color([0.85, 0.92, 0.98, 0.8])
   difference() {
     cylinder(h = 80, r = 12);
-    translate([0, 0, 5]) cylinder(h = 78, r = 9.5);
+    translate([0, 0, -1]) cylinder(h = 79, r = 9.5);
   }
 
-// 筒底蓋
+// 筒尾指托（凸緣）：2026-11 修正——原本筒尾是實心底蓋，推桿從底蓋穿進去；
+// 實物筒尾是開口的，外面有一對指托，推桿從開口伸入
 color([0.7, 0.75, 0.80])
-  cylinder(h = 5, r = 12);
+  difference() {
+    hull() { translate([-20, 0, 0]) cylinder(h = 3, r = 6); translate([20, 0, 0]) cylinder(h = 3, r = 6); }
+    translate([0, 0, -1]) cylinder(h = 5, r = 9.5);
+  }
 
 // 前端出水口
 color([0.7, 0.75, 0.80])
@@ -31,6 +35,6 @@ color([0.15, 0.15, 0.15])
 color([0.75, 0.75, 0.78])
   translate([0, 0, -50]) cylinder(h = 78, r = 3);
 
-// 推桿手柄（T形）
+// 推桿末端圓形壓板（拇指推的地方）
 color([0.2, 0.2, 0.22])
-  translate([-18, -4, -52]) cube([36, 8, 5]);
+  translate([0, 0, -53]) cylinder(h = 3, r = 11);

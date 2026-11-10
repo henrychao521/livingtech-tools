@@ -1,80 +1,42 @@
-// Arduino UNO — PCB + 接頭 + 晶片
+// Arduino UNO R3 — 依官方尺寸（與網頁 3D 模型 models/tool-glb/microcontroller.py 同一份數據）
+// 2026-11 重畫：原本藍色板、公排針朝上，不像 UNO。
+// 外框 68.58 × 53.34 mm、板厚 1.6、4 個 Ø3.2 安裝孔：Arduino A000066 datasheet §5.4；
+// 排針（母座）沿 0.1 in 格點，上緣 10＋8 腳（D7/D8 之間 0.16 in 間隙）、下緣電源 8 腳＋類比 6 腳；
+// USB-B 母座凸出板緣 6.35 mm、DC 電源座、ATmega328P（DIP-28）裝在 IC 腳座上。
+// 擺法：元件面朝上，USB 與電源座朝 -X；原點在板子左下角。
 $fn = 32;
+IN = 25.4; T = 1.6;
+PCB = [0.00, 0.50, 0.55];
+BLK = [0.10, 0.10, 0.11];
+MET = [0.78, 0.79, 0.81];
 
-// PCB 板（藍色）
-color([0.05, 0.25, 0.65])
-  translate([-27, -35, 0]) cube([54, 70, 2]);
-
-// PCB 輪廓裁角（左下角）
-color([0.05, 0.25, 0.65])
-  translate([-27, 30, 0]) cube([10, 6, 2]);
-
-// 主晶片 ATmega328P（黑色 DIP）
-color([0.12, 0.12, 0.14])
-  translate([-6, -8, 2]) cube([12, 18, 4]);
-// 晶片接腳
-color([0.70, 0.70, 0.72])
-  for (i = [0:6])
-    translate([-8, -7 + i*2.5, 0]) cube([2, 1, 2]);
-color([0.70, 0.70, 0.72])
-  for (i = [0:6])
-    translate([6, -7 + i*2.5, 0]) cube([2, 1, 2]);
-
-// USB Type-B 接口（銀灰）
-color([0.75, 0.75, 0.78])
-  translate([-7, 28, 2]) cube([14, 12, 10]);
-color([0.60, 0.60, 0.65])
-  translate([-5, 38, 4]) cube([10, 4, 6]);
-
-// 電源 DC 插座（黑色圓筒）
-color([0.12, 0.12, 0.14])
-  translate([-24, 26, 2]) cylinder(h = 10, r = 6);
-
-// 電晶體（晶振）
-color([0.75, 0.76, 0.78])
-  translate([10, -4, 2]) cube([5, 8, 5]);
-
-// 數位 I/O 接頭（黑色排針，沿長邊、與 USB 邊垂直；D0–D13、GND、AREF 共 16 pin）
-color([0.12, 0.12, 0.14])
-  translate([21, -31, 2]) cube([5, 41, 6]);
-color([0.85, 0.85, 0.88])
-  for (i = [0:15])
-    translate([23.5, -29 + i*2.5, 7]) cylinder(h = 8, r = 1);
-
-// 電源接頭（另一長邊、靠 USB／DC 端；IOREF、RESET、3.3V、5V、GND、GND、Vin）
-color([0.12, 0.12, 0.14])
-  translate([-26, -2, 2]) cube([5, 20, 6]);
-color([0.85, 0.85, 0.88])
-  for (i = [0:7])
-    translate([-23.5, 0 + i*2.5, 7]) cylinder(h = 8, r = 1);
-
-// 類比輸入接頭（同一長邊、遠離 USB 端；A0–A5）
-color([0.12, 0.12, 0.14])
-  translate([-26, -31, 2]) cube([5, 16, 6]);
-color([0.85, 0.85, 0.88])
-  for (i = [0:5])
-    translate([-23.5, -29 + i*2.5, 7]) cylinder(h = 8, r = 1);
-
-// 電容（圓柱）
-color([0.10, 0.50, 0.20])
-  translate([16, 10, 2]) cylinder(h = 12, r = 4);
-color([0.10, 0.50, 0.20])
-  translate([16, -2, 2]) cylinder(h = 8, r = 3);
-
-// 電源 LED（紅）
-color([0.90, 0.10, 0.10])
-  translate([-16, 16, 2]) cylinder(h = 4, r = 1.5);
-
-// TX/RX LED（綠）
-color([0.10, 0.85, 0.20])
-  translate([-12, 16, 2]) cylinder(h = 4, r = 1.5);
-color([0.10, 0.85, 0.20])
-  translate([-8, 16, 2]) cylinder(h = 4, r = 1.5);
-
-// 重置按鈕
-color([0.82, 0.08, 0.08])
-  translate([-16, 4, 2]) cube([6, 6, 4]);
-
-// 電壓穩壓器
-color([0.15, 0.15, 0.18])
-  translate([18, 16, 2]) cube([8, 6, 6]);
+color(PCB) difference() {
+  linear_extrude(height = T) polygon([[0, 0], [66.04, 0], [68.58, 2.54], [68.58, 40.64], [66.04, 43.18], [66.04, 50.80], [63.5, 53.34], [0, 53.34]]);
+  for (p = [[0.55, 0.1], [0.6, 2.0], [2.6, 0.3], [2.6, 1.4]]) translate([p[0] * IN, p[1] * IN, -1]) cylinder(h = 5, d = 3.2);
+}
+// 母排針（黑色塑膠座，頂面一排方孔）
+module female(x0, y, n) {
+  color(BLK) difference() {
+    translate([x0 - 1.27, y - 1.27, T]) cube([n * 2.54, 2.54, 8.5]);
+    for (i = [0:n - 1]) translate([x0 + i * 2.54 - 0.5, y - 0.5, T + 6]) cube([1, 1, 4]);
+  }
+}
+female(0.84 * IN, 2.0 * IN, 10); female(1.90 * IN, 2.0 * IN, 8);
+female(0.90 * IN, 0.1 * IN, 8);  female(2.00 * IN, 0.1 * IN, 6);
+// USB-B 母座
+color(MET) difference() { translate([-6.35, 32.1, T]) cube([16, 12, 10.9]); translate([-7, 34.1, T + 1.8]) cube([5, 8, 7.2]); }
+// DC 電源座
+color(BLK) difference() { translate([-1.8, 3.1, T]) cube([13.7, 9, 11]); translate([-3, 7.62, T + 6.5]) rotate([0, 90, 0]) cylinder(h = 8, r = 3.2); }
+// ATmega328P DIP-28 ＋ 腳座
+color(BLK) translate([29, 10.4, T]) cube([36, 10.2, 3]);
+color([0.06, 0.06, 0.07]) translate([29.65, 11.8, T + 3]) cube([34.7, 7.4, 3.4]);
+color(MET) for (i = [0:13]) for (s = [-1, 1]) translate([47 - 6.5 * 2.54 + i * 2.54 - 0.25, 15.5 + s * 3.95 - 0.3, T + 3]) cube([0.5, 0.6, 2]);
+// 16 MHz 石英、重置鈕、ICSP、兩顆電解電容
+color(MET) hull() for (dx = [-3.3, 3.3]) translate([32 + dx, 30, T]) cylinder(h = 3.6, r = 2.3);
+color(MET) translate([3.5, 46, T]) cube([6, 6, 3.5]);
+color(BLK) translate([6.5, 49, T + 3.5]) cylinder(h = 1.5, r = 1.7);
+color(BLK) translate([61.5, 23.2, T]) cube([5.08, 7.62, 2.5]);
+color([0.85, 0.68, 0.35]) for (i = [0:1]) for (j = [0:2]) translate([62.7 + i * 2.54, 24.5 + j * 2.54, T + 2.5]) cylinder(h = 6, r = 0.35);
+color(MET) for (p = [[24, 9], [24, 16.5]]) translate([p[0], p[1], T]) cylinder(h = 5.4, r = 3.15);
+// LED（ON、L、TX、RX）
+color([0.1, 0.85, 0.3]) for (p = [[47.5, 31], [24, 44], [24, 40.5], [24, 38.5]]) translate([p[0] - 0.8, p[1] - 0.4, T]) cube([1.6, 0.8, 0.6]);

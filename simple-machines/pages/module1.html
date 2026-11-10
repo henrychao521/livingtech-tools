@@ -25,19 +25,19 @@
 
   <!-- TRIPO-3D --><section class="panel">
     <h3>🔭 寫實 3D 簡單機械(可旋轉) <span style="font-size:12px;font-weight:500;color:#64748b;margin-left:6px">點名稱切換 · 拖曳旋轉 · 滾輪縮放</span></h3>
-    <p class="muted" style="margin-bottom:12px">AI 生成的示意模型,從各角度認識簡單機械的外形。</p>
+    <p class="muted" style="margin-bottom:12px">重新建模的教室教具模型（build123d），從各角度看懂簡單機械的原理。</p>
     <div id="sm3d-tabs" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-      <button type="button" class="sm3d-btn" data-src="lever.glb">槓桿 Lever</button>
-      <button type="button" class="sm3d-btn" data-src="pulley.glb">滑輪 Pulley</button>
-      <button type="button" class="sm3d-btn" data-src="wheel-axle.glb">輪軸 Wheel &amp; Axle</button>
-      <button type="button" class="sm3d-btn" data-src="inclined-plane.glb">斜面 Inclined Plane</button>
-      <button type="button" class="sm3d-btn" data-src="wedge.glb">楔形 Wedge</button>
-      <button type="button" class="sm3d-btn" data-src="screw.glb">螺旋 Screw</button>
+      <button type="button" class="sm3d-btn" data-src="lever.glb?v=2">槓桿 Lever</button>
+      <button type="button" class="sm3d-btn" data-src="pulley.glb?v=2">滑輪 Pulley</button>
+      <button type="button" class="sm3d-btn" data-src="wheel-axle.glb?v=2">輪軸 Wheel &amp; Axle</button>
+      <button type="button" class="sm3d-btn" data-src="inclined-plane.glb?v=2">斜面 Inclined Plane</button>
+      <button type="button" class="sm3d-btn" data-src="wedge.glb?v=2">楔形 Wedge</button>
+      <button type="button" class="sm3d-btn" data-src="screw.glb?v=2">螺旋 Screw</button>
     </div>
     <div style="background:#1e293b;border-radius:14px;overflow:hidden">
-      <model-viewer id="sm3d-viewer" src="../assets/models/lever.glb" loading="eager" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="20deg" environment-image="neutral" shadow-intensity="1" style="width:100%;height:340px;--poster-color:#1e293b"></model-viewer>
+      <model-viewer id="sm3d-viewer" src="../assets/models/lever.glb?v=2" loading="eager" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="20deg" environment-image="neutral" shadow-intensity="1" style="width:100%;height:340px;--poster-color:#1e293b"></model-viewer>
     </div>
-    <p class="muted" style="margin-top:8px;font-size:13px">💡 AI 生成的概念示意模型,呈現各簡單機械的典型外形;精確機構與機械利益請以課本與下方說明為準。</p>
+    <p class="muted" style="margin-top:8px;font-size:13px">💡 教具模型：槓桿兩端砝碼依力臂比例平衡、螺旋是連續的梯形螺紋;精確機構與機械利益請以課本與下方說明為準。</p>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
     <script>
     (function(){

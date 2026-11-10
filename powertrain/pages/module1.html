@@ -18,17 +18,17 @@
   <div class="module-header"><div><span class="module-step">MODULE 01</span><h2>3 種動力來源 + 液壓傳動</h2><p class="muted">點擊每張卡認識動力原理與應用。前 3 種是動力來源（燃料電池先發電，再交給電動機產生動力）；液壓負責把動力傳過去。</p></div><div class="muted" id="prog">已認識 0 / 4 種</div></div>
   <!-- TRIPO-3D --><section class="panel">
     <h3>🔭 寫實 3D 動力系統(可旋轉) <span style="font-size:12px;font-weight:500;color:#64748b;margin-left:6px">點名稱切換 · 拖曳旋轉 · 滾輪縮放</span></h3>
-    <p class="muted" style="margin-bottom:12px">AI 生成的示意模型,從各角度認識各動力系統的外形。</p>
+    <p class="muted" style="margin-bottom:12px">依型錄與標準比例重新建模的教學模型（build123d），從各角度認識各動力系統的外形。</p>
     <div id="p3d-tabs" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-      <button type="button" class="p3d-btn" data-src="ice.glb">內燃機</button>
-      <button type="button" class="p3d-btn" data-src="motor.glb">電動機</button>
-      <button type="button" class="p3d-btn" data-src="fuelcell.glb">燃料電池</button>
-      <button type="button" class="p3d-btn" data-src="hydraulic.glb">液壓傳動</button>
+      <button type="button" class="p3d-btn" data-src="ice.glb?v=2">內燃機</button>
+      <button type="button" class="p3d-btn" data-src="motor.glb?v=2">電動機</button>
+      <button type="button" class="p3d-btn" data-src="fuelcell.glb?v=2">燃料電池</button>
+      <button type="button" class="p3d-btn" data-src="hydraulic.glb?v=2">液壓傳動</button>
     </div>
     <div style="background:#1e293b;border-radius:14px;overflow:hidden">
-      <model-viewer id="p3d-viewer" src="../assets/models/ice.glb" loading="eager" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="20deg" environment-image="neutral" shadow-intensity="1" style="width:100%;height:340px;--poster-color:#1e293b"></model-viewer>
+      <model-viewer id="p3d-viewer" src="../assets/models/ice.glb?v=2" loading="eager" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="20deg" environment-image="neutral" shadow-intensity="1" style="width:100%;height:340px;--poster-color:#1e293b"></model-viewer>
     </div>
-    <p class="muted" style="margin-top:8px;font-size:13px">💡 AI 生成的概念示意模型,呈現各動力系統的典型外形;實際結構與運作原理請以課本與下方說明為準。</p>
+    <p class="muted" style="margin-top:8px;font-size:13px">💡 教學模型：電動機切掉四分之一看得到定子線圈與轉子，液壓是帕斯卡原理兩缸教具、前半剖開看得到油路;實際結構與運作原理請以課本與下方說明為準。</p>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
     <script>
     (function(){

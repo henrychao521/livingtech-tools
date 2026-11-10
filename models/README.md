@@ -7,14 +7,17 @@
 
 | | 網頁上顯示的(`<tool>/assets/models/*.glb`) | 這裡的(`models/*/*.scad` + `.stl`) |
 |---|---|---|
-| 來源 | 13 件已改為 **build123d 參數化建模、依型錄／標準實際尺寸**(原始碼 `models/tool-glb/`,2026-10-28);其餘(能源、動力、簡單機械)仍是 Tripo AI 生成 | 手寫 OpenSCAD 參數化建模(示意/結構清晰) |
+| 來源 | 全部改為 **build123d 參數化建模、依型錄／標準實際尺寸**(原始碼 `models/tool-glb/`;13 件工具機台 2026-10-28,能源、動力、簡單機械、烙鐵 2026-11-11);原本的 Tripo AI 生成模型已全部汰換 | 手寫 OpenSCAD 參數化建模(示意/結構清晰) |
 | 用途 | 網頁「認識」單元的旋轉模型(辨識實物外形) | **開源可修改、可 3D 列印**的教具原始檔 |
 | 顏色 | PBR 材質(金屬、塑膠、木頭) | `.scad` 內有色彩標註;`.stl` 為單色(列印用) |
-| 編輯 | `tool-glb/` 改尺寸後重跑即可(見各檔檔頭的尺寸出處);AI 生成的不可改 | 改幾個參數就能重生,適合自製/教學 |
+| 編輯 | `tool-glb/` 改尺寸後重跑即可(見各檔檔頭的尺寸出處) | 改幾個參數就能重生,適合自製/教學 |
 
 `models/tool-glb/` 重新產生 glb:`~/text-to-cad/.venv/bin/python <名稱>.py`(輸出零件 STL 與 manifest)→
 `blender -b -P assemble_glb.py -- <零件資料夾> <輸出.glb>`;驗收用 `render_views.py`、`measure_glb.py`、`vlm_check.py`。
 已重畫:手電鑽、鑽床、線鋸機、砂帶砂盤機、3D 印表機、麵包板、Arduino UNO、桁架橋,以及手工具的羊角錘、美工刀、活動扳手、尖嘴鉗、十字起子。
+2026-11-11 另重畫:簡單機械 6 件(`sm_*.py`:槓桿、定滑輪、轆轤輪軸、斜面、劈柴楔、螺旋千斤頂)、能源 5 件(`en_*.py`,核能採台灣沿海取排水、不設冷卻塔)、動力 4 件(`pt_*.py`,電動機四分之一剖、液壓為帕斯卡兩缸教具)、烙鐵(`iron.py`);
+清單縮圖凡是有 glb 的(能源、動力、簡單機械、烙鐵、5 件手工具)改由 `thumb_iso.py`＋`thumb_bg.py` 從 glb 算,縮圖與 3D 檢視器一致;沒有 glb 的仍由同名 `.scad` 輸出。
+2026-11 另加:ESP32-DevKitC V4(`esp32.py`)、micro:bit V2(`microbit.py`),供 PC13110 平台控制板頁使用;三視圖 T 槽塊 glb 改由 `ortho_tslot.py`(Blender)產生,尺寸與物件庫 `orthographic/library/tslot.scad` 一致。
 
 **結論:兩套並存,各司其職。** 網頁用 glb 模型幫學生辨識實物;這裡的 OpenSCAD 原始檔給想動手做、改尺寸、3D 列印的人參考。
 

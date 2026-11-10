@@ -13,6 +13,8 @@ TARGETS = {
  "pliers": [],
  "breadboard": [("X", 165.1, "BB830 165.1 mm"), ("Y", 54.6, "BB830 54.6 mm"), ("Z", 8.5, "BB830 8.5 mm")],
  "microcontroller": [("Y", 53.34, "UNO 2100 mil")],
+ "esp32": [("X", 54.4 + 1.0, "DevKitC V4 板長 54.4 mm＋Micro-USB 凸出 1 mm"), ("Y", 27.9, "DevKitC V4 板寬 27.9 mm")],
+ "microbit": [("X", 51.6, "micro:bit V2 51.60 mm"), ("Y", 42.0 + 0.8, "micro:bit V2 42.00 mm＋Micro-USB 凸出 0.8 mm")],
  "drill": [("X", 169.0, "DDF485 長 169 mm"), ("Y", 79.0, "DDF485 寬 79 mm"), ("Z", 255.0, "DDF485 高 255 mm")],
  "drillpress": [("Z", 581.7, "WEN 4208T 高 22.9 in")],
  "scrollsaw": [("X", 669.9, "WEN 3921 26-3/8 in"), ("Y", 330.2, "WEN 3921 13 in"), ("Z", 374.7, "WEN 3921 14-3/4 in")],
@@ -35,7 +37,8 @@ for f in sorted(os.listdir(gdir)):
     mats = sorted({s.material.name for o in obs for s in o.material_slots if s.material})
     man = json.load(open(os.path.join(pdir, name, "manifest.json")))
     checks = []
-    for ax, tgt, src in TARGETS.get(name, []):
+    # 新模型可把目標寫在 manifest 的 targets（[軸, mm, 出處]），免得每件都改這張表
+    for ax, tgt, src in TARGETS.get(name) or man.get("targets", []):
         v = size["XYZ".index(ax)]
         err = (v - tgt) / tgt * 100
         checks.append({"axis": ax, "measured_mm": v, "target_mm": tgt, "err_pct": round(err, 2), "ok": abs(err) <= 2.0, "source": src})

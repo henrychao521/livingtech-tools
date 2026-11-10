@@ -1,30 +1,22 @@
-// 曲柄滑塊 Crank-Slider — 圓盤 + 銷 + 連桿 + 滑塊 + 滑軌
+// 曲柄滑塊 Crank-Slider — 曲柄盤＋連桿＋滑塊＋上下導軌
+// 2026-11 重畫：原本連桿兩端沒有接到曲柄銷與滑塊（中間斷開一段）。
+// 曲柄半徑 15、連桿長 50；圖示曲柄轉到 60°：曲柄銷 (-22.5, 13.0)，滑塊銷 x = 25.8（由幾何算出）。
 include <_common.scad>
 
-// 機架（底板）
-color([0.28, 0.34, 0.43])
-  translate([-50, -3, -12]) cube([120, 6, 4]);
-
-// 驅動圓盤
-color([0.08, 0.71, 0.65])
-  translate([-30, 0, 0]) rotate([90, 0, 0]) cylinder(h = 6, r = 18, center = true);
-
-// 圓盤中心軸
-color([0.06, 0.46, 0.42])
-  translate([-30, 0, 0]) rotate([90, 0, 0]) cylinder(h = 10, r = 4, center = true);
-
-// 曲柄銷（紅色，在圓盤右側偏置 = 死點位置）
-color([0.86, 0.15, 0.15])
-  translate([-15, 0, 0]) rotate([90, 0, 0]) cylinder(h = 8, r = 3, center = true);
-
-// 連桿（從銷連到滑塊）
-color([0.06, 0.46, 0.42])
-  translate([10, -1.5, -2]) cube([35, 3, 4]);
-
-// 滑塊
-color([0.08, 0.71, 0.65])
-  translate([45, -7, -7]) cube([14, 14, 14]);
-
-// 滑軌（虛擬延伸標示，灰底）
-color([0.4, 0.45, 0.5])
-  translate([20, -10, -12]) cube([55, 20, 2]);
+C = [-30, 0]; R = 15; L = 50; A = 60;
+P = C + R * [cos(A), sin(A)];
+S = [P[0] + sqrt(L * L - P[1] * P[1]), 0];
+// 機架：背板＋曲柄軸座
+color(SLATE) layer(10, 4) difference() { union() { translate([-52, -24]) square([116, 6]); translate([-36, -24]) square([12, 24]); translate([-30, 0]) circle(r = 7); } translate(C) circle(r = 4); }
+// 上下導軌（固定在背板上，夾住滑塊）
+color(SLATE) layer(4, 8) { translate([4, 8]) square([58, 4]); translate([4, -12]) square([58, 4]); }
+color(SLATE) layer(9, 2) { translate([4, -18]) square([4, 30]); translate([58, -18]) square([4, 30]); }
+// 曲柄盤（主動）
+color(TEAL) translate([C[0], 0, C[1]]) layer(4, 6) difference() { circle(r = 20); circle(r = 4); }
+color(PIN) pin(C[0], C[1], -2, 12, 4);
+// 連桿
+color(ORANGE) layer(-2.5, 4) link2d(P, S, 9, 2.6);
+// 滑塊（在導軌之間）
+color([0.96, 0.68, 0.32]) layer(4, 8) translate(S - [8, 8]) square([16, 16]);
+// 曲柄銷、滑塊銷
+color(PIN) { pin(P[0], P[1], -5.5, 4, 2.5); pin(S[0], S[1], -5.5, 4, 2.5); }
