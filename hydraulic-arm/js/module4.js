@@ -28,8 +28,8 @@ function rebuild() {
   const ml = parseInt($('sel-master').value, 10);
   const air = $('chk-air').checked ? 1500 : 0; // 1.5 ml 空氣
   arm = H.createArm({ masterMl: ml, air });
-  // 起始姿勢：基座朝正前方、大臂 30°、小臂下彎 95°、夾爪全開
-  const init = [H.extForAngle(0, 0), H.extForAngle(1, 30), H.extForAngle(2, 95), 0];
+  // 起始姿勢：基座朝正前方、大臂 35°、小臂下彎 95°、夾爪全開（大臂 30° 時下爪尖會插進桌面，一開就跳撞桌警告）
+  const init = [H.extForAngle(0, 0), H.extForAngle(1, 35), H.extForAngle(2, 95), 0];
   init.forEach((xs, i) => arm.place(i, xs));
   bottle = { yaw: START.yaw, r: START.r, z: 0 };
   held = false; openAround = false;
@@ -202,17 +202,25 @@ function draw() {
   ctx.fillStyle = '#94a3b8'; ctx.font = '700 20px "Noto Sans TC", sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('側視（沿手臂方向看）', 14, 30);
 
-  // 目標區、瓶子（側視只畫在手臂正前方 ±4° 內的東西；其他畫淡）
+  // 目標區、瓶子：側視是「手臂所在的鉛直面」，只畫在手臂正前方 ±4° 內的東西；
+  // 不在這個方向的就不畫（畫淡的也會被看成就在手臂前面），改在桌面上用文字說要轉到哪個方向
   const dT = p.yaw - TARGET.yaw, dB = p.yaw - bottle.yaw;
-  ctx.globalAlpha = Math.abs(dT) <= 4 ? 1 : 0.25;
-  ctx.fillStyle = 'rgba(34,197,94,.35)'; ctx.fillRect(sx(TARGET.r - TARGET.tol), SV.y0 - 5, 2 * TARGET.tol * SV.s, 5);
-  ctx.fillStyle = '#4ade80'; ctx.textAlign = 'center'; ctx.font = '700 18px "Noto Sans TC", sans-serif';
-  ctx.fillText('目標', sx(TARGET.r), SV.y0 + 24);
-  ctx.globalAlpha = Math.abs(dB) <= 4 || held ? 1 : 0.25;
-  const br = held ? bottle.r : bottle.r * Math.cos(dB * D);
-  ctx.fillStyle = '#84cc16'; ctx.fillRect(sx(br - BOTTLE.d / 2), sy(bottle.z + BOTTLE.h), BOTTLE.d * SV.s, BOTTLE.h * SV.s);
-  ctx.fillStyle = '#16a34a'; ctx.fillRect(sx(br - 7), sy(bottle.z + BOTTLE.h + 8), 14 * SV.s, 8 * SV.s);
-  ctx.globalAlpha = 1;
+  const away = [];
+  const turnTo = y => `轉向${y >= 0 ? '左' : '右'} ${Math.abs(y).toFixed(0)}°`;
+  if (Math.abs(dT) <= 4) {
+    ctx.fillStyle = 'rgba(34,197,94,.35)'; ctx.fillRect(sx(TARGET.r - TARGET.tol), SV.y0 - 5, 2 * TARGET.tol * SV.s, 5);
+    ctx.fillStyle = '#4ade80'; ctx.textAlign = 'center'; ctx.font = '700 18px "Noto Sans TC", sans-serif';
+    ctx.fillText('目標', sx(TARGET.r), SV.y0 + 24);
+  } else away.push(`目標要${turnTo(TARGET.yaw)}`);
+  if (Math.abs(dB) <= 4 || held) {
+    const br = held ? bottle.r : bottle.r * Math.cos(dB * D);
+    ctx.fillStyle = '#84cc16'; ctx.fillRect(sx(br - BOTTLE.d / 2), sy(bottle.z + BOTTLE.h), BOTTLE.d * SV.s, BOTTLE.h * SV.s);
+    ctx.fillStyle = '#16a34a'; ctx.fillRect(sx(br - 7), sy(bottle.z + BOTTLE.h + 8), 14 * SV.s, 8 * SV.s);
+  } else away.push(`瓶子要${turnTo(bottle.yaw)}`);
+  if (away.length) {
+    ctx.fillStyle = '#cbd5e1'; ctx.textAlign = 'left'; ctx.font = '600 15px "Noto Sans TC", sans-serif';
+    ctx.fillText(`不在手臂正前方、側視不畫（看右上俯視圖）：${away.join('、')}`, 14, SV.y0 + 40);
+  }
 
   // 底座立柱＋轉盤
   ctx.fillStyle = '#075985'; ctx.fillRect(sx(-40), sy(14), 80 * SV.s, 14 * SV.s);
@@ -239,7 +247,11 @@ function draw() {
   // 夾爪：前一節在小臂上離鉸鏈 70 mm，後一節是上爪的槓桿（40 mm，與爪一體）
   const phiG = H.phiFromLength(H.JOINTS[3], H.JOINTS[3].L0 + xs[3]);
   const lever = rot({ r: -uF.r, z: -uF.z }, -phiG);
-  cylinder(P2(addv(Wr, uF, -H.JOINTS[3].a)), P2(addv(addv(Wr, n, H.JAW.halfGap), lever, H.JOINTS[3].b)), H.JOINTS[3], xs[3], AXIS_UI[3].color);
+  // 上爪的槓桿（和上爪是同一片，繞同一個鉸鏈轉）：針筒推桿接在槓桿末端，推桿一伸，槓桿帶上爪合起
+  const hingeU = addv(Wr, n, H.JAW.halfGap), leverEnd = addv(hingeU, lever, H.JOINTS[3].b);
+  seg(P2(hingeU), P2(leverEnd), 5, '#a3e635');
+  cylinder(P2(addv(Wr, uF, -H.JOINTS[3].a)), P2(leverEnd), H.JOINTS[3], xs[3], AXIS_UI[3].color);
+  [1, -1].forEach(sg => pin(...P2(addv(Wr, n, sg * H.JAW.halfGap)), 3.5));
   pin(...P2(S), 8); pin(...P2(E), 7); pin(...P2(Wr), 5);
 
   // 撞桌面警告

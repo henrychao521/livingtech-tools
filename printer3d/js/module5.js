@@ -12,7 +12,7 @@ const ERRORS = [
 
 function renderFailureSVG(id) {
   const SVGs = {
-    // 翹邊：扁平物件邊角從紅色熱床翹起，可看出層紋與彎曲弧度
+    // 翹邊：扁平物件底面兩端從紅色熱床往上捲起（中段仍貼床），可看出層紋與彎曲弧度
     warping: `<svg viewBox="0 0 200 120" style="width:90%">
       <defs>
         <linearGradient id="bedG-w" x1="0" x2="0" y1="0" y2="1">
@@ -26,22 +26,24 @@ function renderFailureSVG(id) {
       <ellipse cx="100" cy="105" rx="95" ry="4" fill="rgba(0,0,0,.2)"/>
       <rect x="10" y="78" width="180" height="22" fill="url(#bedG-w)"/>
       <rect x="10" y="76" width="180" height="4" fill="#ef4444"/>
-      <!-- 翹起的方板（左邊翹起厲害、右邊翹起較輕）-->
-      <path d="M 20 78 Q 24 56 38 52 L 70 52 L 130 52 L 162 52 Q 176 55 180 78 Z" fill="url(#objG-w)" stroke="#0e7490" stroke-width="1"/>
-      <!-- 層紋 -->
-      <path d="M 22 60 Q 26 56 40 56 L 160 56 Q 174 56 178 60" stroke="rgba(0,0,0,.25)" stroke-width=".6" fill="none"/>
-      <path d="M 21 65 Q 25 62 40 62 L 160 62 Q 175 62 179 65" stroke="rgba(0,0,0,.18)" stroke-width=".5" fill="none"/>
-      <path d="M 18 73 L 182 73" stroke="rgba(0,0,0,.15)" stroke-width=".4"/>
-      <!-- 翹起區明亮邊緣 -->
-      <line x1="20" y1="78" x2="38" y2="52" stroke="rgba(255,255,255,.4)" stroke-width="1"/>
-      <line x1="180" y1="78" x2="162" y2="52" stroke="rgba(255,255,255,.4)" stroke-width="1"/>
-      <!-- 翹起角縫隙（紅標示）-->
-      <path d="M 20 78 L 38 52 L 38 78 Z" fill="rgba(254,243,199,.5)" stroke="#dc2626" stroke-width="1" stroke-dasharray="2 1"/>
-      <path d="M 180 78 L 162 52 L 162 78 Z" fill="rgba(254,243,199,.5)" stroke="#dc2626" stroke-width="1" stroke-dasharray="2 1"/>
-      <!-- 標籤 -->
-      <text x="22" y="44" font-size="10" fill="#dc2626" font-weight="700" font-family="Noto Sans TC">⚠ 翹起</text>
-      <text x="142" y="44" font-size="10" fill="#dc2626" font-weight="700" font-family="Noto Sans TC">⚠ 翹起</text>
-      <text x="100" y="18" text-anchor="middle" font-size="9" fill="#7f1d1d" font-family="Noto Sans TC">邊角脫離熱床</text>
+      <!-- 2026-11 修正：翹邊是「底面」兩端離開熱床——中段仍貼著熱床，兩端底緣往上捲，角落與熱床之間出現縫隙 -->
+      <!-- 翹起的平板（中段貼床、兩端底緣上捲）-->
+      <path d="M 22 62 Q 40 76 60 76 L 140 76 Q 160 76 178 62 L 182 46 Q 162 60 140 60 L 60 60 Q 38 60 18 46 Z" fill="url(#objG-w)" stroke="#0e7490" stroke-width="1"/>
+      <!-- 層紋（跟著板子一起彎）-->
+      <path d="M 20 54 Q 39 68 60 68 L 140 68 Q 161 68 180 54" stroke="rgba(0,0,0,.22)" stroke-width=".6" fill="none"/>
+      <path d="M 21 58 Q 40 72 60 72 L 140 72 Q 160 72 179 58" stroke="rgba(0,0,0,.15)" stroke-width=".5" fill="none"/>
+      <!-- 底角與熱床之間的縫隙（紅色虛線標示）-->
+      <path d="M 22 76 L 22 62 Q 40 76 60 76 Z" fill="rgba(254,243,199,.85)" stroke="#dc2626" stroke-width="1" stroke-dasharray="2 1"/>
+      <path d="M 178 76 L 178 62 Q 160 76 140 76 Z" fill="rgba(254,243,199,.85)" stroke="#dc2626" stroke-width="1" stroke-dasharray="2 1"/>
+      <!-- 標籤：指向兩端底角的縫隙 -->
+      <g stroke="#fff" stroke-width="1.2" fill="#fff">
+        <line x1="28" y1="86" x2="28" y2="72"/><polygon points="25,74 31,74 28,69"/>
+        <line x1="172" y1="86" x2="172" y2="72"/><polygon points="169,74 175,74 172,69"/>
+      </g>
+      <text x="14" y="96" font-size="10" fill="#fff" font-weight="700" font-family="Noto Sans TC">⚠ 翹起</text>
+      <text x="186" y="96" text-anchor="end" font-size="10" fill="#fff" font-weight="700" font-family="Noto Sans TC">翹起 ⚠</text>
+      <text x="100" y="88" text-anchor="middle" font-size="8" fill="#fecaca" font-family="Noto Sans TC">中段仍貼著熱床</text>
+      <text x="100" y="22" text-anchor="middle" font-size="9" fill="#7f1d1d" font-family="Noto Sans TC">底面邊角脫離熱床、往上捲</text>
     </svg>`,
 
     // 義大利麵：物件脫離後噴頭在空中亂噴，產生雜亂纏繞的線材堆

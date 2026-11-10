@@ -99,17 +99,21 @@ function renderJointSVG(id) {
     good: () => `
       <svg viewBox="0 0 200 140" style="width:80%">
         <defs>
-          <linearGradient id="goodG" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stop-color="#f0f0f0"/>
-            <stop offset=".5" stop-color="#a0a0a0"/>
-            <stop offset="1" stop-color="#404040"/>
+          <linearGradient id="goodG" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#6b7280"/>
+            <stop offset=".35" stop-color="#f3f4f6"/>
+            <stop offset=".7" stop-color="#9ca3af"/>
+            <stop offset="1" stop-color="#4b5563"/>
           </linearGradient>
         </defs>
         <rect x="10" y="60" width="180" height="60" fill="#16a34a" rx="2"/>
-        <circle cx="100" cy="80" r="14" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
-        <line x1="100" y1="20" x2="100" y2="80" stroke="#9ca3af" stroke-width="3"/>
-        <ellipse cx="100" cy="78" rx="14" ry="9" fill="url(#goodG)" stroke="#404040" stroke-width=".8"/>
-        <ellipse cx="96" cy="74" rx="3" ry="2" fill="rgba(255,255,255,.7)"/>
+        <!-- 銅環（斜看成橢圓），被焊錫整圈蓋住只露出細邊 -->
+        <ellipse cx="100" cy="84" rx="24" ry="9" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+        <line x1="100" y1="20" x2="100" y2="64" stroke="#9ca3af" stroke-width="3"/>
+        <!-- 火山錐：兩側內凹的斜面，沿元件腳往上潤濕 -->
+        <path d="M77,84 Q93,80 97.5,60 L102.5,60 Q107,80 123,84 A23,8.4 0 0 1 77,84 Z" fill="url(#goodG)" stroke="#404040" stroke-width=".8"/>
+        <path d="M84,82 Q94,78 97,66" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.2" stroke-linecap="round"/>
+        <text x="100" y="112" text-anchor="middle" font-size="10" fill="#14532d" font-weight="700" font-family="Noto Sans TC,sans-serif">內凹錐形・蓋滿銅環</text>
       </svg>`,
     cold: () => `
       <svg viewBox="0 0 200 140" style="width:80%">

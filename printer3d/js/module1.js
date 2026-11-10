@@ -77,7 +77,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
         <path d="M 40 114 Q 150 142 260 114 L 260 98 Q 150 126 40 98 Z" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
         <path d="M 40 114 L 40 128 M 260 114 L 260 128" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
         <text x="150" y="80" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="700">角落翹起脫離熱床</text>
-        <line x1="190" y1="84" x2="255" y2="110" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/>`,
+        <line x1="190" y1="84" x2="256" y2="121" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/>`,
       cause: '熱床溫度不足 / 材料冷卻過快收縮 / 首層沒壓實。ABS 收縮率約 0.8%，翹曲最嚴重；PLA 約 0.3%，較輕微。',
       fix: '① 熱床升溫（PLA: 60°C, ABS: 100°C） ② 塗口紅膠（或使用 PEI 板） ③ 切片加 Brim（邊緣；不是不接觸物件的裙邊 Skirt） ④ 降低散熱風扇轉速 ⑤ 使用封閉式機箱印 ABS'
     },

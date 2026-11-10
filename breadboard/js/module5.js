@@ -142,42 +142,56 @@ function renderErrorSVG(id) {
 
     'rail-broken': `<svg viewBox="0 0 200 140" style="width:90%">
       ${bbBase(false, 'bbg-rb')}
-      <!-- 上電源軌（中間有實體斷點）-->
-      <line x1="14" y1="50" x2="94" y2="50" stroke="#dc2626" stroke-width="2"/>
-      <line x1="106" y1="50" x2="186" y2="50" stroke="#dc2626" stroke-width="2"/>
-      <rect x="92" y="44" width="16" height="12" fill="#fefce8" stroke="#a89770" stroke-width=".5"/>
-      <text x="100" y="55" text-anchor="middle" font-size="6" fill="#92400e">斷點</text>
-      <!-- 下方 − 軌（同樣有斷點）-->
-      <line x1="14" y1="112" x2="94" y2="112" stroke="#1a1a1a" stroke-width="1.5"/>
-      <line x1="106" y1="112" x2="186" y2="112" stroke="#1a1a1a" stroke-width="1.5"/>
-      <!-- 左半：+軌 → LED → 220Ω → −軌，迴路完整 → 亮 -->
+      <!-- 上 + 軌（中間有實體斷點）-->
+      <line x1="14" y1="50" x2="88" y2="50" stroke="#dc2626" stroke-width="2"/>
+      <line x1="112" y1="50" x2="186" y2="50" stroke="#dc2626" stroke-width="2"/>
+      <rect x="90" y="45" width="20" height="10" fill="#fefce8" stroke="#a89770" stroke-width=".5"/>
+      <text x="100" y="52.5" text-anchor="middle" font-size="6" fill="#92400e">斷點</text>
+      <!-- 下 − 軌（同樣有斷點）-->
+      <line x1="14" y1="112" x2="88" y2="112" stroke="#1a1a1a" stroke-width="1.5"/>
+      <line x1="112" y1="112" x2="186" y2="112" stroke="#1a1a1a" stroke-width="1.5"/>
+      <rect x="90" y="107" width="20" height="10" fill="#fefce8" stroke="#a89770" stroke-width=".5"/>
+      <!-- 兩邊接法相同，每個元件的兩腳都插在不同直行：
+           紅跳線 + 軌 → 第 1 直行；電阻 第 1 → 第 2 直行；LED 長腳第 2、短腳第 3 直行；黑跳線 第 3 直行 → − 軌 -->
+      <!-- 左半：電池接在左段的軌上，迴路完整 → 亮 -->
       <g>
-        <line x1="35" y1="50" x2="35" y2="70" stroke="#dc2626" stroke-width="1.5"/>
-        <line x1="35" y1="86" x2="35" y2="92" stroke="#9ca3af" stroke-width="1.5"/>
-        <rect x="31" y="92" width="8" height="12" rx="2" fill="#d4a574" stroke="#7c4a14" stroke-width=".6"/>
-        <rect x="31" y="95" width="8" height="1.6" fill="#dc2626"/><rect x="31" y="98" width="8" height="1.6" fill="#dc2626"/><rect x="31" y="101" width="8" height="1.6" fill="#92400e"/>
-        <line x1="35" y1="104" x2="35" y2="112" stroke="#9ca3af" stroke-width="1.5"/>
-        <circle cx="35" cy="112" r="2" fill="#1a1a1a"/>
+        <line x1="20" y1="50" x2="20" y2="70" stroke="#dc2626" stroke-width="1.8"/>
+        <circle cx="20" cy="50" r="2" fill="#dc2626"/><circle cx="20" cy="70" r="2" fill="#dc2626"/>
+        <line x1="20" y1="76" x2="50" y2="76" stroke="#9ca3af" stroke-width="1.5"/>
+        <rect x="27.0" y="72.5" width="16" height="7" rx="2" fill="#d4a574" stroke="#7c4a14" stroke-width=".6"/>
+        <rect x="30.0" y="72.5" width="1.8" height="7" fill="#dc2626"/><rect x="33.5" y="72.5" width="1.8" height="7" fill="#dc2626"/><rect x="37.0" y="72.5" width="1.8" height="7" fill="#92400e"/>
+        <circle cx="20" cy="76" r="1.7" fill="#475569"/><circle cx="50" cy="76" r="1.7" fill="#475569"/>
+        <line x1="61.0" y1="83" x2="50" y2="88" stroke="#9ca3af" stroke-width="1.5"/>
+        <line x1="69.0" y1="83" x2="80" y2="88" stroke="#9ca3af" stroke-width="1.5"/>
+        <ellipse cx="65.0" cy="78" rx="8" ry="6.5" fill="#22c55e" stroke="#15803d"/><ellipse cx="62.5" cy="75.5" rx="2.5" ry="1.8" fill="rgba(255,255,255,.7)"/>
+        <circle cx="50" cy="88" r="1.7" fill="#475569"/><circle cx="80" cy="88" r="1.7" fill="#475569"/>
+        <line x1="80" y1="100" x2="80" y2="112" stroke="#1a1a1a" stroke-width="1.8"/>
+        <circle cx="80" cy="100" r="2" fill="#1a1a1a"/><circle cx="80" cy="112" r="2" fill="#1a1a1a"/>
       </g>
-      <ellipse cx="35" cy="78" rx="9" ry="8" fill="#22c55e" stroke="#15803d"/><ellipse cx="32" cy="75" rx="3" ry="2" fill="rgba(255,255,255,.7)"/>
-      <text x="50" y="82" text-anchor="start" font-size="8" fill="#16a34a" font-weight="700" font-family="Noto Sans TC">✓ 亮</text>
-      <!-- 右半：同樣的接法，但右段 +軌 沒有和電池接通 → 不亮 -->
-      <g opacity=".45">
-        <line x1="165" y1="50" x2="165" y2="70" stroke="#dc2626" stroke-width="1.5"/>
-        <line x1="165" y1="86" x2="165" y2="92" stroke="#9ca3af" stroke-width="1.5"/>
-        <rect x="161" y="92" width="8" height="12" rx="2" fill="#d4a574" stroke="#7c4a14" stroke-width=".6"/>
-        <rect x="161" y="95" width="8" height="1.6" fill="#dc2626"/><rect x="161" y="98" width="8" height="1.6" fill="#dc2626"/><rect x="161" y="101" width="8" height="1.6" fill="#92400e"/>
-        <line x1="165" y1="104" x2="165" y2="112" stroke="#9ca3af" stroke-width="1.5"/>
-        <circle cx="165" cy="112" r="2" fill="#1a1a1a"/>
+      <!-- 右半：同樣的接法，但右段軌和電池之間隔著斷點 → 不亮 -->
+      <g>
+        <line x1="125" y1="50" x2="125" y2="70" stroke="#dc2626" stroke-width="1.8"/>
+        <circle cx="125" cy="50" r="2" fill="#dc2626"/><circle cx="125" cy="70" r="2" fill="#dc2626"/>
+        <line x1="125" y1="76" x2="155" y2="76" stroke="#9ca3af" stroke-width="1.5"/>
+        <rect x="132.0" y="72.5" width="16" height="7" rx="2" fill="#d4a574" stroke="#7c4a14" stroke-width=".6"/>
+        <rect x="135.0" y="72.5" width="1.8" height="7" fill="#dc2626"/><rect x="138.5" y="72.5" width="1.8" height="7" fill="#dc2626"/><rect x="142.0" y="72.5" width="1.8" height="7" fill="#92400e"/>
+        <circle cx="125" cy="76" r="1.7" fill="#475569"/><circle cx="155" cy="76" r="1.7" fill="#475569"/>
+        <line x1="163.5" y1="83" x2="155" y2="88" stroke="#9ca3af" stroke-width="1.5"/>
+        <line x1="171.5" y1="83" x2="180" y2="88" stroke="#9ca3af" stroke-width="1.5"/>
+        <ellipse cx="167.5" cy="78" rx="8" ry="6.5" fill="#9ca3af" stroke="#475569"/>
+        <circle cx="155" cy="88" r="1.7" fill="#475569"/><circle cx="180" cy="88" r="1.7" fill="#475569"/>
+        <line x1="180" y1="100" x2="180" y2="112" stroke="#1a1a1a" stroke-width="1.8"/>
+        <circle cx="180" cy="100" r="2" fill="#1a1a1a"/><circle cx="180" cy="112" r="2" fill="#1a1a1a"/>
       </g>
-      <ellipse cx="165" cy="78" rx="9" ry="8" fill="#9ca3af" stroke="#475569"/>
-      <text x="150" y="82" text-anchor="end" font-size="8" fill="#888" font-weight="700" font-family="Noto Sans TC">✗ 不亮</text>
-      <!-- 標示電源 -->
-      <text x="35" y="40" text-anchor="middle" font-size="9" fill="#dc2626" font-weight="700">+5V</text>
-      <text x="100" y="35" text-anchor="middle" font-size="9" fill="#dc2626" font-weight="700" font-family="Noto Sans TC">⚠ 軌中央有斷點</text>
-      <!-- 修正方案：用紅線跨接 -->
-      <path d="M 92 30 Q 100 22 108 30" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3 2" fill="none"/>
-      <text x="100" y="22" text-anchor="middle" font-size="7" fill="#16a34a" font-weight="700">解：跨接</text>
+      <!-- 標示電源與結果 -->
+      <text x="20" y="36" text-anchor="middle" font-size="8" fill="#dc2626" font-weight="700">電池 +</text>
+      <text x="100" y="33" text-anchor="middle" font-size="9" fill="#dc2626" font-weight="700" font-family="Noto Sans TC">⚠ 軌中央有斷點</text>
+      <text x="50" y="132" text-anchor="middle" font-size="8" fill="#16a34a" font-weight="700" font-family="Noto Sans TC">✓ 左邊亮</text>
+      <text x="152" y="132" text-anchor="middle" font-size="8" fill="#888" font-weight="700" font-family="Noto Sans TC">✗ 右邊不亮</text>
+      <!-- 修正方案：在斷點兩側用同色跳線跨接（紅跨紅、黑跨黑）-->
+      <path d="M 80 50 Q 95 36 110 50" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2" fill="none"/>
+      <path d="M 65 112 Q 87 126 110 112" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="3 2" fill="none"/>
+      <text x="100" y="132" text-anchor="middle" font-size="7" fill="#16a34a" font-weight="700" font-family="Noto Sans TC">解：虛線跨接</text>
     </svg>`,
 
     'short-circuit': `<svg viewBox="0 0 200 140" style="width:90%">

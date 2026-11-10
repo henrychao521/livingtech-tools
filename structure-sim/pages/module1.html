@@ -78,10 +78,22 @@
           <g fill="#DC2626"><circle cx="120" cy="200" r="8"/><circle cx="220" cy="200" r="8"/><circle cx="340" cy="200" r="8"/><circle cx="460" cy="200" r="8"/><circle cx="560" cy="200" r="8"/><circle cx="120" cy="380" r="8"/><circle cx="220" cy="380" r="8"/><circle cx="340" cy="380" r="8"/><circle cx="460" cy="380" r="8"/><circle cx="560" cy="380" r="8"/></g>
         </g>
 
-        <!-- 支承 -->
-        <g fill="#1E3A8A">
+        <!-- 支承：左端鉸支承（三角形＋地面斜線），右端滾支承（三角形坐在兩顆滾輪上＋地面線），與模組 4 一致 -->
+        <g fill="#1E3A8A" stroke="#1E3A8A" stroke-width="2">
           <polygon points="120,388 106,404 134,404"/>
-          <polygon points="560,388 546,404 574,404"/>
+          <polygon points="560,388 548,398 572,398"/>
+          <circle cx="553" cy="401" r="3" fill="#DBEAFE"/>
+          <circle cx="567" cy="401" r="3" fill="#DBEAFE"/>
+        </g>
+        <g stroke="#fef3c7" stroke-width="2" fill="none" stroke-linecap="round">
+          <line x1="98" y1="405" x2="142" y2="405"/>
+          <path d="M104 406 l-6 8 M112 406 l-6 8 M120 406 l-6 8 M128 406 l-6 8 M136 406 l-6 8"/>
+          <line x1="538" y1="405" x2="582" y2="405"/>
+          <path d="M544 406 l-6 8 M552 406 l-6 8 M560 406 l-6 8 M568 406 l-6 8 M576 406 l-6 8"/>
+        </g>
+        <g font-family="Inter" font-size="12" font-weight="700" fill="#fef3c7" text-anchor="middle">
+          <text x="120" y="432">鉸支承</text>
+          <text x="560" y="432">滾支承</text>
         </g>
 
         <!-- 載重箭頭 -->
@@ -130,7 +142,7 @@
         <g id="hotspots">
           <g class="hotspot-group" data-id="node"><circle class="hotspot-pulse" cx="220" cy="200" r="16"><animate attributeName="r" values="16;24;16" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="2s" repeatCount="indefinite"/></circle><circle class="hotspot" cx="220" cy="200" r="16"/><text class="hotspot-label" x="220" y="205">1</text></g>
           <g class="hotspot-group" data-id="member"><circle class="hotspot" cx="280" cy="200" r="14"/><text class="hotspot-label" x="280" y="204">2</text></g>
-          <g class="hotspot-group" data-id="support"><circle class="hotspot" cx="120" cy="395" r="14"/><text class="hotspot-label" x="120" y="399">3</text></g>
+          <g class="hotspot-group" data-id="support"><line x1="92" y1="396" x2="106" y2="398" stroke="#1E3A8A" stroke-width="2"/><circle class="hotspot" cx="78" cy="394" r="14"/><text class="hotspot-label" x="78" y="398">3</text></g>
           <g class="hotspot-group" data-id="tension"><circle class="hotspot" cx="80" cy="468" r="14"/><text class="hotspot-label" x="80" y="472">4</text></g>
           <g class="hotspot-group" data-id="compression"><circle class="hotspot" cx="140" cy="468" r="14"/><text class="hotspot-label" x="140" y="472">5</text></g>
           <g class="hotspot-group" data-id="shear"><circle class="hotspot" cx="250" cy="488" r="14"/><text class="hotspot-label" x="250" y="492">6</text></g>

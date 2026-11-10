@@ -77,49 +77,61 @@ function drawScene() {
   const r = calc();
 
   // 砂帶與滾輪
+  // 2026-11 修正：砂帶是一條封閉環帶，繞在兩個滾輪「外側」——上段切於兩輪頂、下段切於兩輪底、
+  // 兩端包住滾輪外半圈；原本畫成兩條直線夾在滾輪裡面（滾輪上下凸出砂帶）是錯的。
   const beltY = 220;
-  const wheelR = 60;
-  // 左輪
-  ctx.fillStyle = '#9ca3af';
-  ctx.beginPath();
-  ctx.arc(150, beltY, wheelR, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#0f172a';
-  ctx.beginPath();
-  ctx.arc(150, beltY, 12, 0, Math.PI * 2);
-  ctx.fill();
-  // 右輪
-  ctx.fillStyle = '#9ca3af';
-  ctx.beginPath();
-  ctx.arc(610, beltY, wheelR, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#0f172a';
-  ctx.beginPath();
-  ctx.arc(610, beltY, 12, 0, Math.PI * 2);
-  ctx.fill();
-  // 砂帶（含粒度感）
+  const beltT = 12;                 // 砂帶厚度
+  const outerR = 60;                // 砂帶外緣半徑：上段磨削面在 y = beltY - outerR = 160（工件底面）
+  const wheelR = outerR - beltT;    // 滾輪半徑 48，砂帶貼在外圍
+  const midR = wheelR + beltT / 2;  // 砂帶中心線半徑
+  const xL = 150, xR = 610;
+  // 滾輪
+  [xL, xR].forEach(cx => {
+    ctx.fillStyle = '#9ca3af';
+    ctx.beginPath();
+    ctx.arc(cx, beltY, wheelR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath();
+    ctx.arc(cx, beltY, 12, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  // 壓板（金屬灰，在兩滾輪之間、緊貼砂帶上段「背面」托住砂帶；磨削面朝上給工件）
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(xL + wheelR + 4, beltY - wheelR, (xR - xL) - 2 * (wheelR + 4), 8);
+  // 砂帶（封閉環：上段 → 右輪外半圈 → 下段 → 左輪外半圈）
   const gritSize = 4 - r.gi * 0.5;
-  ctx.fillStyle = '#92400e';
-  ctx.fillRect(150, beltY - wheelR, 460, 12);
-  ctx.fillRect(150, beltY + wheelR - 12, 460, 12);
-  // 砂粒紋理（移動）
+  ctx.strokeStyle = '#92400e';
+  ctx.lineWidth = beltT;
+  ctx.beginPath();
+  ctx.moveTo(xL, beltY - midR);
+  ctx.lineTo(xR, beltY - midR);
+  ctx.arc(xR, beltY, midR, -Math.PI / 2, Math.PI / 2);
+  ctx.lineTo(xL, beltY + midR);
+  ctx.arc(xL, beltY, midR, Math.PI / 2, Math.PI * 3 / 2);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.lineWidth = 1;
+  // 砂粒紋理（移動：上段往右、下段往左，整條環帶同向循環）
   if (state.sanding) state.beltOffset = (state.beltOffset + r.feed) % 14;
   ctx.fillStyle = '#451a03';
-  for (let x = 150 - 14 + state.beltOffset; x < 610; x += 14) {
+  for (let x = xL + state.beltOffset; x < xR; x += 14) {
     ctx.beginPath();
-    ctx.arc(x, beltY - wheelR + 6, gritSize, 0, Math.PI * 2);
+    ctx.arc(x, beltY - midR, gritSize, 0, Math.PI * 2);
     ctx.fill();
   }
-  // 壓板（金屬灰，在砂帶上段「背面」托住砂帶；磨削面朝上給工件）
-  ctx.fillStyle = '#334155';
-  ctx.fillRect(150, beltY - wheelR + 12, 460, 8);
+  for (let x = xR - state.beltOffset; x > xL; x -= 14) {
+    ctx.beginPath();
+    ctx.arc(x, beltY + midR, gritSize, 0, Math.PI * 2);
+    ctx.fill();
+  }
 
   // 工件
   const wpX = state.workpieceX;
-  const wpY = beltY - wheelR - 20; // 工件底面貼在砂帶上段
+  const wpY = beltY - outerR - 20; // 工件底面貼在砂帶上段（外緣 y=160）
   // 後方靠板（2026-10 審查：原本畫成懸在工件上方的長條；靠板在砂帶後方、從台面立起，工件靠著它，所以畫在工件後面）
   ctx.fillStyle = 'rgba(91,33,182,.55)';
-  ctx.fillRect(150, wpY - 14, 460, beltY - wheelR - (wpY - 14));
+  ctx.fillRect(150, wpY - 14, 460, beltY - outerR - (wpY - 14));
   ctx.fillStyle = '#ede9fe'; ctx.font = '700 11px Noto Sans TC, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('後方靠板', 156, wpY - 2);
   ctx.fillStyle = state.burned ? r.m.burnColor : r.m.color;

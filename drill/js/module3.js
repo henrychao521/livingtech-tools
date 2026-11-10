@@ -14,18 +14,27 @@ function renderAnim(type) {
   const anims = {
     ppe: `<svg viewBox="0 0 400 220" style="width:90%;max-width:380px">
       <ellipse cx="200" cy="200" rx="80" ry="8" fill="rgba(0,0,0,.1)"/>
+      <!-- 頭髮：綁成馬尾（髮圈） -->
+      <path d="M 150 98 Q 148 48 200 46 Q 252 48 250 98 Q 238 70 200 68 Q 162 70 150 98 Z" fill="#3f3f46"/>
+      <path d="M 246 72 Q 278 84 272 128 Q 266 108 252 96 Z" fill="#3f3f46"/>
+      <rect x="246" y="74" width="12" height="9" rx="3" fill="#ec4899" transform="rotate(25 252 78)"/>
       <!-- 頭 -->
-      <circle cx="200" cy="100" r="50" fill="#fde68a"/>
-      <!-- 護目鏡 -->
-      <rect x="160" y="85" width="80" height="20" rx="4" fill="rgba(100,200,255,.4)" stroke="#0891b2" stroke-width="2"/>
-      <line x1="200" y1="95" x2="200" y2="105" stroke="#0891b2" stroke-width="2"/>
-      <!-- 口罩 -->
-      <path d="M 165 115 Q 200 130 235 115 L 230 135 Q 200 142 170 135 Z" fill="#fff" stroke="#aaa"/>
-      <!-- X 戴手套（禁止） -->
-      <g transform="translate(80,150)">
-        <rect x="-20" y="0" width="40" height="50" rx="5" fill="#fff" stroke="#dc2626" stroke-width="2"/>
-        <text x="0" y="30" text-anchor="middle" font-size="20" font-weight="900" fill="#dc2626">✗</text>
-        <text x="0" y="68" text-anchor="middle" font-size="9" fill="#dc2626" font-weight="700">禁戴手套</text>
+      <ellipse cx="200" cy="104" rx="48" ry="52" fill="#fde68a"/>
+      <path d="M 154 92 Q 156 58 200 58 Q 244 58 246 92 Q 232 74 200 74 Q 168 74 154 92 Z" fill="#3f3f46"/>
+      <!-- 護目鏡（包覆型，含頭帶） -->
+      <path d="M 152 92 H 248" stroke="#0e7490" stroke-width="5"/>
+      <rect x="160" y="84" width="80" height="22" rx="8" fill="rgba(100,200,255,.45)" stroke="#0891b2" stroke-width="2.5"/>
+      <path d="M 196 106 Q 200 98 204 106" stroke="#0891b2" stroke-width="2" fill="none"/>
+      <!-- 口罩：蓋住鼻子到下巴，三道摺痕＋耳掛 -->
+      <path d="M 168 112 Q 200 104 232 112 L 236 136 Q 200 156 164 136 Z" fill="#bfe3f5" stroke="#5b9bb8" stroke-width="2"/>
+      <path d="M 172 120 Q 200 114 228 120 M 170 128 Q 200 124 230 128 M 172 136 Q 200 140 228 136" stroke="#7cb4cf" stroke-width="1.5" fill="none"/>
+      <path d="M 166 114 Q 152 112 152 104 M 234 114 Q 248 112 248 104" stroke="#5b9bb8" stroke-width="2" fill="none"/>
+      <!-- 禁戴手套：手套外形＋禁止圓圈 -->
+      <g transform="translate(80,160)">
+        <path d="M -12 22 V -6 Q -12 -12 -8 -12 Q -4 -12 -4 -6 V -14 Q -4 -20 0 -20 Q 4 -20 4 -14 V -10 Q 4 -16 8 -16 Q 12 -16 12 -10 V 6 L 18 0 Q 22 -2 23 2 L 14 20 V 22 Z" fill="#f5f5f4" stroke="#57534e" stroke-width="1.6"/>
+        <circle cx="4" cy="2" r="27" fill="none" stroke="#dc2626" stroke-width="4"/>
+        <line x1="-15" y1="21" x2="23" y2="-17" stroke="#dc2626" stroke-width="4"/>
+        <text x="4" y="46" text-anchor="middle" font-size="10" fill="#dc2626" font-weight="700">禁戴手套</text>
       </g>
       <text x="200" y="210" text-anchor="middle" font-size="11" fill="#444" font-family="Noto Sans TC">護目鏡、口罩、綁頭髮，不戴手套</text>
     </svg>`,

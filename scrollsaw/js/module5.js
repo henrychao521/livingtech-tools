@@ -147,15 +147,18 @@ const TEMPLATES = [
     diff: 'hard',
     desc: '對稱複合曲線',
     path: (() => {
-      const pts = [];
-      const cx = 150, cy = 150;
-      // 蝴蝶曲線（簡化版）
-      for (let t = 0; t <= 200; t++) {
-        const a = (t / 200) * Math.PI * 2;   // 2026-10 審查：r(a) 週期是 2π，原本跑到 4π 會把同一條路徑畫兩遍、長度與尖角數加倍
-        const r = Math.exp(Math.cos(a)) - 2 * Math.cos(4 * a);
-        pts.push([cx + 30 * r * Math.cos(a), cy + 30 * r * Math.sin(a)]);
+      // 2026-11 審查：原本的極座標蝴蝶曲線 e^cos(a)−2cos(4a) 左右翅大小不一，而且每片翅膀都穿過中心、自我交叉，鋸不出來。
+      // 改成：只算右半邊（角度從正上方順時針 0→180°，半徑恆為正 → 輪廓不會自我交叉），左半邊用鏡射產生，保證左右完全對稱、一條封閉輪廓。
+      const cx = 150, cy = 158, N = 100;
+      const g = (d, m, w) => Math.exp(-(((d - m) / w) ** 2) / 2);
+      const r = d => 18 + 100 * g(d, 52, 26) + 62 * g(d, 132, 20) + 14 * g(d, 0, 9) + 10 * g(d, 180, 9); // 上翅、下翅、頭、尾
+      const right = [];
+      for (let i = 0; i <= N; i++) {
+        const d = i / N * 180, t = d * Math.PI / 180;
+        right.push([+(cx + r(d) * Math.sin(t)).toFixed(1), +(cy - r(d) * Math.cos(t)).toFixed(1)]);
       }
-      return pts;
+      const left = right.slice(1, -1).reverse().map(([x, y]) => [+(2 * cx - x).toFixed(1), y]);
+      return right.concat(left, [right[0]]);
     })(),
   },
 ];

@@ -12,7 +12,7 @@ const STEPS = [
   { title: '標註尺寸', desc: '加入尺寸標註：\n• 總長/寬/高（外形尺寸）\n• 孔徑（⌀）、半徑（R）\n• 角度（°）\n• 公差（±0.1）\n標註在「最能表達該尺寸」的視圖上，同一尺寸只標一次。', tip: '尺寸線、延伸線、文字字高都要按標準。CAD 軟體會自動套用。' },
 ];
 
-const STEP_IMG = i => `../assets/steps/step${i + 1}.svg?v=1`;
+const STEP_IMG = i => `../assets/steps/step${i + 1}.svg?v=2`;
 const PK = 'ort_progress_v1';
 function loadP() { try { return JSON.parse(localStorage.getItem(PK)) || {}; } catch { return {}; } }
 function saveP(p) { localStorage.setItem(PK, JSON.stringify(p)); }

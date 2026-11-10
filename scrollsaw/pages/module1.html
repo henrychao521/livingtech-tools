@@ -109,154 +109,138 @@
               </filter>
             </defs>
 
-            <ellipse cx="300" cy="500" rx="220" ry="18" fill="url(#m1-shadowG)"/>
+            <!-- 2026-11 重繪：側視圖。線鋸機是 C 形機身——底座＋馬達機殼在下、後方立柱、上懸臂往前伸到工作台上方，
+                 鋸條在上、下懸臂前端之間垂直穿過工作台；壓料腳在鋸條旁、剛好壓在木板上；吹氣管噴嘴對準切割點。左邊＝操作者這一側 -->
+            <ellipse cx="300" cy="500" rx="240" ry="16" fill="url(#m1-shadowG)"/>
 
+            <!-- 底座 -->
             <g filter="url(#m1-softShadow)">
-              <rect x="100" y="430" width="400" height="64" rx="10" fill="url(#m1-baseG)"/>
-              <rect x="120" y="422" width="360" height="14" fill="#0d0d0d"/>
-              <g fill="#0d0d0d" opacity=".6">
-                <rect x="140" y="448" width="60" height="3" rx="1"/>
-                <rect x="140" y="455" width="60" height="3" rx="1"/>
-                <rect x="140" y="462" width="60" height="3" rx="1"/>
-                <rect x="140" y="469" width="60" height="3" rx="1"/>
-                <rect x="140" y="476" width="60" height="3" rx="1"/>
+              <rect x="90" y="432" width="430" height="60" rx="10" fill="url(#m1-baseG)"/>
+              <rect x="110" y="426" width="390" height="10" fill="#0d0d0d"/>
+              <rect x="120" y="452" width="120" height="28" rx="3" fill="#0d0d0d"/>
+              <text x="180" y="470" text-anchor="middle" fill="#FF7A00" font-size="13" font-weight="700" font-family="Inter, sans-serif">SCROLL SAW</text>
+              <text x="180" y="478" text-anchor="middle" fill="#888" font-size="7" font-family="Inter, sans-serif">MODEL HL-2024</text>
+            </g>
+
+            <!-- 後方立柱＋馬達機殼（C 形機身的背） -->
+            <g filter="url(#m1-softShadow)">
+              <path d="M455 112 L512 112 L512 300 L524 300 L524 430 L350 430 L350 330 Q350 300 380 300 L455 300 Z" fill="url(#m1-bodyG)"/>
+              <rect x="466" y="124" width="12" height="166" rx="5" fill="rgba(255,255,255,.15)"/>
+              <!-- 馬達散熱孔 -->
+              <g fill="#0d0d0d" opacity=".45">
+                <rect x="470" y="330" width="40" height="3" rx="1"/><rect x="470" y="338" width="40" height="3" rx="1"/>
+                <rect x="470" y="346" width="40" height="3" rx="1"/><rect x="470" y="354" width="40" height="3" rx="1"/>
               </g>
-              <rect x="240" y="450" width="120" height="28" rx="3" fill="#0d0d0d"/>
-              <text x="300" y="468" text-anchor="middle" fill="#FF7A00" font-size="13" font-weight="700" font-family="Inter, sans-serif">SCROLL SAW</text>
-              <text x="300" y="478" text-anchor="middle" fill="#888" font-size="7" font-family="Inter, sans-serif">MODEL HL-2024</text>
+              <!-- 操作面板（機殼正面）：調速鈕＋開關 -->
+              <rect x="366" y="318" width="80" height="106" rx="6" fill="#1a1a1a"/>
+              <circle cx="406" cy="350" r="18" fill="#fff" stroke="#0d0d0d" stroke-width="2"/>
+              <circle cx="406" cy="350" r="13" fill="#f0f0f0"/>
+              <line x1="406" y1="350" x2="406" y2="337" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+              <text x="406" y="378" text-anchor="middle" font-size="7" fill="#888" font-family="Inter,sans-serif">SPEED</text>
+              <rect x="384" y="390" width="18" height="16" rx="3" fill="#2EBD66"/>
+              <rect x="410" y="390" width="18" height="16" rx="3" fill="#7a1a1a"/>
+              <text x="393" y="401" text-anchor="middle" fill="#fff" font-size="7" font-weight="700">ON</text>
+              <text x="419" y="401" text-anchor="middle" fill="#fff" font-size="7" font-weight="700">OFF</text>
             </g>
 
-            <rect x="135" y="370" width="330" height="64" fill="rgba(0,0,0,.05)" rx="6"/>
-            <g>
-              <rect x="135" y="365" width="330" height="60" rx="6" fill="url(#m1-tableG)" stroke="#888" stroke-width="1"/>
-              <rect x="135" y="363" width="330" height="8" fill="#a0a0a0"/>
-              <line x1="298" y1="365" x2="298" y2="425" stroke="#444" stroke-width="3"/>
-              <line x1="302" y1="365" x2="302" y2="425" stroke="#444" stroke-width="3"/>
-              <g stroke="#666" stroke-width=".5" fill="none">
-                <path d="M340 405 A 24 24 0 0 1 364 381"/>
-                <path d="M350 405 A 34 34 0 0 1 374 371"/>
-              </g>
-              <text x="370" y="378" font-size="8" fill="#666" font-family="Inter,sans-serif">45°</text>
-              <text x="345" y="395" font-size="7" fill="#666" font-family="Inter,sans-serif">22°</text>
-              <text x="335" y="412" font-size="7" fill="#666" font-family="Inter,sans-serif">0°</text>
-            </g>
-
+            <!-- 下懸臂：從機身往前伸到工作台下方，前端是下夾頭 -->
             <g filter="url(#m1-softShadow)">
-              <rect x="170" y="225" width="260" height="145" rx="10" fill="url(#m1-bodyG)"/>
-              <rect x="180" y="232" width="40" height="120" rx="6" fill="rgba(255,255,255,.15)"/>
-              <circle cx="180" cy="240" r="3" fill="#222"/>
-              <circle cx="420" cy="240" r="3" fill="#222"/>
-              <circle cx="180" cy="360" r="3" fill="#222"/>
-              <circle cx="420" cy="360" r="3" fill="#222"/>
-              <rect x="350" y="260" width="68" height="100" rx="5" fill="#1a1a1a"/>
-              <circle cx="384" cy="285" r="18" fill="#fff" stroke="#0d0d0d" stroke-width="2"/>
-              <circle cx="384" cy="285" r="13" fill="#f0f0f0"/>
-              <line x1="384" y1="285" x2="384" y2="272" stroke="#222" stroke-width="3" stroke-linecap="round"/>
-              <text x="384" y="312" text-anchor="middle" font-size="7" fill="#888" font-family="Inter,sans-serif">SPEED</text>
-              <rect x="364" y="318" width="40" height="14" rx="2" fill="#0a2a0a"/>
-              <text x="384" y="328" text-anchor="middle" fill="#3aff6a" font-size="9" font-family="monospace" font-weight="700">800</text>
-              <rect x="364" y="338" width="18" height="16" rx="3" fill="#2EBD66"/>
-              <rect x="386" y="338" width="18" height="16" rx="3" fill="#7a1a1a"/>
-              <text x="373" y="349" text-anchor="middle" fill="#fff" font-size="7" font-weight="700">ON</text>
-              <text x="395" y="349" text-anchor="middle" fill="#fff" font-size="7" font-weight="700">OFF</text>
+              <path d="M352 396 L214 404 Q188 406 188 416 Q188 426 214 426 L352 428 Z" fill="#B85000"/>
+              <circle cx="362" cy="412" r="6" fill="#222"/>
             </g>
 
-            <g filter="url(#m1-softShadow)">
-              <path d="M170 145 Q300 95 430 145 L430 225 L370 235 L230 235 L170 225 Z" fill="url(#m1-armG)"/>
-              <path d="M200 170 Q300 145 400 170" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="1"/>
-              <ellipse cx="300" cy="170" rx="60" ry="18" fill="rgba(255,255,255,.15)"/>
-              <text x="300" y="175" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" letter-spacing="1" font-family="Noto Sans TC, sans-serif">珩宇老師製作</text>
-            </g>
-
+            <!-- 工作台（側看是一片厚板）＋傾斜用的半圓刻度座 -->
             <g>
-              <rect x="297" y="235" width="6" height="130" fill="#1a1a1a"/>
-              <rect x="298" y="235" width="4" height="130" fill="url(#m1-bladeG)" opacity=".5"/>
-              <line x1="300" y1="235" x2="300" y2="365" stroke="#fff" stroke-width=".7" stroke-dasharray="2 2"/>
-              <!-- 鋸齒：齒尖朝下（朝工作台），用直角三角形表示 -->
+              <path d="M226 364 L262 364 L262 384 A 26 26 0 0 1 226 384 Z" fill="#9a9a9a" stroke="#666" stroke-width="1"/>
+              <g stroke="#555" stroke-width="1"><line x1="244" y1="408" x2="244" y2="402"/><line x1="232" y1="404" x2="235" y2="399"/><line x1="256" y1="404" x2="253" y2="399"/></g>
+              <text x="268" y="398" font-size="8" fill="#666" font-family="Inter,sans-serif">0–45°</text>
+              <rect x="100" y="352" width="236" height="13" rx="2" fill="url(#m1-tableG)" stroke="#888" stroke-width="1"/>
+            </g>
+
+            <!-- 上懸臂：從立柱頂端往前伸到工作台正上方，前端是上夾頭 -->
+            <g filter="url(#m1-softShadow)">
+              <path d="M512 112 L214 124 Q178 126 178 146 Q178 166 214 168 L455 176 L512 176 Z" fill="url(#m1-armG)"/>
+              <circle cx="470" cy="146" r="6" fill="#222"/>
+              <text x="330" y="152" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" letter-spacing="1" font-family="Noto Sans TC, sans-serif">珩宇老師製作</text>
+            </g>
+
+            <!-- 工件（木板）平放在工作台上 -->
+            <rect x="112" y="342" width="196" height="10" fill="#c08a4a" stroke="#8a5a2b" stroke-width=".8"/>
+
+            <!-- 鋸條：上夾頭到下夾頭之間垂直，穿過木板與工作台的鋸孔；鋸齒在前緣（左）、齒尖朝下 -->
+            <g>
+              <rect x="198" y="174" width="5" height="234" fill="#1a1a1a"/>
+              <rect x="199" y="174" width="3" height="234" fill="url(#m1-bladeG)" opacity=".5"/>
               <g fill="#222">
-                <polygon points="297,250 297,256 294,256"/>
-                <polygon points="297,265 297,271 294,271"/>
-                <polygon points="297,280 297,286 294,286"/>
-                <polygon points="297,295 297,301 294,301"/>
-                <polygon points="297,310 297,316 294,316"/>
-                <polygon points="297,325 297,331 294,331"/>
-                <polygon points="297,340 297,346 294,346"/>
+                <polygon points="198,200 198,206 195,206"/><polygon points="198,220 198,226 195,226"/>
+                <polygon points="198,240 198,246 195,246"/><polygon points="198,260 198,266 195,266"/>
+                <polygon points="198,280 198,286 195,286"/><polygon points="198,300 198,306 195,306"/>
+                <polygon points="198,320 198,326 195,326"/>
               </g>
             </g>
 
+            <!-- 上夾頭、下夾頭 -->
+            <rect x="188" y="164" width="25" height="16" rx="3" fill="#1a1a1a"/>
+            <circle cx="208" cy="172" r="2.5" fill="#888"/>
+            <rect x="188" y="402" width="25" height="16" rx="3" fill="#1a1a1a"/>
+            <circle cx="208" cy="410" r="2.5" fill="#666"/>
+
+            <!-- 壓料腳：桿子由上懸臂前端垂下（鋸條前方），腳座套在鋸條兩側、輕貼木板 -->
             <g>
-              <rect x="280" y="220" width="40" height="20" rx="3" fill="#1a1a1a"/>
-              <rect x="282" y="222" width="36" height="4" fill="#666"/>
-              <circle cx="288" cy="232" r="3" fill="#888"/>
-              <circle cx="312" cy="232" r="3" fill="#888"/>
+              <rect x="170" y="150" width="14" height="12" rx="2" fill="#555"/>
+              <rect x="174" y="162" width="6" height="170" fill="#888"/>
+              <path d="M172 330 L228 330 Q232 330 232 334 L232 341 L168 341 L168 334 Q168 330 172 330 Z" fill="#666"/>
+              <rect x="168" y="339" width="64" height="3" rx="1" fill="#444"/>
             </g>
 
-            <g>
-              <rect x="280" y="365" width="40" height="20" rx="3" fill="#1a1a1a"/>
-              <circle cx="288" cy="375" r="3" fill="#666"/>
-              <circle cx="312" cy="375" r="3" fill="#666"/>
+            <!-- 吹氣管：從上懸臂（內建風箱）拉出的軟管，噴嘴對準鋸條與木板的切割點 -->
+            <path d="M262 168 Q 270 230 248 280 Q 232 312 214 324" stroke="#444" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="214" cy="324" r="3.5" fill="#b8860b"/>
+            <g opacity=".6">
+              <line x1="210" y1="328" x2="205" y2="336" stroke="#888" stroke-width="1" stroke-linecap="round" stroke-dasharray="2 2"/>
             </g>
 
-            <g>
-              <line x1="225" y1="245" x2="195" y2="225" stroke="#666" stroke-width="4" stroke-linecap="round"/>
-              <rect x="225" y="240" width="60" height="6" fill="#888" rx="2"/>
-              <rect x="245" y="246" width="40" height="8" fill="#aaa" rx="2"/>
-              <!-- 壓料腳：桿子垂到工作台上方、腳座緊鄰鋸條（實機壓料腳是輕貼在木板上，不會停在半空） -->
-              <rect x="262" y="254" width="6" height="86" fill="#888"/>
-              <rect x="252" y="338" width="26" height="10" rx="3" fill="#666"/>
-              <rect x="254" y="346" width="22" height="3" rx="1" fill="#444"/>
-            </g>
-
-            <!-- 吹氣管：從機身延伸、噴嘴對準工作台上的切割點 -->
-            <path d="M350 260 Q 335 300 318 330 Q 308 345 305 352" stroke="#444" stroke-width="4" fill="none" stroke-linecap="round"/>
-            <circle cx="305" cy="352" r="3.5" fill="#1a1a1a"/>
-            <g opacity=".5">
-              <line x1="297" y1="354" x2="291" y2="357" stroke="#888" stroke-width="1" stroke-linecap="round" stroke-dasharray="2 2"/>
-              <line x1="295" y1="358" x2="287" y2="361" stroke="#888" stroke-width="1" stroke-linecap="round" stroke-dasharray="2 2"/>
-            </g>
-
+            <!-- 木屑 -->
             <g opacity=".7">
-              <circle cx="240" cy="380" r="1.5" fill="#FFB066"/>
-              <circle cx="350" cy="382" r="1" fill="#FFB066"/>
-              <circle cx="220" cy="385" r="1.2" fill="#D85F00"/>
-              <circle cx="320" cy="385" r="1" fill="#FFB066"/>
-              <circle cx="380" cy="380" r="1.2" fill="#FFB066"/>
-              <circle cx="260" cy="388" r="1" fill="#D85F00"/>
+              <circle cx="150" cy="338" r="1.5" fill="#FFB066"/>
+              <circle cx="240" cy="338" r="1" fill="#FFB066"/>
+              <circle cx="130" cy="339" r="1.2" fill="#D85F00"/>
+              <circle cx="260" cy="339" r="1" fill="#FFB066"/>
             </g>
 
             <g id="hotspots">
               <g class="hotspot-group" data-id="blade">
-                <circle class="hotspot-pulse" cx="300" cy="300" r="14"><animate attributeName="r" values="14;22;14" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="2s" repeatCount="indefinite"/></circle>
-                <circle class="hotspot" cx="300" cy="300" r="14"/>
-                <text class="hotspot-label" x="300" y="304">1</text>
+                <circle class="hotspot-pulse" cx="200" cy="262" r="14"><animate attributeName="r" values="14;22;14" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="2s" repeatCount="indefinite"/></circle>
+                <circle class="hotspot" cx="200" cy="262" r="14"/>
+                <text class="hotspot-label" x="200" y="266">1</text>
               </g>
               <g class="hotspot-group" data-id="upper-chuck">
-                <circle class="hotspot" cx="300" cy="230" r="14"/>
-                <text class="hotspot-label" x="300" y="234">2</text>
+                <circle class="hotspot" cx="200" cy="172" r="14"/>
+                <text class="hotspot-label" x="200" y="176">2</text>
               </g>
               <g class="hotspot-group" data-id="lower-chuck">
-                <circle class="hotspot" cx="300" cy="375" r="14"/>
-                <text class="hotspot-label" x="300" y="379">3</text>
+                <circle class="hotspot" cx="200" cy="410" r="14"/>
+                <text class="hotspot-label" x="200" y="414">3</text>
               </g>
               <g class="hotspot-group" data-id="table">
-                <circle class="hotspot" cx="200" cy="395" r="14"/>
-                <text class="hotspot-label" x="200" y="399">4</text>
+                <circle class="hotspot" cx="300" cy="359" r="14"/>
+                <text class="hotspot-label" x="300" y="363">4</text>
               </g>
               <g class="hotspot-group" data-id="hold-down">
-                <circle class="hotspot" cx="265" cy="343" r="14"/>
-                <text class="hotspot-label" x="265" y="347">5</text>
+                <circle class="hotspot" cx="177" cy="296" r="14"/>
+                <text class="hotspot-label" x="177" y="300">5</text>
               </g>
               <g class="hotspot-group" data-id="blower">
-                <circle class="hotspot" cx="325" cy="318" r="14"/>
-                <text class="hotspot-label" x="325" y="322">6</text>
+                <circle class="hotspot" cx="262" cy="232" r="14"/>
+                <text class="hotspot-label" x="262" y="236">6</text>
               </g>
               <g class="hotspot-group" data-id="speed">
-                <circle class="hotspot" cx="384" cy="285" r="14"/>
-                <text class="hotspot-label" x="384" y="289">7</text>
+                <circle class="hotspot" cx="406" cy="350" r="14"/>
+                <text class="hotspot-label" x="406" y="354">7</text>
               </g>
               <g class="hotspot-group" data-id="switch">
-                <circle class="hotspot" cx="384" cy="346" r="14"/>
-                <text class="hotspot-label" x="384" y="350">8</text>
+                <circle class="hotspot" cx="406" cy="398" r="14"/>
+                <text class="hotspot-label" x="406" y="402">8</text>
               </g>
             </g>
           </svg>

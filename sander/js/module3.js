@@ -1007,7 +1007,7 @@ if (typeof SequencePuzzle === 'function') {
   sec.id = 'grain-direction';
   sec.innerHTML = `
     <h3 style="display:flex;align-items:center;gap:8px;margin-bottom:6px">🪵 順木紋打磨 vs 逆紋刮痕</h3>
-    <p style="color:#64748b;font-size:14px;margin-bottom:14px">木材表面有一條條的「木紋」。<strong>順著木紋方向磨</strong>，砂紙留下的細刮痕會藏進紋理裡，看不出來；<strong>逆著木紋磨</strong>（垂直木紋）會留下橫向刮痕，平常不明顯，一上漆或上油就全部浮出來，特別難看。</p>
+    <p style="color:#64748b;font-size:14px;margin-bottom:14px">木材表面有一條條的「木紋」。<strong>順著木紋方向磨</strong>，砂紙留下的細刮痕會藏進紋理裡，看不出來；<strong>逆著木紋磨</strong>（垂直木紋）會留下橫越木紋的刮痕，平常不明顯，一上漆或上油就全部浮出來，特別難看。</p>
     <div style="text-align:center">
       <svg viewBox="0 0 460 210" style="width:100%;max-width:460px">
         <!-- 左：順紋 -->
@@ -1033,18 +1033,25 @@ if (typeof SequencePuzzle === 'function') {
             <path d="M 258 110 Q 345 106 432 112"/>
             <path d="M 258 135 Q 345 130 432 136"/>
           </g>
-          <!-- 橫向刮痕（垂直紋理的細白線）-->
-          <g stroke="rgba(255,240,220,.85)" stroke-width="1">
-            <line x1="300" y1="50" x2="298" y2="140"/>
-            <line x1="325" y1="48" x2="324" y2="142"/>
-            <line x1="352" y1="50" x2="350" y2="140"/>
-            <line x1="378" y1="47" x2="377" y2="142"/>
-            <line x1="402" y1="50" x2="400" y2="139"/>
+          <!-- 跨紋刮痕：與打磨方向同為直向、橫越水平木紋的短細白線 -->
+          <g stroke="rgba(255,240,220,.9)" stroke-width="1.2" stroke-linecap="round">
+            <line x1="278" y1="52" x2="277" y2="74"/>
+            <line x1="292" y1="96" x2="291" y2="118"/>
+            <line x1="305" y1="70" x2="304" y2="92"/>
+            <line x1="318" y1="118" x2="317" y2="140"/>
+            <line x1="330" y1="52" x2="329" y2="74"/>
+            <line x1="372" y1="58" x2="371" y2="80"/>
+            <line x1="384" y1="104" x2="383" y2="126"/>
+            <line x1="396" y1="74" x2="395" y2="96"/>
+            <line x1="410" y1="122" x2="409" y2="144"/>
+            <line x1="422" y1="60" x2="421" y2="82"/>
+            <line x1="286" y1="124" x2="285" y2="146"/>
+            <line x1="402" y1="46" x2="401" y2="68"/>
           </g>
           <!-- 打磨方向箭頭（垂直紋理）-->
           <line x1="345" y1="130" x2="345" y2="62" stroke="#dc2626" stroke-width="4" stroke-linecap="round" marker-end="url(#grainArrR)"/>
           <text x="345" y="30" text-anchor="middle" font-size="13" fill="#b91c1c" font-weight="800" font-family="Noto Sans TC,sans-serif">✗ 逆紋磨</text>
-          <text x="345" y="172" text-anchor="middle" font-size="11" fill="#b91c1c" font-family="Noto Sans TC,sans-serif">橫向刮痕 → 上漆後特別明顯</text>
+          <text x="345" y="172" text-anchor="middle" font-size="11" fill="#b91c1c" font-family="Noto Sans TC,sans-serif">橫越木紋的刮痕 → 上漆後特別明顯</text>
         </g>
         <defs>
           <marker id="grainArrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#22c55e"/></marker>

@@ -47,8 +47,13 @@
   const DEFS = `<defs><marker id="gArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>`;
   const T = '#64748b', W = '#a16207';
   const SKETCH = {
-    hammer: `<rect x="20" y="62" width="150" height="12" rx="5" fill="${W}"/><rect x="166" y="34" width="20" height="64" rx="3" fill="${T}"/>
-      ${mitt(46, 68, 0, '握末端')}${arrow(150, 22, 196, 40)}`,
+    hammer: `<rect x="20" y="61" width="152" height="12" rx="5" fill="${W}"/>
+      <path d="M188,52 Q190,24 160,12 L146,8 Q150,14 156,18 Q172,28 168,52 Z" fill="${T}"/>
+      <line x1="158" y1="17" x2="175" y2="46" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="166" y="50" width="24" height="34" rx="3" fill="${T}"/><path d="M169,84 L187,84 L189,100 L167,100 Z" fill="${T}"/><rect x="164" y="100" width="28" height="5" rx="1" fill="#475569"/>
+      <rect x="174" y="108" width="8" height="3" fill="#475569"/><line x1="178" y1="111" x2="178" y2="117" stroke="#475569" stroke-width="2"/><rect x="120" y="116" width="110" height="4" fill="#d6b88c"/>
+      <text x="124" y="34" font-size="9" fill="#334155" text-anchor="end" ${F}>羊角（起釘）</text><text x="160" y="96" font-size="9" fill="#334155" text-anchor="end" ${F}>鎚面</text>
+      ${mitt(46, 67, 0, '握末端')}<path d="M202,26 Q232,58 204,100" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#gArr)"/><text x="236" y="20" font-size="9" fill="#dc2626" text-anchor="end" ${F}>往下揮擊釘頭</text>`,
     driver: `<rect x="20" y="52" width="70" height="30" rx="12" fill="#dc2626"/><rect x="90" y="63" width="100" height="8" fill="#94a3b8"/><rect x="190" y="61" width="12" height="12" fill="${T}"/>
       ${mitt(56, 66, 0, '握握把')}<path d="M40 30 a14 6 0 1 0 28 0" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#gArr)"/>`,
     backsaw: `<polygon points="20,50 170,50 170,92 20,92" fill="#cbd5e1"/><rect x="20" y="44" width="150" height="8" fill="${T}"/>
