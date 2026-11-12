@@ -537,10 +537,10 @@ if (typeof SequencePuzzle === 'function') {
         ctx.globalAlpha = 1;
       }
 
-      // 火花
+      // 粉塵（工件是木頭：磨下來的是木屑粉塵，不是火花）
       sparkP.forEach((p, i) => {
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(250,204,21,${p.a})`; ctx.fill();
+        ctx.fillStyle = `rgba(176,128,74,${p.a})`; ctx.fill();
         p.x += p.vx; p.y += p.vy; p.vy += 0.2; p.a -= 0.04;
         if (p.a <= 0) sparkP.splice(i, 1);
       });
@@ -554,7 +554,7 @@ if (typeof SequencePuzzle === 'function') {
     function discLoop() {
       discAngle -= 0.04; // 逆時針旋轉
       if (discStage === 'correct') {
-        // 火花（正確：往左下噴）
+        // 粉塵（正確：往左下被帶走）
         if (Math.random() < 0.5) sparkP.push({ x: CX - R * 0.5 + (Math.random() - .5) * 20, y: CY + 20, vx: -Math.random() * 2, vy: Math.random() + 0.5, r: 2, a: 0.9 });
         if (sparkP.length > 30) sparkP.splice(0, 5);
       }
@@ -589,7 +589,7 @@ if (typeof SequencePuzzle === 'function') {
       const res = document.getElementById('disc-result');
       if (side === 'left') {
         discStage = 'correct';
-        res.innerHTML = `<div style="padding:12px 16px;background:#f0fdf4;border:2px solid #22c55e;border-radius:8px;color:#15803d;font-weight:700">✓ 正確！工件放在向下旋轉側，被砂盤壓住並穩定磨削，火花朝下噴出。</div>`;
+        res.innerHTML = `<div style="padding:12px 16px;background:#f0fdf4;border:2px solid #22c55e;border-radius:8px;color:#15803d;font-weight:700">✓ 正確！工件放在向下旋轉側，被砂盤壓住並穩定磨削，粉塵朝下被帶走。</div>`;
         if (typeof SoundFX !== 'undefined') SoundFX.win();
         const p = loadP(); p.module3_disc = true; saveP(p);
         showToast('🏅 盤式砂磨模擬通過！', 'good');

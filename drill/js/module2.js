@@ -27,7 +27,9 @@ const list = document.getElementById('scenario-list');
 SCENARIOS.forEach((s, i) => {
   const div = document.createElement('div');
   div.className = 'scenario';
-  div.innerHTML = `<h4>${s.q}</h4><div class="choice-grid"><button class="choice" data-q="${i}" data-c="a">A. ${s.a}</button><button class="choice" data-q="${i}" data-c="b">B. ${s.b}</button></div><div class="feedback-slot"></div>`;
+  // 兩個選項的顯示位置每題隨機（原本前 10 題正解是 b,a,b,a… 交替、後 5 題全是 a）；data-c 仍是原始代號，判分與作答紀錄不受影響
+  const order = Math.random() < 0.5 ? ['a', 'b'] : ['b', 'a'];
+  div.innerHTML = `<h4>${s.q}</h4><div class="choice-grid">${order.map((k, n) => `<button class="choice" data-q="${i}" data-c="${k}">${'AB'[n]}. ${s[k]}</button>`).join('')}</div><div class="feedback-slot"></div>`;
   list.appendChild(div);
 });
 const answered = new Set();
@@ -47,7 +49,9 @@ list.querySelectorAll('.choice').forEach(btn => btn.addEventListener('click', ()
   document.getElementById('progress-bar').style.width = Math.min(100, total / 1.8) + '%';
   if (answered.size === SCENARIOS.length) {
     if (SLQ) SLQ.finish({ score, max: SCENARIOS.length * 10 });
-    if (total >= 120) {
+    // 必修安全關：情境題要 15 題全對才通過（原本護具 30 分＋答對 9 題＝120 分就過，可以答錯 6 題安全題）
+    const wrongCount = SCENARIOS.length - score / 10;
+    if (wrongCount === 0) {
       document.getElementById('scenario-result').innerHTML = `<div class="feedback success" style="margin-top:20px"><strong>🏆 ${total} 分通過！</strong></div>`;
       document.getElementById('unlock').classList.remove('hidden');
       document.getElementById('next-btn').style.opacity = 1;
@@ -55,7 +59,7 @@ list.querySelectorAll('.choice').forEach(btn => btn.addEventListener('click', ()
       if (typeof SoundFX !== 'undefined') SoundFX.win();
       const p = loadP(); p.module2 = true; p.safetyPassed = true; saveP(p);
     } else {
-      document.getElementById('scenario-result').innerHTML = `<div class="feedback error" style="margin-top:20px">${total} 分，未達 120 分。護具關已完成不必重做，按下方按鈕重新作答情境題。<br><button type="button" class="btn btn-primary" id="retry-scenario" style="margin-top:12px">🔄 重新挑戰情境題</button></div>`;
+      document.getElementById('scenario-result').innerHTML = `<div class="feedback error" style="margin-top:20px">${total} 分，情境題答錯 ${wrongCount} 題。安全情境題要全部答對才能通過；護具關不必重做，請先看完上面每題的說明，再按下方按鈕重新作答情境題。<br><button type="button" class="btn btn-primary" id="retry-scenario" style="margin-top:12px">🔄 重新挑戰情境題</button></div>`;
       document.getElementById('retry-scenario').addEventListener('click', resetScenarios);
     }
   }
