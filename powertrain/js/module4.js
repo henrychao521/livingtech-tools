@@ -1,6 +1,6 @@
 // 動力與運輸 模組 4：效率模擬器
 // 基準：以中型房車 baseConsumption = 1.0；fuelMul 為房車的每百公里絕對耗能
-// （汽油 6 L、柴油 5.1 L、油電 3.6 L、電動 15 kWh、燃料電池 1.0 kg），其他車型乘上 baseConsumption
+// （汽油 6 L、柴油 5.1 L、油電 3.6 L、電動 15 kWh、燃料電池 0.8 kg），其他車型乘上 baseConsumption
 // 數據來源：US EPA Fuel Economy、IEA Global EV Outlook 2024、台灣能源局《車輛能源消耗指南》
 const VEHICLES = {
   sedan: { name: '中型房車', icon: '🚗', baseConsumption: 1, desc: '1500cc 級 4 門家用房車・基準耗能（汽油約 6 L/100km、電動約 15 kWh/100km）' },
@@ -16,7 +16,9 @@ const POWERS = {
   diesel: { name: '柴油內燃機', eff: 30, unit: 'L/100km', costPerUnit: 28, co2PerUnit: 2680, fuelMul: 5.1 },
   ev:     { name: '電動 EV',   eff: 90, unit: 'kWh/100km', costPerUnit: 5, co2PerUnit: 467, fuelMul: 15 },   // 467 g/kWh：能源署 114 年度電力排碳係數，與能源站 ENERGY_DATA.CO2_FACTOR 同值
   hybrid: { name: '油電混合',   eff: 40, unit: 'L/100km', costPerUnit: 30, co2PerUnit: 2350, fuelMul: 3.6 },
-  fc:     { name: '燃料電池',   eff: 60, unit: 'kg/100km', costPerUnit: 250, co2PerUnit: 10000, fuelMul: 1.0 },
+  // 燃料電池：0.8 kg/100km × 33.3 kWh/kg × 50% ≈ 13.3 kWh 到車輪，與其他動力（約 13～15 kWh/100km）是同一台車的行駛需求
+  // （原本 1.0 kg × 60% ＝ 20 kWh，比同一台車的汽油／電動版多 50%，前後不一致）
+  fc:     { name: '燃料電池',   eff: 50, unit: 'kg/100km', costPerUnit: 250, co2PerUnit: 10000, fuelMul: 0.8 },
 };
 
 // CO₂ 口徑：汽油／柴油只算排氣管排放；電動車以台灣電力排碳係數（經濟部能源署 114 年度 0.467 kg CO2e/度）計、
@@ -28,6 +30,13 @@ const CO2_NOTE = {
   hybrid: '只算排氣管排放（不含煉油、運輸）',
   ev: '車端零排放；此數字是發電端排放（台灣電力排碳係數約 0.47 kg/度，114 年度）',
   fc: '車端只排水；此數字是製氫排放（以天然氣製的灰氫約 10 kg CO₂/kg 計）',
+};
+
+// 畫面上的效率是車端（油箱／電池 → 車輪）效率；電動車、燃料電池另註明能源生產端的損失不在這個數字裡
+const EFF_NOTE = {
+  ice: '', diesel: '', hybrid: '',
+  ev: '只算電池 → 車輪；若把發電廠的損失也算進去，約 30–40%',
+  fc: '只算氫氣 → 車輪；製氫、壓縮、運送的損失不在這個數字裡',
 };
 
 const PK = 'pt_progress_v1';
@@ -55,6 +64,7 @@ function calc() {
   $('r-trees').textContent = trees.toFixed(2) + ' 棵';
   $('r-co2').style.color = totalCO2 > 50000 ? '#dc2626' : totalCO2 > 10000 ? '#eab308' : '#16A34A';
   $('r-co2-note').textContent = CO2_NOTE[pId];
+  $('r-eff-note').textContent = EFF_NOTE[pId];
   markUsed(pId);
 }
 

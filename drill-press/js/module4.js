@@ -99,7 +99,7 @@ function drawScene() {
   // 已鑽的孔
   if (state.holeDepth > 0) {
     ctx.fillStyle = '#000';
-    const hr = r.dia * 0.8;
+    const hr = r.dia * 0.6;   // 孔寬＝鑽頭寬（bitW = dia × 1.2，半寬 0.6）
     ctx.beginPath();
     ctx.ellipse(W/2, H - 213, hr, hr * 0.3, 0, 0, Math.PI * 2);
     ctx.fill();

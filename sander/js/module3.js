@@ -641,7 +641,13 @@ if (typeof SequencePuzzle === 'function') {
     const covered = new Uint8Array(COLS * ROWS);
     const burned = new Uint8Array(COLS * ROWS); // 0=正常 1=燒焦
     let sander = { x: -200, y: -200 };
-    let stillTimer = 0;
+    // 2026-11 審查：原本每個 pointermove 事件都替墊下格子加熱 0.03、每幀只散 0.002，
+    // 「緩慢但沒停」的正確做法反而燒焦，而且結果跟著觸控回報率與螢幕更新率變。
+    // 改成：移動只記覆蓋、不加熱；只有在同一處靜止超過 2 秒（實際經過時間）才開始加熱，和畫面寫的規則一致。
+    let stillMs = 0;          // 在同一處靜止了多久（毫秒，實際時間）
+    let lastT = 0;            // 上一幀的時間戳
+    let anchor = { x: -200, y: -200 };   // 判斷「有沒有移動」的基準點（手指微抖 4px 內算靜止）
+    const STILL_LIMIT_MS = 2000, HEAT_PER_S = 1.8, COOL_PER_S = 0.12;
     let heatMap = new Float32Array(COLS * ROWS);
     let orbAngle = 0;
     let orbOffset = { x: 0, y: 0 };
@@ -655,22 +661,24 @@ if (typeof SequencePuzzle === 'function') {
       return cy * COLS + cx;
     }
 
-    function coverUnder(x, y) {
+    function coverUnder(x, y, heatAdd) {
       for (let dy = -PAD_R; dy <= PAD_R; dy += CELL) {
         for (let dx = -PAD_R; dx <= PAD_R; dx += CELL) {
           if (dx * dx + dy * dy > PAD_R * PAD_R) continue;
           const idx = cellIdx(x + dx, y + dy);
           if (idx < 0) continue;
           covered[idx] = 1;
-          heatMap[idx] = Math.min(1, heatMap[idx] + 0.03);
-          if (heatMap[idx] > 0.85) burned[idx] = 1;
+          if (heatAdd > 0) {
+            heatMap[idx] = Math.min(1, heatMap[idx] + heatAdd);
+            if (heatMap[idx] > 0.85) burned[idx] = 1;
+          }
         }
       }
     }
 
-    function coolDown() {
+    function coolDown(dt) {
       for (let i = 0; i < heatMap.length; i++) {
-        heatMap[i] = Math.max(0, heatMap[i] - 0.002);
+        heatMap[i] = Math.max(0, heatMap[i] - COOL_PER_S * dt);
       }
     }
 
@@ -722,8 +730,8 @@ if (typeof SequencePuzzle === 'function') {
           ctx.fillStyle = '#7C3AED'; ctx.fill();
         }
         // 靜止警告
-        if (stillTimer > 60) {
-          const heat = Math.min(1, (stillTimer - 60) / 90);
+        if (stillMs > 1000) {
+          const heat = Math.min(1, (stillMs - 1000) / 1500);
           ctx.beginPath(); ctx.arc(sx, sy, PAD_R + 6 + heat * 10, 0, Math.PI * 2);
           ctx.strokeStyle = `rgba(220,38,38,${heat * 0.8})`; ctx.lineWidth = 3; ctx.stroke();
         }
@@ -733,13 +741,16 @@ if (typeof SequencePuzzle === 'function') {
       ctx.fillText('木板表面（移動砂盤均勻覆蓋）', BOARD_X + 6, BOARD_Y + 15);
     }
 
-    function orbLoop() {
+    function orbLoop(now) {
+      // 用實際經過時間（60Hz 與 120Hz 螢幕結果相同）；第一次直接呼叫沒有時間戳，dt 當 0
+      const dt = (typeof now === 'number' && lastT) ? Math.min(0.1, Math.max(0, (now - lastT) / 1000)) : 0;
+      if (typeof now === 'number') lastT = now;
       if (active && !done) {
-        stillTimer++;
-        if (stillTimer > 150) { // >2.5秒靜止 → 燒焦
-          coverUnder(sander.x, sander.y);
+        stillMs += dt * 1000;
+        if (stillMs > STILL_LIMIT_MS) { // 靜止超過 2 秒 → 開始加熱，約再 0.5 秒燒焦
+          coverUnder(sander.x, sander.y, HEAT_PER_S * dt);
         }
-        coolDown();
+        coolDown(dt);
       }
       drawBoard();
       const cov = calcCoverage();
@@ -770,22 +781,24 @@ if (typeof SequencePuzzle === 'function') {
       let cx, cy;
       if (e.touches) { cx = (e.touches[0].clientX - rect.left) * scaleX; cy = (e.touches[0].clientY - rect.top) * scaleY; }
       else { cx = (e.clientX - rect.left) * scaleX; cy = (e.clientY - rect.top) * scaleY; }
-      if (cx !== sander.x || cy !== sander.y) { stillTimer = 0; active = true; }
+      const ax = cx - anchor.x, ay = cy - anchor.y;
+      if (ax * ax + ay * ay > 16) { stillMs = 0; anchor = { x: cx, y: cy }; }
+      active = true;
       sander.x = cx; sander.y = cy;
-      coverUnder(cx, cy);
+      coverUnder(cx, cy, 0);   // 移動只記覆蓋，不加熱
     }
 
     canvas.addEventListener('pointermove', moveHandler);
     canvas.addEventListener('touchmove', e => { e.preventDefault(); moveHandler(e); }, { passive: false });
     // 指標離開畫布或放開觸控＝把砂磨機拿起來：停止累積靜止時間，不會在最後位置燒出黑點
-    const liftSander = () => { active = false; stillTimer = 0; };
+    const liftSander = () => { active = false; stillMs = 0; };
     canvas.addEventListener('pointerleave', liftSander);
     canvas.addEventListener('touchend', liftSander);
 
     document.getElementById('orb-reset').addEventListener('click', () => {
       covered.fill(0); burned.fill(0); heatMap.fill(0);
       sander = { x: -200, y: -200 };
-      stillTimer = 0; active = false; done = false;
+      stillMs = 0; anchor = { x: -200, y: -200 }; active = false; done = false;
       document.getElementById('orb-coverage').textContent = '0%';
       document.getElementById('orb-bar').style.width = '0';
       document.getElementById('orb-result').innerHTML = '';

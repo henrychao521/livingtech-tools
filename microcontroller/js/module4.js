@@ -9,7 +9,14 @@ const W = cv.width, H = cv.height;
 const $ = id => document.getElementById(id);
 
 let mode = 'blink';
-let t = 0;
+let t = 0;            // 動畫時間，單位＝1/60 秒（用實際經過時間累加，不看螢幕更新率）
+let lastNow = null;
+// 依實際經過毫秒數推進 t：60 Hz、120 Hz 螢幕上「30 格」都是 500 ms
+function advance(now) {
+  if (lastNow == null) lastNow = now;
+  t += Math.min(now - lastNow, 100) / (1000 / 60);   // 分頁切走再回來時最多補 100 ms
+  lastNow = now;
+}
 let ledOn = false;
 let buttonPressed = false;
 let distance = 50;
@@ -27,7 +34,7 @@ function setMode(m) {
   mode = m;
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.s === m));
   $('code').textContent = CODES[m];
-  t = 0;
+  t = 0; lastNow = null;
   ledOn = false;
   buttonPressed = false;
   distance = 50;
@@ -55,7 +62,7 @@ $('btn-toggle').addEventListener('click', () => {
 
 function draw() {
   if (document.hidden) { window.__rafPaused = true; return; }
-  t++;
+  advance(performance.now());
   ctx.fillStyle = '#1e293b';
   ctx.fillRect(0, 0, W, H);
 
@@ -169,12 +176,12 @@ function draw() {
       ctx.fillText('GND', 662, 370);
     }
   } else if (mode === 'distance') {
-    // 輸入：HC-SR04 → Arduino（訊號線一直有資料流入）
+    // HC-SR04 兩條訊號線方向相反：Trig＝Arduino 送出觸發脈衝（輸出）、Echo＝感測器回傳脈衝（輸入）
     ctx.strokeStyle = '#fbbf24';
-    ctx.lineWidth = 4;
+    ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(500, 240);
-    ctx.lineTo(270, 240);
+    ctx.moveTo(270, 231); ctx.lineTo(500, 231);   // Trig
+    ctx.moveTo(500, 249); ctx.lineTo(270, 249);   // Echo
     ctx.stroke();
     // 超音波 + 障礙物
     ctx.fillStyle = '#94a3b8';
@@ -189,7 +196,8 @@ function draw() {
     ctx.fillStyle = '#fff';
     ctx.font = '700 11px Inter';
     ctx.fillText('HC-SR04（輸入）', 535, 278);
-    ctx.fillText('Trig / Echo', 385, 230);
+    ctx.fillText('Trig：Arduino 送出觸發 →', 385, 222);
+    ctx.fillText('← Echo：感測器回傳', 385, 266);
     // 障礙物（隨距離移動）
     const obsX = 500 + 70 + distance * 1.8;
     ctx.fillStyle = active ? '#dc2626' : '#a16207';
@@ -252,12 +260,16 @@ function draw() {
 
   // 訊號流動小點
   if (mode === 'distance') {
-    // 感測器 → Arduino（右到左）、Arduino → 馬達（左到右）
+    // Trig：Arduino → 感測器（左到右）；Echo：感測器 → Arduino（右到左）；Arduino → 馬達（左到右）
+    const xTrig = 270 + ((t * 4) % 230);
     const x1 = 500 - ((t * 4) % 230);
     const x2 = 270 + ((t * 3) % 224);
     ctx.fillStyle = '#fbbf24';
     ctx.beginPath();
-    ctx.arc(x1, 240, 6, 0, Math.PI * 2);
+    ctx.arc(xTrig, 231, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(x1, 249, 5, 0, Math.PI * 2);
     ctx.fill();
     ctx.beginPath();
     ctx.arc(x2, 340, 6, 0, Math.PI * 2);

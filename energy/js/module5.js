@@ -41,7 +41,11 @@ state.forEach((a, i) => {
 function calc() {
   let kwhDay = 0;
   state.forEach((a, i) => {
-    const v = parseFloat(document.querySelectorAll('input')[i].value) || 0;
+    // 2026-11 審查：時數夾在 0–24（鍵盤可輸入負數或超過 24，會算出負的用電量）；超出範圍時把夾限後的值寫回輸入框
+    const inp = appsEl.querySelectorAll('input')[i];
+    const raw = parseFloat(inp.value) || 0;
+    const v = Math.min(24, Math.max(0, raw));
+    if (v !== raw) inp.value = v;
     a.hrs = v;
     kwhDay += (a.w * v) / 1000;
   });

@@ -10,7 +10,7 @@ const PROBLEMS = [
   },
   {
     title: '題 2：滑輪組吊重物',
-    desc: '一組動滑輪 + 定滑輪的滑輪組，繩子有 3 段支撐重物。要吊起重 60 kgw 的機具需要多大力氣？要拉繩子幾公尺才能讓機具上升 1 公尺？',
+    desc: '一組動滑輪 + 定滑輪的滑輪組，繩子有 3 段支撐重物。要吊起重 60 kgw 的機具需要多大力氣？要拉繩子幾公尺才能讓機具上升 1 公尺？（忽略摩擦與滑輪、繩子的重量）',
     hint: 'MA = 支撐重物的繩段數\n施力 = 抗力 ÷ MA\n拉繩距離 = 重物上升距離 × MA',
     formula: 'MA = 支撐繩段數 = 3 倍\n施力 = 60 ÷ 3 = 20 kgw\n拉繩距離 = 1 × 3 = 3 m',
     inputs: [{ label: 'MA', name: 'ma', ans: 3, unit: '倍' }, { label: '所需施力', name: 'f', ans: 20, unit: 'kgw' }, { label: '拉繩距離（機具升 1m）', name: 'd', ans: 3, unit: 'm' }],
@@ -18,7 +18,7 @@ const PROBLEMS = [
   },
   {
     title: '題 3：斜面推上卡車',
-    desc: '重 200 kgw 的貨物要推上卡車，車尾離地 1 m。斜面長 5 m。需要多大施力？',
+    desc: '重 200 kgw 的貨物要推上卡車，車尾離地 1 m。斜面長 5 m。需要多大施力？（忽略摩擦）',
     hint: 'MA = 斜面長度 ÷ 斜面高度\n施力 = 抗力 ÷ MA',
     formula: 'MA = 斜面長度 ÷ 斜面高度 = 5 ÷ 1 = 5 倍\n施力 = 200 ÷ 5 = 40 kgw',
     inputs: [{ label: 'MA', name: 'ma', ans: 5, unit: '倍' }, { label: '所需施力', name: 'f', ans: 40, unit: 'kgw' }],

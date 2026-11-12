@@ -104,6 +104,17 @@ const SLQ = window.SheetLog && SheetLog.quiz({ kind: 'quiz', questions: [
 
 // === 拖曳邏輯 ===
 const items = document.querySelectorAll('.draggable');
+// 配備卡片每次載入隨機排列（原本固定「4 個正確在前、3 個錯誤在後」，卡片副標也直接寫出答案）
+(function shuffleItems() {
+  const box = document.getElementById('dress-items');
+  if (!box) return;
+  const arr = Array.from(items);
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  arr.forEach(el => box.appendChild(el));
+})();
 const zones = document.querySelectorAll('.dropzone');
 const characterEl = document.getElementById('character');
 const characterSvg = characterEl.querySelector('svg');
@@ -201,17 +212,30 @@ function getWrongReason(id) {
   }[id] || '';
 }
 
+let fbTimer = null;
 function showFeedback(msg, type) {
   const fb = document.getElementById('dressup-feedback');
   fb.innerHTML = `<div class="feedback ${type}">${msg}</div>`;
-  setTimeout(() => fb.innerHTML = '', 4000);
+  clearTimeout(fbTimer);
+  fbTimer = setTimeout(() => fb.innerHTML = '', 4000);
 }
+
+// 服儀檢查過關條件：四樣正確配備都穿上，而且沒有拖過任何危險配備
+function dressupPassed(errors) { return errors === 0; }
 
 function checkDressupComplete() {
   const placed = document.querySelectorAll('.draggable.placed').length;
   if (placed === 4) {
-    if (typeof SoundFX !== 'undefined') SoundFX.unlock();
     if (SLQ && !SLQ.has('ppe')) SLQ.answer('ppe', dressupErrors === 0, { tries: dressupErrors + 1 });
+    // 滿分通關：拖錯過危險配備就不給過，重做服儀檢查（原本拖錯不扣分，錯 99 次仍是 100 分）
+    if (!dressupPassed(dressupErrors)) {
+      if (typeof SoundFX !== 'undefined') SoundFX.error();
+      clearTimeout(fbTimer);   // 重做按鈕不可被 4 秒後的自動清除洗掉
+      document.getElementById('dressup-feedback').innerHTML =
+        `<div class="feedback error">服儀檢查過程中拖了 ${dressupErrors} 次危險配備（手套、手機、飾品都不是安全配備）。這一關要零失誤才算通過，請重做一次。<br><button type="button" class="btn btn-primary" style="margin-top:12px" onclick="location.reload()">重做服儀檢查</button></div>`;
+      return;
+    }
+    if (typeof SoundFX !== 'undefined') SoundFX.unlock();
     document.getElementById('dressup-feedback').innerHTML =
       `<div class="feedback success">🎉 服儀檢查完成！${dressupErrors > 0 ? `（過程中錯誤 ${dressupErrors} 次，注意這些是常見的危險裝備）` : '一次到位，太棒了'}</div>`;
     renderScenarios();

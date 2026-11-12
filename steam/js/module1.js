@@ -41,6 +41,15 @@ document.getElementById('bits').addEventListener('click', e => {
 });
 
 // ---------- 文字編碼 ----------
+// 一個字元的 UTF-8 位元組（陣列）
+function utf8Bytes(ch) {
+  if (typeof TextEncoder !== 'undefined') return Array.from(new TextEncoder().encode(ch));
+  const cp = ch.codePointAt(0);   // 沒有 TextEncoder 時自己算
+  if (cp < 0x80) return [cp];
+  if (cp < 0x800) return [0xC0 | (cp >> 6), 0x80 | (cp & 63)];
+  if (cp < 0x10000) return [0xE0 | (cp >> 12), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63)];
+  return [0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63)];
+}
 function renderEncoded() {
   const s = document.getElementById('msg').value;
   if (!s) { document.getElementById('encoded').innerHTML = '<p class="muted">輸入一些文字看看。</p>'; return; }
@@ -54,13 +63,15 @@ function renderEncoded() {
       </tr></thead><tbody>
       ${[...s].map(c => {
         const code = c.codePointAt(0);
-        const over = code > 255;
+        // UTF-8 只有 0–127（ASCII）是 1 個位元組；128 以上（含 é、°、± 這類 128–255 的字）都要 2 個以上
+        const over = code > 127;
+        const bytes = over ? utf8Bytes(c) : null;
         return `<tr>
           <td style="padding:8px;border-bottom:1px solid #e2e8f0;font-weight:700;font-size:16px">${c === ' ' ? '␣' : c}</td>
           <td style="padding:8px;border-bottom:1px solid #e2e8f0;font-family:'JetBrains Mono',monospace">${code}</td>
           <td style="padding:8px;border-bottom:1px solid #e2e8f0;font-family:'JetBrains Mono',monospace">0x${code.toString(16).toUpperCase()}</td>
           <td style="padding:8px;border-bottom:1px solid #e2e8f0;font-family:'JetBrains Mono',monospace;color:#6D28D9;font-weight:700">
-            ${over ? `<span style="color:#dc2626">超過 255，需要多個位元組</span>` : code.toString(2).padStart(8, '0')}</td>
+            ${over ? `<span style="color:#dc2626">超過 127，UTF-8 要 ${bytes.length} 個位元組：${bytes.map(b => b.toString(16).toUpperCase().padStart(2, '0')).join(' ')}</span>` : code.toString(2).padStart(8, '0')}</td>
         </tr>`;
       }).join('')}
       </tbody></table></div>

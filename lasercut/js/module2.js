@@ -18,7 +18,7 @@ const STEPS = [
   { id: 's6', t: 'Download 傳送到控制器', sub: '把檔案送進機器',
     why: 'RDWorks 是先把整份工作下載到控制器再執行，不是即時連線。傳完之後電腦其實可以不用一直連著。' },
   { id: 's6b', t: '放置板材、對焦並設定原點', sub: '在機台上完成',
-    why: '板材要放平；<strong>焦點</strong>對在材料表面，能量才集中，否則「參數明明對卻切不斷」。再把雷射頭移到板材上要開始的位置按<strong>定位（設原點）</strong>——後面的掃框和加工都以這個原點為準，沒設好就會切到板材外面。' },
+    why: '板材要放平；<strong>焦點</strong>對在材料表面，能量才集中，否則「參數明明對卻切不斷」。再把雷射頭移到板材上要開始的位置按<strong>定位（設原點）</strong>——後面的掃框和加工都以這個原點為準，沒設好就會切到板材外面。（放板材、對焦可以提早做，只要在掃框之前完成就行。）' },
   { id: 's7', t: 'Frame 掃框確認位置', sub: '雷射頭空走一圈範圍',
     why: '<strong>最常被跳過、也最不該跳過的一步。</strong>三秒鐘確認加工範圍在板材內，避免切到台面或切在空氣中。' },
   { id: 's8', t: '開始加工並全程留守', sub: '人不能離開',
@@ -38,7 +38,7 @@ function shuffle() {
   order = STEPS.map(s => s.id);
   // 確保打亂後不等於正解
   do { for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; } }
-  while (order.join() === STEPS.map(s => s.id).join());
+  while (judgeOrder(order).every(Boolean));
   render();
 }
 
@@ -64,9 +64,25 @@ function renderExplain() {
     </div>`).join('');
 }
 
+// 2026-11 審查：原本只接受唯一一種順序，但「確認圖面尺寸／建立圖層」沒有先後依存，
+// 「放置板材、對焦並設定原點」實務上也常在一開始就做，合理的排法會被判錯。
+// 改成只檢查真正有先後關係的步驟（[前, 後]）；沒被任何一條違反牽連的步驟標綠色。
+const MUST_BEFORE = [
+  ['s1', 's2'], ['s1', 's3'],              // 先有圖，才能量尺寸、分圖層
+  ['s3', 's4'],                            // 先分圖層，才能逐層設參數
+  ['s2', 's6'], ['s4', 's5'], ['s5', 's6'],// 尺寸確認、參數→預覽 都要在傳送之前
+  ['s6', 's7'], ['s6b', 's7'],             // 檔案傳到控制器、原點設好，才掃框
+  ['s7', 's8'],                            // 掃框確認後才開始加工
+];
+function judgeOrder(ord) {
+  const pos = {}; ord.forEach((id, i) => { pos[id] = i; });
+  const bad = new Set();
+  MUST_BEFORE.forEach(([a, b]) => { if (pos[a] > pos[b]) { bad.add(a); bad.add(b); } });
+  return ord.map(id => !bad.has(id));
+}
+
 function checkOrder() {
-  const correct = STEPS.map(s => s.id);
-  const marks = order.map((id, i) => id === correct[i]);
+  const marks = judgeOrder(order);
   const nRight = marks.filter(Boolean).length;
   if (SLQ) { SLQ.answer('order', order.map(id => STEPS.findIndex(s => s.id === id))); if (nRight === STEPS.length) SLQ.finish(); }
   render(marks);
@@ -83,7 +99,7 @@ function checkOrder() {
     if (typeof showToast === 'function') showToast('🎉 順序正確！', 'good');
   } else {
     v.className = 'verdict bad';
-    v.innerHTML = `❌ 對了 ${nRight} / ${STEPS.length} 步（綠色是位置正確的）。想一想：<strong>要先有圖，還是先設參數？傳送之前該不該先預覽？</strong>`;
+    v.innerHTML = `❌ ${nRight} / ${STEPS.length} 步的先後沒問題（綠色）；紅色的步驟和別的步驟先後顛倒了。想一想：<strong>要先有圖，還是先設參數？傳送之前該不該先預覽？</strong>`;
     progEl.textContent = `排序 ${nRight} / ${STEPS.length}`;
     if (typeof SoundFX !== 'undefined') SoundFX.pop();
   }

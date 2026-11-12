@@ -53,7 +53,7 @@ function buildControls() {
       const want = parseFloat(e.target.value);
       const r = arm.setPush(i, want);
       if (r.limited) e.target.value = r.push.toFixed(1);
-      const masterEnd = !r.limited && r.push >= arm.master.stroke - 0.05 && arm.fill < arm.slave.area * arm.slave.stroke - 1;
+      const masterEnd = !r.limited && r.push >= arm.master.stroke - 0.05 && arm.reach < arm.slave.area * arm.slave.stroke - 1;
       $('nt' + i).className = 'ax-note' + (r.limited || masterEnd ? ' warn' : '');
       $('nt' + i).textContent = r.limited ? limitText(i, want > r.push) : masterEnd ? limitText(i, true) : j.dir;
       updateCtlText();
@@ -65,8 +65,10 @@ function limitText(i, pushing) {
   if (pushing) {
     if (i === 3 && (held || openAround)) return '爪碰到瓶身、夾住了：水推不進從動針筒，所以主動針筒推不動';
     if (i === 3 && ax.xsMax < arm.slave.stroke - 0.01) return '兩片爪尖已經碰在一起，推不動了';
-    if (arm.fill < arm.slave.area * arm.slave.stroke - 1 && ax.push >= arm.master.stroke - 0.06)
-      return `主動針筒（${arm.masterMl} ml）已推到底，水量只夠從動針筒走一部分行程`;
+    if (arm.reach < arm.slave.area * arm.slave.stroke - 1 && ax.push >= arm.master.stroke - 0.06)
+      return arm.air && arm.master.area * arm.master.stroke >= arm.slave.area * arm.slave.stroke - 1
+        ? `主動針筒（${arm.masterMl} ml）已推到底：一部分行程用來壓扁空氣，從動針筒走不到全行程`
+        : `主動針筒（${arm.masterMl} ml）已推到底，水量只夠從動針筒走一部分行程`;
     return '從動針筒已伸到行程上限：水不可壓縮，主動端推不動';
   }
   return '從動針筒已縮到底（主動端拉到這裡就拉不回來了）';
@@ -75,7 +77,7 @@ function syncSliders() {
   H.JOINTS.forEach((j, i) => {
     const s = $('s' + i);
     s.max = arm.master.stroke.toFixed(1);
-    s.min = arm.p0.toFixed(1);
+    s.min = arm.pushLimits(i).min.toFixed(1);   // 有空氣時可以比起始位置多拉一段，把空氣拉開、讓從動端完全縮回
     s.value = arm.axes[i].push.toFixed(1);
     $('nt' + i).className = 'ax-note';
     $('nt' + i).textContent = j.dir;
@@ -87,7 +89,9 @@ function specText() {
   const ratio = S.area / M.area;
   return `主動 ${M.ml} ml（內徑約 ${M.id} mm）→ 從動 ${S.ml} ml（內徑約 ${S.id} mm）：主動端推 1 mm，從動端伸出 ${(1 / ratio).toFixed(2)} mm` +
     (M.area * M.stroke < S.area * S.stroke - 1 ? `；主動針筒的水只夠從動端走 ${(M.area * M.stroke / S.area).toFixed(0)} / ${S.stroke.toFixed(0)} mm，有些動作做不到（例如基座轉不到左邊的目標）——主動針筒容量要不小於從動針筒` : '') +
-    (arm.air ? '；管內有 1.5 ml 空氣（簡化：只模擬換方向時的空推，沒有模擬受力時的回彈）' : '');
+    (arm.air ? '；管內有 1.5 ml 空氣（簡化：只模擬換方向時的空推，沒有模擬受力時的回彈）' : '') +
+    (arm.air && M.area * M.stroke >= S.area * S.stroke - 1 && arm.reach < S.area * S.stroke - 1
+      ? `；推、拉各有一段空推，${M.ml} ml 主動針筒剩下的行程只夠從動端走 ${(arm.reach / S.area).toFixed(0)} / ${S.stroke.toFixed(0)} mm，基座轉不到左邊的目標——把空氣排乾淨，或換容量更大的主動針筒` : '');
 }
 function updateCtlText() {
   const p = arm.pose();

@@ -64,7 +64,8 @@ function updateValueDisplays() {
 }
 function updateEstimates() {
   const r = calc();
-  els.eRemove.textContent = `約 ${r.remove.toFixed(2)} mm`;
+  // 2026-11 審查：320 號、極快、1 秒會四捨五入成「約 0.00 mm」，看起來像完全沒磨到
+  els.eRemove.textContent = r.remove > 0 ? `約 ${r.remove.toFixed(2)} mm` : '不到 0.01 mm';
   els.eRa.textContent = `${r.ra} μm`;
   els.eHeat.textContent = r.heatLabel;
   els.eHeat.style.color = r.heatLabel === '低' ? '#22c55e' : r.heatLabel === '中' ? '#eab308' : '#dc2626';
@@ -172,10 +173,20 @@ function drawScene() {
 function tickSim() {
   if (!state.sanding) return;
   const r = calc();
-  // 工件移動
-  state.workpieceX += r.feed * 0.4;
-  // 表面變光滑（Ra 越小越光滑）
-  state.surface = Math.max(0, state.surface - (1 / (r.gi + 1)) * 0.005);
+  // 2026-11 審查：累加一律用實際經過時間（60Hz 與 120Hz 螢幕結果相同）；f＝相當於幾個 60Hz 畫格
+  const now = Date.now();
+  const dt = Math.min(0.1, Math.max(0, (now - (state.lastTick || now)) / 1000));
+  state.lastTick = now;
+  const f = dt * 60;
+  // 工件移動：依進料速度在砂帶上來回推，磨滿滑桿設定的接觸時間才結束
+  // （原本單向走到底就結束，快速進料 2.7～4.4 秒就跑出砂帶，但判定仍照滑桿的接觸時間算）
+  state.workpieceX += state.dir * r.feed * 0.4 * f;
+  if (state.workpieceX > 500) { state.workpieceX = 500; state.dir = -1; }
+  if (state.workpieceX < 160) { state.workpieceX = 160; state.dir = 1; }
+  // 表面紋理：往「這個粒度磨得出來的粗糙度」靠近（60 號停在最粗、320 號最細），和畫面顯示的 Ra 同方向
+  // （原本用 1/(粒度序+1) 當變平滑的速度，結果 60 號 3 秒就磨平、320 號還很粗，和 Ra 相反）
+  const target = GRIT_RA[r.grit] / GRIT_RA[60];
+  state.surface += (target - state.surface) * (1 - Math.exp(-2 * dt));
   // 產生粉塵
   if (Math.random() < 0.5) {
     state.dust.push({
@@ -188,7 +199,7 @@ function tickSim() {
     });
   }
   // 過熱
-  if (r.heatScore > 1.3 && Math.random() < (r.heatScore - 1) * 0.3) {
+  if (r.heatScore > 1.3 && Math.random() < (r.heatScore - 1) * 0.3 * f) {
     state.smoke.push({
       x: state.workpieceX + 50,
       y: 220 - 60 - 25,
@@ -196,14 +207,15 @@ function tickSim() {
       alpha: 0.7,
       vy: -0.8,
     });
-    if (r.heatScore > 1.8 && Math.random() < 0.05) state.burned = true;
   }
+  // 燒焦機率與原本 60Hz 時相同（冒煙機率 × 0.05），改成依經過時間換算
+  if (r.heatScore > 1.8 && Math.random() < (r.heatScore - 1) * 0.3 * 0.05 * f) state.burned = true;
   // 粒子更新
   state.dust = state.dust.filter(d => { d.x += d.vx; d.y += d.vy; d.alpha -= 0.015; return d.alpha > 0; });
   state.smoke = state.smoke.filter(s => { s.y += s.vy; s.r += 0.2; s.alpha -= 0.012; return s.alpha > 0; });
 
   // 結束條件
-  if (state.workpieceX > 500 || (Date.now() - state.startTime) / 1000 > r.time) {
+  if ((now - state.startTime) / 1000 >= r.time) {
     state.sanding = false;
     showResult();
   }
@@ -249,6 +261,8 @@ function loop() {
 
 function startSand() {
   state.sanding = true;
+  state.dir = 1;
+  state.lastTick = Date.now();
   state.workpieceX = 180;
   state.surface = 1.0;
   state.burned = false;

@@ -160,6 +160,7 @@ function solveScenario() {
     <div class="fem-stat"><span class="label">最小 SF</span><span class="value" style="color:${minSF<2?'#dc2626':minSF<2.5?'#ca8a04':'#16a34a'}">${isFinite(minSF)?minSF.toFixed(2):'∞'}</span></div>
     <div class="fem-stat"><span class="label">橋重</span><span class="value">${totalWeight.toFixed(0)} kg</span></div>
     <div class="fem-stat"><span class="label">材料</span><span class="value">${mat.name}</span></div>
+    <div style="font-size:12px;line-height:1.6;color:var(--text-muted);margin-top:8px">※ 這裡的 SF 只檢核材料強度（桿件應力），沒有檢核挫屈。細長的受壓桿實際上可能還沒到抗壓強度就先挫屈（突然側彎），真實設計要另外檢核。</div>
   `;
 
   // 評星

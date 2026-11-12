@@ -76,7 +76,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
     {
       id: 'sic', name: '碳化矽', en: 'Silicon Carbide (SiC)', color: '#1e293b', hv: 2500,
       grit: '80–400', materials: '玻璃 · 陶瓷 · 石材 · 非鐵金屬',  tag: '⚡ 最鋒利',
-      note: '硬度僅次於鑽石，磨粒極為鋒利。常用於磨玻璃、陶瓷、石材或矽、鍺等半導體材料。',
+      note: '這裡四種砂紙磨料中硬度最高（鑽石、立方氮化硼這類超硬磨料比它更硬），磨粒極為鋒利。常用於磨玻璃、陶瓷、石材或矽、鍺等半導體材料。',
       warn: '磨粒脆、耗損快；不適合磨鐵金屬（會與鐵反應降低效率）。',
       svgGrains: `<polygon points="20,30 28,10 36,30" fill="#334155"/><polygon points="50,28 58,8 66,28" fill="#1e293b"/><polygon points="78,32 86,12 94,32" fill="#334155"/><polygon points="106,26 114,6 122,26" fill="#1e293b"/>`,
     },

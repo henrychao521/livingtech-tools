@@ -2,7 +2,7 @@
 const STEPS = [
   { title: '建模 / 取得 STL', desc: '從 Tinkercad、Fusion 360、Blender 等軟體匯出 STL 檔案，或從 Thingiverse、Printables 下載現成模型。', tip: 'STL 檔本身沒有顏色與材質資訊，只記錄三角面。', warn: null, anim: 'stl' },
   { title: '匯入切片軟體', desc: '常用切片軟體：Cura（免費）、PrusaSlicer（免費）、Bambu Studio。把 STL 拖入軟體，選擇你的印表機型號。', tip: '確認模型擺放方向：底面要平、避免懸空。', warn: null, anim: 'slicer' },
-  { title: '調整切片參數', desc: '層高（0.2mm 標準）、填充密度（15–20% 一般、80%+ 結構件）、列印速度（50–100mm/s）、支撐（懸空角度 > 45° 才需要）。', tip: '初學者：使用內建「PLA 標準」配置即可。', warn: null, anim: 'params' },
+  { title: '調整切片參數', desc: '層高（0.2mm 標準）、填充密度（15–20% 一般、約 50% 結構件、80% 以上只用在特別要求強度的零件）、列印速度（50–100mm/s）、支撐（懸空角度 > 45° 才需要）。', tip: '初學者：使用內建「PLA 標準」配置即可。', warn: null, anim: 'params' },
   { title: '匯出 G-code', desc: '切片完成後匯出 .gcode 檔，存到 SD 卡或透過 Wi-Fi / USB 傳給印表機。預估時間和耗材重量會顯示在切片軟體中。', tip: '檔名要避免中文與空格，部分機型不認得。', warn: null, anim: 'gcode' },
   { title: '預熱噴頭與熱床', desc: 'PLA：噴頭 200°C / 熱床 60°C\nPETG：噴頭 240°C / 熱床 85°C\nABS：噴頭 250°C / 熱床 100°C\n預熱完成才進行校正——熱脹冷縮會改變高度。', tip: '可在切片時順便預熱，等到列印開始溫度也達標。', warn: '預熱後噴頭與熱床都很燙，校正時手只拿紙，不要碰噴嘴、加熱塊與熱床表面。', anim: 'heat' },
   { title: '熱床校正', desc: '預熱完成後 → 將噴頭手動移到四角 → 用 A4 紙確認摩擦阻力 → 微調螺絲。某些機型有自動調平（auto bed leveling）。', tip: 'A4 紙能略微通過、有阻力是最佳距離（約 0.1mm）。', warn: '校正不準是「首層失敗」最大原因。', anim: 'calibrate' },
@@ -484,7 +484,8 @@ if (typeof Interactions !== 'undefined') {
   Interactions.SequencePuzzle({
     container: '#seq-puzzle',
     items: STEPS.map(s => s.title),
-    title: '把打亂的步驟排回正確順序',
+    // 2026-11 審查：預熱其實可以和切片同時進行，但排序題只認一種順序，題目先講清楚以哪個順序為準
+    title: '把打亂的步驟排回上方教學的順序（先完成切片、匯出，再預熱、校正）',
     onComplete: () => {
       try {
         const k = 'printer3d_progress_v1';

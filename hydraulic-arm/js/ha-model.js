@@ -89,8 +89,11 @@
     const air = opts.air || 0;           // 殘留空氣：要先被壓縮或拉開，從動端才會動
     const dead = air * 0.5;              // 推／拉換向時，空氣被壓縮（或拉開）吃掉的體積（約一半，示意值）
     // 充水量：主動端「全拉出」時從動端「全縮回」，總水量取兩者容量較小的一邊（避免從動端被推出筒外）
-    // 有殘留空氣時，空氣佔掉一部分容量，水要少裝一點；再多留「空推量」的空間，主動端才能多拉一段把空氣拉開、讓從動端完全縮回
-    const fill = Math.min(M.area * M.stroke, Sl.area * Sl.stroke) - air - dead;
+    // 有殘留空氣時，主動針筒要多出「推的空推量＋拉的空推量」（各 dead）的行程，從動端才走得完：
+    //   reach＝從動端實際走得到的體積＝min(從動容量, 主動容量 − 2×dead)
+    // 主動針筒和從動一樣大（或更小）時，這段行程擠不出來，手臂就動得少；主動針筒夠大（20 ml）就能多裝一點水補回來
+    const reach = Math.min(Sl.area * Sl.stroke, M.area * M.stroke - 2 * dead);
+    const fill = reach + dead - air;
     // 主動針筒的起始推入量：從動端全縮回時，水（和空氣）全部在主動針筒裡；大針筒或有空氣時只裝一部分，所以一開始就推進了一段
     const p0 = M.stroke - (fill + air) / M.area;
     const jawMech = extForAngle(3, JAW.alphaMin);   // 兩爪尖相碰時的伸出量（機械上限）
@@ -104,7 +107,7 @@
       xsMin: 0,
     }));
     const arm = {
-      masterMl, master: M, slave: Sl, fill, p0, air, dead, axes,
+      masterMl, master: M, slave: Sl, fill, reach, p0, air, dead, axes,
       // 主動針筒最多能推多少（水不可壓縮：從動端到底，主動端就推不動）
       pushLimits(i) {
         const ax = axes[i];

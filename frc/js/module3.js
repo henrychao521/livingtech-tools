@@ -13,7 +13,7 @@ const STEPS = [
     title: 'Research：研究既有解決方案',
     desc: '看上屆比賽影片、頂尖隊伍的 reveal video、Chief Delphi 討論。理解別人怎麼解、有沒有可借用的設計。',
     deliverable: '參考設計清單（連結 + 截圖 + 為什麼有效）',
-    tip: '推薦觀看：Ri3D（48 小時造機器人挑戰）、Reveal Videos、Team 254/1678 的 build blog。',
+    tip: '推薦觀看：Ri3D（Robot in 3 Days，賽季開始後 3 天內造出機器人的挑戰）、Reveal Videos、Team 254/1678 的 build blog。',
     warn: '參考別隊的設計不可恥，但一定要標明出處；照抄而不註明就是抄襲。學習 ≠ 直接複製。',
   },
   {

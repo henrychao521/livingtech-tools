@@ -47,21 +47,46 @@ document.querySelectorAll('.config-option').forEach(opt => {
   });
 });
 
+// 得分計算（update 與「升級哪一項加分最多」的建議共用同一套算式）
+function calcScore(cfg) {
+  const d = DRIVES[cfg.drive];
+  const m = MANIPS[cfg.manip];
+  const a = AUTOS[cfg.auto];
+  const e = ENDS[cfg.end];
+  // Teleop 估算：manipulator 得分 * 移動速度因子 * 可靠度
+  const teleopMatchCount = m.teleopScore * (d.speed / 4) * (m.reliability / 5);
+  // 走出起點（mobility）只靠底盤移動，不受機構上限影響；要得分的自動程式才受機構 autoCap 限制
+  const autoScore = cfg.auto === 'basic' ? a.score : Math.min(a.score, m.autoCap * (a.complexity / 5 + 0.3));
+  const endScore = e.score;
+  // 防守得分 (drive 影響)
+  const defenseBonus = d.defense * 1.5;
+  return { teleopMatchCount, autoScore, endScore, defenseBonus, total: teleopMatchCount + autoScore + endScore + defenseBonus };
+}
+
+// 2026-11 審查：原本固定寫「先升 manipulator > autonomous > drivetrain > endgame」，但照這個計分模型，
+// 基準配置單獨升級終局 +10～18 分、機構只 +2.5～4 分，照建議做反而加分最少。改成依模型實算「只改一項時加分最多的是哪一項」。
+const CAT_TABLE = { drive: [DRIVES, '底盤'], manip: [MANIPS, '機構'], auto: [AUTOS, '自動期'], end: [ENDS, '終局'] };
+function bestUpgrade(cfg) {
+  const base = calcScore(cfg).total;
+  let best = null;
+  Object.keys(CAT_TABLE).forEach(cat => {
+    Object.keys(CAT_TABLE[cat][0]).forEach(id => {
+      if (id === cfg[cat]) return;
+      const gain = calcScore(Object.assign({}, cfg, { [cat]: id })).total - base;
+      if (gain > 0.05 && (!best || gain > best.gain)) best = { cat, id, gain, label: CAT_TABLE[cat][1] + '改成「' + CAT_TABLE[cat][0][id].name + '」' };
+    });
+  });
+  return best;
+}
+
 function update() {
   const d = DRIVES[CONFIG.drive];
   const m = MANIPS[CONFIG.manip];
   const a = AUTOS[CONFIG.auto];
   const e = ENDS[CONFIG.end];
 
-  // 得分計算
-  // Teleop 估算：manipulator 得分 * 移動速度因子 * 可靠度
-  const teleopMatchCount = m.teleopScore * (d.speed / 4) * (m.reliability / 5);
-  // 走出起點（mobility）只靠底盤移動，不受機構上限影響；要得分的自動程式才受機構 autoCap 限制
-  const autoScore = CONFIG.auto === 'basic' ? a.score : Math.min(a.score, m.autoCap * (a.complexity / 5 + 0.3));
-  const endScore = e.score;
-  // 防守得分 (drive 影響)
-  const defenseBonus = d.defense * 1.5;
-  const totalScore = Math.round(teleopMatchCount + autoScore + endScore + defenseBonus);
+  const { teleopMatchCount, autoScore, endScore, defenseBonus, total } = calcScore(CONFIG);
+  const totalScore = Math.round(total);
 
   document.getElementById('total-score').textContent = totalScore;
 
@@ -83,9 +108,10 @@ function update() {
   const endTip = nextEnd
     ? `可考慮把 endgame 升級為${ENDS[nextEnd].name}（+${ENDS[nextEnd].score - e.score} 分）。`
     : 'endgame 已是最高的合作爬，下一步可強化自動期或提高機構可靠度。';
-  const manipTip = (CONFIG.manip === 'shooter' || CONFIG.manip === 'combo')
-    ? '建議：機構已有射擊能力，下一步先提高可靠度、加強自動期或升級底盤。'
-    : '建議：把 manipulator 升級或加入射擊機構，可大幅提升 teleop 得分。';
+  const up = bestUpgrade(CONFIG);
+  const upTip = up
+    ? `建議：照這個計分模型，目前只改一項時加分最多的是把${up.label}（約 +${up.gain.toFixed(1)} 分）；實際還要一併考量設計難度與可靠度。`
+    : '建議：這個計分模型裡已經沒有單獨改一項就能加分的選擇，下一步先提高可靠度。';
   let rec = '';
   let recClass = '';
   if (totalScore >= 55) {
@@ -95,10 +121,10 @@ function update() {
     rec = '✅ <strong>穩健配置！</strong>實用度高，適合多數隊伍。在區域賽應能進入中段。' + endTip;
     recClass = 'success';
   } else if (totalScore >= 25) {
-    rec = '⚠️ <strong>基本配置！</strong>能比賽但難拿名次。' + manipTip;
+    rec = '⚠️ <strong>基本配置！</strong>能比賽但難拿名次。' + upTip;
     recClass = 'warn';
   } else {
-    rec = '❌ <strong>太基礎了！</strong>這套配置在大部分賽季可能僅能 mobility + park。建議至少升級一個項目，比例考量：先升 manipulator > autonomous > drivetrain > endgame。';
+    rec = '❌ <strong>太基礎了！</strong>這套配置在大部分賽季可能僅能 mobility + park。至少升級一個項目。' + upTip;
     recClass = 'bad';
   }
   // 額外提醒

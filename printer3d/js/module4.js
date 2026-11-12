@@ -7,12 +7,14 @@ const params = { model: 'benchy', layer: 0.2, infill: 20, speed: 60, temp: 200 }
 let printState = { running: false, progress: 0, startTime: 0 };
 
 // 模型形狀（簡化 2D 投影 + 高度）
+// shellFrac＝外殼（外牆＋頂底層）佔模型體積的比例，不受填充率影響；各模型不同：
+//   實心方塊／圓柱：外牆 0.8 mm、頂底約 1 mm → 約 15%；Benchy 是薄壁船體，外殼佔一半以上
 const MODELS = {
-  cube: { name: '立方體', width: 30, height: 30, layers: 150, volumeFactor: 1, color: '#06B6D4', shape: 'rect' },
-  cylinder: { name: '圓柱', width: 30, height: 40, layers: 200, volumeFactor: 0.785, color: '#10B981', shape: 'circle' },
+  cube: { name: '立方體', width: 30, height: 30, layers: 150, volumeFactor: 1, shellFrac: 0.16, color: '#06B6D4', shape: 'rect' },
+  cylinder: { name: '圓柱', width: 30, height: 40, layers: 200, volumeFactor: 0.785, shellFrac: 0.15, color: '#10B981', shape: 'circle' },
   // Benchy 是 60×31×48 mm 的船，不是方底；用 width² 會把體積灌大約 5 倍
   // （原本顯示 61 g，實際 0.2mm/20% 約 11-13 g）。depth 與實心佔比改用實測值。
-  benchy: { name: '3D Benchy', width: 60, depth: 31, height: 48, layers: 240, volumeFactor: 0.174, color: '#8B5CF6', shape: 'boat' },
+  benchy: { name: '3D Benchy', width: 60, depth: 31, height: 48, layers: 240, volumeFactor: 0.174, shellFrac: 0.55, color: '#8B5CF6', shape: 'boat' },
   vase: { name: '花瓶', width: 40, height: 80, layers: 400, volumeFactor: 0.5, color: '#EC4899', shape: 'vase' },
 };
 
@@ -22,20 +24,26 @@ function recalcEstimates() {
   const layers = Math.round(m.height / params.layer);
   // 總體積 (cm³) = w*h*model factor / 1000
   const totalVolume = m.width * (m.depth || m.width) * m.height * m.volumeFactor / 1000;
-  // 有效體積：殼約 30% 不受填充影響 + 內部 70% 依填充率
-  // (infill=100% → 100%, infill=20% → 44%, infill=0% → 30%)
-  const effVolume = totalVolume * (0.3 + 0.7 * params.infill / 100);
+  // 有效體積（實際擠出的塑膠）：外殼不受填充影響 + 內部依填充率
+  // Benchy 0.2 mm／20%：15.53 cm³ × (0.55 + 0.45×0.2) × 1.24 ≈ 12.3 g（實際約 11–13 g；原本一律用殼 30% 只算出 8.5 g）
+  const shell = m.shellFrac != null ? m.shellFrac : 0.3;
+  const effVolume = totalVolume * (shell + (1 - shell) * params.infill / 100);
   // 重量 = 有效體積 × PLA 密度 1.24 g/cm³（Prusament TDS）
   const weight = effVolume * 1.24;
-  // 時間估算（分鐘）：時間 ∝ 層數 / 速度（層越薄、層數越多 → 時間越長）
-  // 經驗常數 1.8 讓 0.2mm/20%/60mm/s 的 benchy 約 1.5 小時（與 Cura/Prusa 估計相近）
-  const time = layers * m.width * m.volumeFactor * (1 + params.infill / 100) / params.speed * 1.8;
+  // 時間估算（分鐘）：擠出體積 ÷ 每秒擠出量（層高 × 線寬 0.4 mm × 速度），再乘上空移、加減速的經驗係數
+  // 係數 2.6 讓 0.2mm/20%/60mm/s 的 Benchy 約 1.5 小時；層越薄、速度越慢、填充越多 → 時間越長
+  // （原本用「層數 × 寬度」估，30 mm 方塊會算成 2 時 42 分，比 Benchy 還多 80%）
+  const LINE_W = 0.4, TIME_K = 2.6;
+  const time = effVolume * 1000 / (params.layer * LINE_W * params.speed) / 60 * TIME_K;
   // 列印溫度：本模擬以 PLA 計算（重量也用 PLA 密度），PLA 適溫約 190–220°C，偏離就扣品質分
   const TEMP_OK = [190, 220];
   const tempDev = params.temp < TEMP_OK[0] ? TEMP_OK[0] - params.temp : params.temp > TEMP_OK[1] ? params.temp - TEMP_OK[1] : 0;
   const tempPenalty = Math.min(40, tempDev * 2);
-  // 品質評分（綜合層高 + 速度 + 溫度）
-  const quality = Math.max(0, Math.min(100, 100 - (params.layer - 0.1) * 200 - (params.speed - 50) * 0.5 + (params.infill - 20) * 0.2 - tempPenalty));
+  // 外觀品質評分（層高 + 速度 + 溫度）；填充率影響的是強度與重量，不影響外表面，另列「強度」
+  const quality = Math.max(0, Math.min(100, 100 - (params.layer - 0.1) * 200 - (params.speed - 50) * 0.5 - tempPenalty));
+  const strength = params.infill >= 60 ? '高' : params.infill >= 15 ? '中' : '低';
+  const strEl = document.getElementById('e-strength');
+  if (strEl) strEl.textContent = `${strength}（填充 ${params.infill}%）`;
   const tempNote = document.getElementById('e-temp-note');
   if (tempNote) {
     tempNote.textContent = params.temp < TEMP_OK[0] ? '⚠️ PLA 溫度過低：容易擠出不足、層間黏不牢'
@@ -46,8 +54,9 @@ function recalcEstimates() {
 
   document.getElementById('e-layers').textContent = layers + ' 層';
   document.getElementById('e-weight').textContent = weight.toFixed(1) + ' g';
-  const hours = Math.floor(time / 60);
-  const mins = Math.round(time % 60);
+  const totalMin = Math.round(time);
+  const hours = Math.floor(totalMin / 60);
+  const mins = totalMin % 60;
   document.getElementById('e-time').textContent = hours > 0 ? `${hours} 時 ${mins} 分` : `${mins} 分`;
   const qualityEmoji = quality > 80 ? '⭐⭐⭐ 細緻' : quality > 60 ? '⭐⭐ 標準' : quality > 40 ? '⭐ 粗糙' : '⚠️ 過粗';
   document.getElementById('e-quality').textContent = qualityEmoji;
@@ -93,7 +102,7 @@ function draw() {
   // 熱床溫度依噴頭溫度推斷使用的材料（Prusa Knowledge Base 建議值）
   // PLA (180–215°C) → 60°C, PETG (220–240°C) → 85°C, ABS (245°C 以上) → 100°C
   // 滑桿步進 5°C；PETG 常用 240°C（見模組 3），所以 245°C 以上才視為 ABS
-  const bedTemp = params.temp >= 245 ? 100 : params.temp >= 220 ? 85 : params.temp >= 180 ? 60 : 25;
+  const bedTemp = params.temp >= 245 ? 100 : params.temp > 220 ? 85 : params.temp >= 180 ? 60 : 25;
   ctx.fillText(`HEATED BED ${bedTemp}°C`, W / 2, bedY + 22);
 
   // 模型輪廓 + 切片層

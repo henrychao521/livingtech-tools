@@ -3,7 +3,8 @@
 // 常數經整數滑桿全空間窮舉驗證（見 VERIFICATION.md）：
 //   達成「相同誤拒率」時通過率仍差 21.3pp；達成「相同通過率」時誤拒率仍差 28.6pp
 // 注意：本模組**不宣稱三者數學上不可能同時成立**——窮舉顯示在退化區（門檻極低、
-// 幾乎全部放行）確實可以同時成立，只是系統已失去鑑別力。教學重點放在「取捨真實存在」。
+// 幾乎全部放行；或門檻極高、幾乎全部擋下）確實可以同時成立，只是系統已失去鑑別力。
+// 高門檻端三者同時成立時，畫面改提示「這是退化解」。教學重點放在「取捨真實存在」。
 
 const PK = 'et_progress_v1';
 function loadP() { try { return JSON.parse(localStorage.getItem(PK)) || {}; } catch { return {}; } }
@@ -49,6 +50,9 @@ function evaluate() {
     eqOpp: Math.abs(a.frr - b.frr) < 0.02,
     eqParity: Math.abs(a.pass - b.pass) < 0.02,
     usable: a.far < 0.10 && b.far < 0.10,
+    // 高門檻端的退化解：有群體過半數的本人被擋下（門檻 91 以上時三個定義會同時成立，但系統已不能用）
+    // 不併入 usable：挑戰三「相同通過率」在誤接受率 < 10% 下，誤拒率最低也要 41%，併入會讓挑戰做不到
+    blocked: a.frr > 0.50 || b.frr > 0.50,
   };
 }
 
@@ -147,12 +151,15 @@ function render(r) {
 
   const n = [r.eqTreat, r.eqOpp, r.eqParity].filter(Boolean).length;
   const v = document.getElementById('verdict');
-  if (!r.usable) {
+  if (r.usable && n === 3 && r.blocked) {
+    v.className = 'verdict bad';
+    v.textContent = `⚠️ 三個定義雖然同時成立，但請看上表的誤拒率：有群體過半數的本人都被擋在門外。幾乎全部擋下和幾乎全部放行一樣，是失去鑑別力的退化解，不是平衡點——公平必須建立在系統本來就有效的前提上。`;
+  } else if (!r.usable) {
     v.className = 'verdict bad';
     v.textContent = `⚠️ 目前有群體的誤接受率超過 10%（放太多人進來），這個設定即使「公平」也不能用——公平必須建立在系統本來就有效的前提上。`;
   } else if (n === 3) {
     v.className = 'verdict good';
-    v.textContent = '✅ 三個定義同時成立！請看上表確認誤接受率是否仍在可接受範圍——如果是，恭喜你找到一個難得的平衡點。';
+    v.textContent = '✅ 三個定義同時成立！請看上表確認誤接受率與誤拒率是否都仍在可接受範圍——如果是，恭喜你找到一個難得的平衡點。';
   } else if (n === 2) {
     v.className = 'verdict warn';
     v.textContent = `🟡 三個裡滿足了 2 個。注意剩下那一個差多少——這就是取捨的代價。`;

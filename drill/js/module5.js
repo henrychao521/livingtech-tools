@@ -104,7 +104,7 @@ const QUIZ_CASES = [
   },
   {
     visual: `<svg viewBox="0 0 120 100"><rect x="10" y="40" width="100" height="40" fill="#a16207"/><ellipse cx="60" cy="60" rx="12" ry="4" fill="#1e293b"/><g fill="#92400e"><path d="M 48 80 L 52 88 L 56 82 Z"/><path d="M 60 80 L 64 90 L 68 82 Z"/><path d="M 72 80 L 76 86 L 78 80 Z"/></g><text x="60" y="98" text-anchor="middle" font-size="8" fill="#444">C: 木材底面大片碎裂翹起</text></svg>`,
-    options: ['卡鑽', '毛邊（底面爆裂）', '孔徑過大'],
+    options: ['卡鑽', '毛邊', '孔徑過大'],
     correct: 1,
     explain: '鑽穿瞬間底面碎裂 = 毛邊。要在工件下方墊「廢板」當犧牲層，或從正反兩面分別鑽到一半。',
   },

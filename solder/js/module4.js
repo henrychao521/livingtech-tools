@@ -182,9 +182,14 @@ function loop() {
 }
 
 function update() {
+  // 2026-11 審查：升溫與送錫量原本每幀加固定值（假設 60fps），120Hz 螢幕上送錫快一倍、同樣操作評分不同。
+  // 改用實際經過時間 dt（秒）；分頁切回來時 dt 夾在 0.1 秒內
+  const nowT = performance.now();
+  const dt = Math.min(0.1, Math.max(0, (nowT - (state.lastUpdate || nowT)) / 1000));
+  state.lastUpdate = nowT;
   // 烙鐵溫度上升
   if (state.ironTemp < state.ironTargetTemp) {
-    state.ironTemp = Math.min(state.ironTargetTemp, state.ironTemp + state.ironHeatRate / 60);
+    state.ironTemp = Math.min(state.ironTargetTemp, state.ironTemp + state.ironHeatRate * dt);
   }
   document.getElementById('temp-display').textContent = Math.round(state.ironTemp) + '°C';
   const tempEl = document.getElementById('temp-display');
@@ -245,7 +250,7 @@ function update() {
       // 必須先加熱 1 秒以上才能送錫（不能直接碰錫絲到冷接點）
       // 1 秒與模組 1「加熱不足（＜ 1 秒）＝冷焊」、模組 3「加熱 1–2 秒」一致
       if (elapsed >= 1.0) {
-        state.contactPad.solderAmount = Math.min(2, state.contactPad.solderAmount + 0.025);
+        state.contactPad.solderAmount = Math.min(2, state.contactPad.solderAmount + 1.5 * dt);   // 每秒 1.5（＝原本 60fps 時每幀 0.025）
 
         // 噴橘色火花
         if (Math.random() < 0.5) {

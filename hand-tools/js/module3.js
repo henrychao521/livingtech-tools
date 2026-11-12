@@ -49,7 +49,7 @@ if (seenSteps.size === STEPS.length || loadP().module3) { nextBtn.style.opacity 
 if (window.Interactions && window.Interactions.SequencePuzzle) {
   Interactions.SequencePuzzle({
     container: '#seq-puzzle',
-    items: STEPS.map((s, i) => `${i + 1}. ${s.title}`),
+    items: STEPS.map(s => s.title),   // 不帶序號：序號就是答案
     onComplete: () => { const p = loadP(); p.module3_puzzle = true; saveP(p); showToast('🧩 排序測驗通過！', 'good'); }
   });
 }

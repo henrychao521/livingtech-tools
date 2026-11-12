@@ -20,6 +20,18 @@ const TIMBRES = [
     harm: [[1, 1], [3, -1 / 9], [5, 1 / 25], [7, -1 / 49], [9, 1 / 81]] },   // 正負交替才是直線斜邊
 ];
 
+// 2026-11 審查：原本用「各諧波振幅絕對值總和」正規化，同一個振幅設定下方波峰值只有正弦的 0.49 倍、鋸齒 0.62 倍，
+// 換音色時波形變矮、聲音變小，看起來像「音色會改變振幅」。改成用合成後的實際峰值正規化：同振幅設定、各音色峰值相同。
+TIMBRES.forEach(T => {
+  let peak = 0;
+  for (let i = 0; i < 4096; i++) {
+    let v = 0;
+    T.harm.forEach(([n, amp]) => { v += amp * Math.sin(2 * Math.PI * n * i / 4096); });
+    peak = Math.max(peak, Math.abs(v));
+  }
+  T.peak = peak;
+});
+
 const state = { f: 440, a: 60, timbre: 'sine' };
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 let audioCtx = null;
@@ -38,9 +50,9 @@ function noteName(f) {
 // ---------- 合成波形 ----------
 function sample(t) {
   const T = TIMBRES.find(x => x.id === state.timbre);
-  let v = 0, norm = 0;
-  T.harm.forEach(([n, amp]) => { v += amp * Math.sin(2 * Math.PI * state.f * n * t); norm += Math.abs(amp); });
-  return v / norm;
+  let v = 0;
+  T.harm.forEach(([n, amp]) => { v += amp * Math.sin(2 * Math.PI * state.f * n * t); });
+  return v / T.peak;
 }
 
 function draw() {
@@ -115,7 +127,7 @@ function play() {
     master.gain.linearRampToValueAtTime(0, now + dur);
     master.connect(audioCtx.destination);
 
-    const norm = T.harm.reduce((s, [, a]) => s + Math.abs(a), 0);
+    const norm = T.peak;                          // 和畫面波形同一個正規化（實際峰值）
     T.harm.forEach(([n, a]) => {
       if (state.f * n > 18000) return;           // 超出可聽範圍就不加，避免刺耳
       const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
@@ -222,7 +234,9 @@ document.getElementById('sA').addEventListener('input', e => {
 });
 document.getElementById('play').addEventListener('click', play);
 document.getElementById('octUp').addEventListener('click', () => {
-  state.f = Math.min(1760, state.f * 2);
+  // 2026-11 審查：超過 880 Hz 時原本夾到 1760 Hz（例如 1000 → 1760，只有 1.76 倍，不是八度）；超出滑桿範圍就不動
+  if (state.f * 2 > 1760) { if (typeof showToast === 'function') showToast('再高八度會超過 1760 Hz 的範圍', 'warn'); return; }
+  state.f = state.f * 2;
   document.getElementById('sF').value = state.f;
   update();
 });

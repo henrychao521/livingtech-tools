@@ -368,13 +368,13 @@ if ('IntersectionObserver' in window) {
 
       'elephant-foot': `<svg viewBox="0 0 200 180" style="width:80%;max-width:240px">
         <ellipse cx="100" cy="158" rx="60" ry="6" fill="rgba(0,0,0,.15)"/>
-        <!-- 底部變寬（象腳）-->
-        <path d="M 30 160 L 50 60 L 150 60 L 170 160 Z" fill="#8b5cf6" stroke="#5b21b6" stroke-width="1.5"/>
+        <!-- 象腳：側壁垂直，只有最底下幾層向外凸（2026-11 審查：原本整個畫成上窄下寬的梯台，像整體錐度）-->
+        <path d="M 50 60 L 150 60 L 150 146 Q 151 156 160 160 L 40 160 Q 49 156 50 146 Z" fill="#8b5cf6" stroke="#5b21b6" stroke-width="1.5"/>
         <polygon points="50,60 150,60 130,40 70,40" fill="#a78bfa" stroke="#5b21b6"/>
         <!-- 標示變寬 -->
-        <line x1="30" y1="160" x2="30" y2="170" stroke="#dc2626" stroke-width=".8"/>
-        <line x1="170" y1="160" x2="170" y2="170" stroke="#dc2626" stroke-width=".8"/>
-        <line x1="30" y1="170" x2="170" y2="170" stroke="#dc2626" stroke-width=".8"/>
+        <line x1="40" y1="160" x2="40" y2="170" stroke="#dc2626" stroke-width=".8"/>
+        <line x1="160" y1="160" x2="160" y2="170" stroke="#dc2626" stroke-width=".8"/>
+        <line x1="40" y1="170" x2="160" y2="170" stroke="#dc2626" stroke-width=".8"/>
         <text x="100" y="178" text-anchor="middle" font-size="10" fill="#dc2626" font-weight="700">底部變寬</text>
       </svg>`,
 

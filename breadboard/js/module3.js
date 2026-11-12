@@ -104,8 +104,9 @@ window.markDone = markDone;
 if (typeof Interactions !== 'undefined') {
   Interactions.SequencePuzzle({
     container: '#seq-puzzle',
-    items: STEPS.map(s => s.title),
-    title: '把打亂的步驟排回正確順序',
+    // 2026-11 審查：「電源軌跨接（選用）」和「插入電池盒線」沒有先後依賴，排序題不列這個選用步驟，免得合理的排法被判錯
+    items: STEPS.filter(s => !s.title.includes('選用')).map(s => s.title),
+    title: '把打亂的步驟排回正確順序（選用的電源軌跨接不列入）',
     onComplete: () => {
       try {
         const k = 'breadboard_progress_v1';

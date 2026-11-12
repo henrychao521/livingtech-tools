@@ -39,8 +39,11 @@ const TEMPLATES = [
     desc: '曲線+尾鰭三角',
     path: (() => {
       const pts = [];
+      // 身體只畫到 t=47（x=201），尾端留約 19 單位寬的「腰」接尾鰭
+      // （原本上下輪廓在 (210,150) 收成一點，尾鰭只靠一個點連著身體，照圖鋸會斷開）
+      const TAIL_T = 47;
       // 上半身體
-      for (let t = 0; t <= 50; t++) {
+      for (let t = 0; t <= TAIL_T; t++) {
         const a = t * Math.PI / 50;
         pts.push([60 + t * 3, 150 - 50 * Math.sin(a)]);
       }
@@ -51,7 +54,7 @@ const TEMPLATES = [
       pts.push([255, 220]);
       pts.push([220, 200]);
       // 下半身體
-      for (let t = 50; t >= 0; t--) {
+      for (let t = TAIL_T; t >= 0; t--) {
         const a = t * Math.PI / 50;
         pts.push([60 + t * 3, 150 + 50 * Math.sin(a)]);
       }
@@ -70,8 +73,8 @@ const TEMPLATES = [
         const a = (t / 50) * Math.PI;
         pts.push([150 - 80 * Math.sin(a) * (1 + Math.sin(t * 0.3) * 0.15), 30 + (t / 50) * 240]);
       }
-      // 主弧（右半，回程）
-      for (let t = 50; t >= 0; t--) {
+      // 主弧（右半，回程）：從 t=49 開始，下尖端 (150,270) 不重複放點（重複點會造成零長度線段、轉角算錯）
+      for (let t = 49; t >= 0; t--) {
         const a = (t / 50) * Math.PI;
         pts.push([150 + 80 * Math.sin(a) * (1 + Math.sin(t * 0.3) * 0.15), 30 + (t / 50) * 240]);
       }
@@ -354,12 +357,22 @@ function pathLength(pts) {
   return len;
 }
 
+// 找出轉角超過 60° 的頂點。封閉圖樣（首尾同一點）的起點也要檢查：用「最後一段」和「第一段」算轉角；
+// 連續重複的點（零長度線段）跳過，改用前後第一個不重合的點算方向
 function findSharpAngleIndices(pts) {
   const result = [];
-  for (let i = 1; i < pts.length - 1; i++) {
-    const [x1, y1] = pts[i - 1];
+  const n = pts.length;
+  const same = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-6;
+  const closed = n > 3 && same(pts[0], pts[n - 1]);
+  for (let i = closed ? 0 : 1; i < n - 1; i++) {
+    if (i > 0 && same(pts[i], pts[i - 1])) continue;       // 重複點只算一次
+    let a = i - 1, b = i + 1;
+    if (a < 0) a = n - 2;                                   // 封閉圖樣的起點：前一點＝倒數第二點
+    while (a > 0 && same(pts[a], pts[i])) a--;
+    while (b < n - 1 && same(pts[b], pts[i])) b++;
+    const [x1, y1] = pts[a];
     const [x2, y2] = pts[i];
-    const [x3, y3] = pts[i + 1];
+    const [x3, y3] = pts[b];
     const a1 = Math.atan2(y2 - y1, x2 - x1);
     const a2 = Math.atan2(y3 - y2, x3 - x2);
     let diff = Math.abs(a2 - a1);

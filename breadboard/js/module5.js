@@ -408,7 +408,8 @@ if ('IntersectionObserver' in window) {
     if (v === null) return '— Ω';
     if (v >= 1000000) return (v / 1000000).toFixed(v % 1000000 === 0 ? 0 : 2) + ' MΩ';
     if (v >= 1000) return (v / 1000).toFixed(v % 1000 === 0 ? 0 : 2) + ' kΩ';
-    return v.toFixed(v < 1 ? 2 : 0) + ' Ω';
+    // 1–10 Ω（第 3 環選金 ×0.1）保留一位小數：紅紅金＝2.2 Ω，不要進位成 2 Ω
+    return (v < 1 ? v.toFixed(2) : v < 10 ? String(Number(v.toFixed(1))) : v.toFixed(0)) + ' Ω';
   }
 
   function render() {
@@ -463,6 +464,8 @@ if ('IntersectionObserver' in window) {
                   // 第 3 環允許金/銀（divider）；第 4 環只能金/銀
                   // 第 1、2 環不能用金/銀
                   if (idx < 2 && c.digit === null) return '';
+                  // 2026-11 審查：4 環色碼第 1 環不會是黑（0），否則「黑棕橙」也會被判成 1 kΩ
+                  if (idx === 0 && c.digit === 0) return '';
                   if (idx === 3 && c.tolerance === null) return '';
                   return `<option value="${i}" ${bands[idx] === c ? 'selected' : ''} style="background:#fff;color:#1a1a1a">${c.name} (${idx < 2 ? c.digit : idx === 2 ? '×' + c.multiplier : '±' + c.tolerance + '%'})</option>`;
                 }).join('')}

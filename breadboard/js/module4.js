@@ -56,7 +56,8 @@ function branch(c, suffix = '') {
 const LEVELS = {
   L1: {
     name: 'L1 加入電阻',
-    goal: '電路缺少限流電阻：黃色跳線把電源直接接到 LED 長腳，LED 會燒掉。請點擊紅圈位置，把這條跳線換成 220Ω 電阻保護 LED。',
+    goal: '現象：一通電 LED 就冒煙燒掉。請觀察接線，點擊你認為有問題的那一段。（可先按「通電測試」看現象）',
+    explain: '黃色跳線把電源直接接到 LED 長腳，少了限流電阻；已換成 220Ω 電阻保護 LED。',
     initial: {
       parts: [
         wire('red', ['rail+', 4], ['a', 4], 'vcc'),
@@ -66,11 +67,12 @@ const LEVELS = {
       ],
     },
     fix: 'resistor',
-    hotspot: { col: 5.5, row: 'b' },
+    hotspot: { col: 5.5, row: 'b', halfW: 62 },
   },
   L2: {
     name: 'L2 修正 LED 方向',
-    goal: 'LED 接反了不會亮。請點擊 LED 把它翻面。',
+    goal: '現象：通電後 LED 不亮。請觀察每個元件的接法，點擊你認為有問題的元件。（可先按「通電測試」看現象）',
+    explain: 'LED 接反了（短腳 − 插在電阻那一直行），電流過不去；已把 LED 翻面。',
     initial: {
       parts: [
         wire('red', ['rail+', 4], ['a', 4], 'vcc'),
@@ -84,7 +86,8 @@ const LEVELS = {
   },
   L3: {
     name: 'L3 跨接電源軌',
-    goal: '這塊麵包板的電源軌在中間有斷點（紅 + 軌和黑 − 軌都斷開），電池接在左半段，右側電路拿不到電也回不了電池。請點擊紅圈處加入跨接跳線（紅線接 + 軌、黑線接 − 軌）。',
+    goal: '現象：元件都接對了，通電後 LED 卻不亮。請從電池出發沿著電源軌找，點擊你認為電流過不去的位置。',
+    explain: '這塊麵包板的電源軌在中間有斷點（紅 + 軌和黑 − 軌都斷開），電池接在左半段，右側電路拿不到電也回不了電池；已加入跨接跳線（紅線接 + 軌、黑線接 − 軌）。',
     initial: {
       railBroken: true,
       parts: branch(11),
@@ -100,11 +103,13 @@ const LEVELS = {
     },
     fix: 'led2',
     needLeds: 2,
+    showHint: true,   // 這一關是「加裝」不是找錯，直接標出空槽
     hotspot: { col: 12, row: 'c' },
   },
   L5: {
     name: 'L5 加入開關',
-    goal: '電源到電阻之間缺了一段（b2 與 b4 之間），LED 不會亮。請點擊紅圈處放入按鈕開關，按下時 LED 才亮。',
+    goal: '現象：通電後 LED 不亮。這個電路還少一顆按鈕開關——請找出迴路斷開的地方，點擊那裡把開關放進去。',
+    explain: '電源到電阻之間缺了一段（b2 與 b4 之間）；已放入按鈕開關，按下時 LED 才亮。',
     initial: {
       parts: [
         wire('red', ['rail+', 2], ['a', 2], 'vcc'),
@@ -114,7 +119,7 @@ const LEVELS = {
       ],
     },
     fix: 'switch',
-    hotspot: { col: 3, row: 'b' },
+    hotspot: { col: 3, row: 'b', halfW: 40 },
   },
 };
 
@@ -202,6 +207,8 @@ function initLevel(lvlId) {
     levelId: lvlId,
     level: lvl,
     fixed: false,
+    misses: 0,          // 點錯位置的次數（影響星等）
+    hintShown: !!lvl.showHint,   // 紅圈提示：點錯一次後才出現
     powered: false,
     smoking: false,
     switchPressed: false,
@@ -312,8 +319,8 @@ function draw() {
     else if (p.type === 'led') drawLED(p, sim ? sim.leds[p.id] : 'off');
   });
 
-  // 繪製紅圈提示（未修正時）
-  if (!state.fixed) drawHotspot();
+  // 繪製紅圈提示（未修正、且已點錯過一次或本關為加裝題時才顯示）
+  if (!state.fixed && state.hintShown) drawHotspot();
 
   // 通電動畫：沿實際導通的路徑
   if (sim) drawCurrentFlow(sim);
@@ -405,7 +412,8 @@ function drawLED(p, status) {
   // 燈泡
   const isLit = status === 'lit';
   const burnt = status === 'burnt';
-  ctx.fillStyle = isLit ? '#22c55e' : burnt ? '#3f3f46' : (p.flipped ? '#7f1d1d' : '#ef4444');
+  // 紅色 LED：點亮＝亮紅＋紅色光暈；未點亮＝暗紅（正接、反接同色，極性看 +／− 標示）
+  ctx.fillStyle = isLit ? '#ff4d4d' : burnt ? '#3f3f46' : '#b91c1c';
   ctx.strokeStyle = '#7f1d1d';
   ctx.lineWidth = 1.5;
   ctx.beginPath();
@@ -426,8 +434,8 @@ function drawLED(p, status) {
   // 發光光暈
   if (isLit) {
     const glow = ctx.createRadialGradient(x, yBody, 0, x, yBody, 30);
-    glow.addColorStop(0, 'rgba(34,197,94,.6)');
-    glow.addColorStop(1, 'rgba(34,197,94,0)');
+    glow.addColorStop(0, 'rgba(255,70,70,.65)');
+    glow.addColorStop(1, 'rgba(255,70,70,0)');
     ctx.fillStyle = glow;
     ctx.beginPath();
     ctx.arc(x, yBody, 30, 0, Math.PI * 2);
@@ -566,11 +574,27 @@ canvas.addEventListener('click', e => {
     return;
   }
   // 檢查點擊位置
-  const hs = hotspotXY();
-  if (Math.hypot(x - hs.x, y - hs.y) < 28) {
+  const hit = hitTest(x, y);
+  if (hit === 'fix') {
     applyFix();
+  } else if (hit === 'miss') {
+    state.misses++;
+    state.hintShown = true;
+    if (typeof SoundFX !== 'undefined') SoundFX.error();
+    showToast('這裡沒有問題。再觀察一次——紅圈提示已出現', 'warn');
   }
 });
+
+// 點擊判定：點到有問題的位置 → 'fix'；點在麵包板上其他地方 → 'miss'；點在板外 → null（不計）
+function hitTest(x, y) {
+  const hs = hotspotXY();
+  const halfW = state.level.hotspot.halfW || 28;
+  if (Math.abs(x - hs.x) < halfW && Math.abs(y - hs.y) < 28) return 'fix';
+  if (x >= BB.x && x <= BB.x + BB.w && y >= BB.y - 30 && y <= BB.y + BB.h) return 'miss';
+  return null;
+}
+// 星等：一次找對 3 星、點錯一次（看了紅圈提示）2 星、點錯兩次以上 1 星
+function starsFor(misses) { return misses === 0 ? 3 : misses === 1 ? 2 : 1; }
 
 // 每一關的修正：直接改接線資料，判定與動畫都由修正後的接線重新推導
 const FIXES = {
@@ -608,6 +632,8 @@ function applyFix() {
   state.powered = false;
   if (typeof SoundFX !== 'undefined') SoundFX.success();
   showToast('✓ 修正完成！按「通電測試」看 LED 是否點亮', 'good');
+  const why = state.level.explain ? state.level.explain + ' ' : '';
+  document.getElementById('goal-text').textContent = why + '按「通電測試」看 LED 是否點亮。';
   document.getElementById('sim-overlay').textContent = '按「通電測試」看 LED 是否點亮';
 }
 
@@ -626,7 +652,7 @@ function powerTest() {
     state.smoking = true;
     if (typeof SoundFX !== 'undefined') SoundFX.error();
     setTimeout(() => {
-      showResult(0, { '結果': sim.short ? '電源短路！' : 'LED 燒掉了（電流沒有經過限流電阻）', '建議': '先修正紅圈處再通電' });
+      showResult(0, { '結果': sim.short ? '電源短路！' : 'LED 燒掉了（電流沒有經過限流電阻）', '建議': '先找出有問題的位置並修正，再通電' });
     }, 1500);
     return;
   }
@@ -634,7 +660,7 @@ function powerTest() {
     // 成功
     if (typeof SoundFX !== 'undefined') SoundFX.win();
     setTimeout(() => {
-      const stars = 3;
+      const stars = starsFor(state.misses);
       const prog = loadBBProgress();
       prog.module4_levels = prog.module4_levels || {};
       prog.module4_levels[state.levelId] = Math.max(prog.module4_levels[state.levelId] || 0, stars);
@@ -657,7 +683,7 @@ function powerTest() {
       '結果': litCount > 0 ? `只有 ${litCount} 顆 LED 亮，還沒完成`
         : state.config.parts.some(p => p.type === 'led' && p.flipped) ? 'LED 不亮：LED 接反，電流過不去'
         : 'LED 不亮：電流沒有完整的迴路',
-      '建議': '先修正紅圈處再通電',
+      '建議': '先找出有問題的位置並修正，再通電',
     });
   }, 1200);
 }

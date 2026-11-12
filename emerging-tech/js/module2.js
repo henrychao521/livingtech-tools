@@ -15,7 +15,7 @@ const MODALITIES = [
     meta: '最方便・重疊最多', note: '角度、口罩、光線、雙胞胎都會影響' },
 ];
 
-const state = { mod: 'fp', th: 55 };
+const state = { mod: 'fp', th: 55, moved: false };   // moved：這個特徵下是否親手拉過滑桿
 
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 const progEl = document.getElementById('prog'), nextBtn = document.getElementById('next-btn');
@@ -50,8 +50,9 @@ function findEER(m) {
 
 // ---------- 挑戰 ----------
 const QUESTS = [
-  { id: 'q_eer',  text: '把門檻調到接近 EER 點（FAR 與 FRR 相差 1 個百分點以內）',
-    hint: '看兩個數字什麼時候最接近', test: (r) => Math.abs(r.far - r.frr) < .01 },
+  // 判定改看「門檻離 EER 門檻多遠」：虹膜的 FAR、FRR 在很寬的範圍都小於 1%，用絕對差會不動滑桿就過關
+  { id: 'q_eer',  text: '拉動滑桿，把門檻調到 EER 點（FAR 與 FRR 相等、兩條曲線交叉的位置，門檻差 1 以內）',
+    hint: '看圖上兩條曲線在哪裡交叉；那一點 FAR 與 FRR 相等', test: (r, m) => state.moved && Math.abs(state.th - findEER(m).th) <= 1.001 },
   { id: 'q_safe', text: '讓 FAR 低於 0.1%（幾乎不會放錯人）',
     hint: '門檻往右拉，但注意 FRR 會付出什麼代價', test: (r) => r.far < .001 },
   { id: 'q_cmp',  text: '三種生物特徵都看過一輪，比較它們的 EER',
@@ -139,7 +140,7 @@ function update() {
 
   // 挑戰
   let newly = false;
-  QUESTS.forEach(q => { if (!done.has(q.id) && q.test(r)) { done.add(q.id); newly = true; } });
+  QUESTS.forEach(q => { if (!done.has(q.id) && q.test(r, m)) { done.add(q.id); newly = true; } });
   if (newly) {
     const p = loadP(); p.module2_quests = Array.from(done);
     if (done.size === QUESTS.length) {
@@ -180,7 +181,7 @@ renderPick();
 
 document.getElementById('modPick').addEventListener('click', e => {
   const el = e.target.closest('.pick'); if (!el) return;
-  state.mod = el.dataset.mod; seenMods.add(state.mod);
+  state.mod = el.dataset.mod; state.moved = false; seenMods.add(state.mod);
   const p = loadP(); p.module2_seen = Array.from(seenMods); saveP(p);
   renderPick();
   if (typeof SoundFX !== 'undefined') SoundFX.pop();
@@ -188,7 +189,7 @@ document.getElementById('modPick').addEventListener('click', e => {
 });
 
 const sTh = document.getElementById('sTh'), vTh = document.getElementById('vTh');
-sTh.addEventListener('input', () => { state.th = +sTh.value; vTh.textContent = sTh.value; update(); });
+sTh.addEventListener('input', () => { state.th = +sTh.value; state.moved = true; vTh.textContent = sTh.value; update(); });
 
 renderQuests();
 if (done.size === QUESTS.length) { nextBtn.style.opacity = 1; nextBtn.style.pointerEvents = 'auto'; }

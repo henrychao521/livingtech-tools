@@ -53,13 +53,13 @@ const QUIZ = [
 
   { task: '把厚紙板裁出一條筆直、整齊的邊（要安全、不傷桌面）', icon: '🔪',
     ans: '美工刀 + 鋼尺 + 切割墊',
-    options: ['剪刀', '美工刀 + 鋼尺 + 切割墊', '線鋸', '只用美工刀（徒手扶紙）'],
+    options: ['剪刀 + 鋼尺（先畫線再剪）', '美工刀 + 鋼尺 + 切割墊', '線鋸', '美工刀 + 切割墊（徒手扶紙）'],
     explain: '厚紙板要直線、要安全、要保護桌面：鋼尺壓住確保直線、切割墊保護桌面與延長刀片壽命、利刃才好切。三件套缺一不可——徒手扶紙最常被滑刀割傷。剪刀剪厚紙板容易歪、邊緣被壓扁；線鋸是鋸木頭用的，切紙板會撕毛邊。',
     cite: '[1]' },
 
   { task: '把一塊 30 mm 小金屬零件牢牢固定，準備銼修', icon: '🧷',
-    ans: '桌虎鉗（bench vise）',
-    options: ['C 型夾夾在桌邊', '桌虎鉗（bench vise）', '尖嘴鉗手持', '徒手按住'],
+    ans: '桌虎鉗',
+    options: ['C 型夾夾在桌邊', '桌虎鉗', '尖嘴鉗手持', '徒手按住'],
     explain: '小金屬件銼修需要極穩、且工件高度要適合站姿——桌虎鉗鎖在工作台正面、夾力大、有高度，是這個任務的標準解。C 型夾可用但夾在桌邊高度過低、工件凸出易碰膝。鉗子與徒手皆無法承受銼修力。',
     cite: '[1][8]' },
 ];
@@ -71,8 +71,8 @@ const OPT_IMG = {
   '美工刀': ['utility-knife'], '鎚子': ['claw-hammer'], '平銼刀': ['flat-file'], '半圓銼刀': ['half-round-file'], '圓銼刀': ['round-file'],
   '三角銼刀': ['triangular-file'], '剝線鉗': ['wire-stripper'], '斜口鉗': ['diagonal-pliers'], '活動扳手': ['adjustable-wrench'],
   '梅花扳手': ['box-wrench'], '直尺': ['steel-ruler'], '捲尺': ['tape-measure'], '游標卡尺': ['vernier-caliper'], '角尺': ['try-square'],
-  '夾背鋸': ['back-saw'], '鋼鋸': ['hacksaw'], '剪刀': ['scissors'], '美工刀 + 鋼尺 + 切割墊': ['utility-knife', 'steel-ruler'],
-  '只用美工刀（徒手扶紙）': ['utility-knife'], 'C 型夾夾在桌邊': ['c-clamp'], '桌虎鉗（bench vise）': ['bench-vise'], '尖嘴鉗手持': ['needle-nose-pliers'],
+  '夾背鋸': ['back-saw'], '鋼鋸': ['hacksaw'], '剪刀 + 鋼尺（先畫線再剪）': ['scissors', 'steel-ruler'], '美工刀 + 鋼尺 + 切割墊': ['utility-knife', 'steel-ruler'],
+  '美工刀 + 切割墊（徒手扶紙）': ['utility-knife'], 'C 型夾夾在桌邊': ['c-clamp'], '桌虎鉗': ['bench-vise'], '尖嘴鉗手持': ['needle-nose-pliers'],
   '徒手按住': [],
 };
 function optFigure(o) {
@@ -91,12 +91,15 @@ let answered = new Set(); let correct = 0;
 // 作答紀錄（js/sheet-log.js）：全部答完送一筆
 const SLQ = window.SheetLog && SheetLog.quiz({ kind: 'quiz', questions: QUIZ.map((q, i) => ({ key: 'q' + i, t: 'single', stem: q.task, options: q.options, answer: q.options.indexOf(q.ans) })) });
 
+// 2026-11 審查：10 題有 7 題正解在第 2 格、沒有一題在第 4 格。顯示時洗牌選項（判定用選項文字比對、作答紀錄用原陣列索引，都不受顯示順序影響）
+function shuffled(arr) { const a = arr.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+
 QUIZ.forEach((q, i) => {
   const div = document.createElement('div');
   div.className = 'quiz-item';
   div.style.cssText = 'background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px';
   div.innerHTML = `<p style="font-size:14px;margin-bottom:8px"><span style="font-size:24px">${q.icon}</span> <strong>任務 ${i + 1}：</strong>${q.task}</p>
-    <div class="choice-grid" style="grid-template-columns:1fr 1fr">${q.options.map(o => `<button class="choice choice-pic" data-q="${i}" data-c="${o}">${optFigure(o)}<span class="opt-label">${o}</span></button>`).join('')}</div>
+    <div class="choice-grid" style="grid-template-columns:1fr 1fr">${shuffled(q.options).map(o => `<button class="choice choice-pic" data-q="${i}" data-c="${o}">${optFigure(o)}<span class="opt-label">${o}</span></button>`).join('')}</div>
     <div class="feedback-slot"></div>`;
   quizEl.appendChild(div);
 });

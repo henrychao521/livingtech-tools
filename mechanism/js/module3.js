@@ -67,7 +67,7 @@ stepProgressEl.textContent = `已學習 ${seenSteps.size} / ${STEPS.length} 步`
 if (typeof SequencePuzzle === 'function') {
   SequencePuzzle({
     mountId: 'seq-puzzle',
-    items: STEPS.map((s, i) => ({ id: i, label: `${i + 1}. ${s.title}` })),
+    items: STEPS.map((s, i) => ({ id: i, label: s.title })),   // 不帶序號：序號就是答案
     onPass: () => {
       const p = loadP(); p.module3_puzzle = true; saveP(p);
       showToast('🧩 排序測驗通過！', 'good');

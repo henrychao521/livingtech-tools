@@ -68,6 +68,18 @@ const answered = new Map(Object.entries(loadP().module5_ans || {}));
 const checked = new Set(loadP().module5_check || []);
 const progEl = document.getElementById('prog'), nextBtn = document.getElementById('next-btn');
 
+// 選項顯示順序：每次載入頁面洗牌一次（Fisher–Yates）；作答紀錄與判分仍用原始索引，與顯示位置無關
+// （原本 5 題正解都排在第 1 個選項）
+function shuffledIdx(n) {
+  const a = Array.from({ length: n }, (_, k) => k);
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const OPT_ORDER = CASES.map(c => shuffledIdx(c.opts.length));
+
 function renderQuiz() {
   document.getElementById('quiz').innerHTML = CASES.map((c, i) => {
     const picked = answered.get(String(i));
@@ -77,7 +89,8 @@ function renderQuiz() {
       <div style="font-weight:700;font-size:14px;margin-bottom:10px">
         <span style="color:var(--primary-dark)">症狀 ${i + 1}.</span> ${c.sym}</div>
       <div style="display:flex;flex-direction:column;gap:7px">
-        ${c.opts.map((o, j) => {
+        ${OPT_ORDER[i].map(j => {
+          const o = c.opts[j];
           const on = picked === String(j);
           let bg = '#fff', bd = '#e2e8f0', fg = '#334155';
           // 答對才鎖定並標出正解；答錯只標出所選選項，其他選項仍可點選重答
