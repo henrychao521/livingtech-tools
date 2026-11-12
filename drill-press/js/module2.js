@@ -24,15 +24,14 @@ const SCENARIOS = [
 ];
 let ppeScore = 0;
 let score = 0;
-// 通關門檻：裝備關 30 分（必先完成）＋ 情境題至少答對 80%（20 題中 16 題）
-// 2026-09-28 教師決定 Q03：原本 15 題答對 9 題（60%）即可通關，鑑別度不足
+// 通關門檻：裝備關 30 分（必先完成）＋ 情境題全部答對
+// 2026-09-28 教師決定 Q03：15 題答對 9 題（60%）鑑別度不足，改成 20 題答對 16 題
+// 2026-11-12：必修安全關比照砂磨機、手電鑽，改成情境題全對才通過（原本可以答錯 4 題安全題）
 const PPE_MAX = 30;
-const PASS_CORRECT = Math.ceil(SCENARIOS.length * 0.8);
-const PASS_SCORE = PPE_MAX + PASS_CORRECT * 10;
 const MAX_SCORE = PPE_MAX + SCENARIOS.length * 10;
 (function syncScoreText() {
   const max = document.getElementById('score-max'); if (max) max.textContent = MAX_SCORE;
-  const rule = document.getElementById('pass-rule'); if (rule) rule.textContent = `裝備檢查 + ${SCENARIOS.length} 題情境，達 ${PASS_SCORE} 分通關（情境題至少答對 ${PASS_CORRECT} 題）。`;
+  const rule = document.getElementById('pass-rule'); if (rule) rule.textContent = `裝備檢查 + ${SCENARIOS.length} 題情境，情境題全部答對才通關。`;
 })();
 // 作答紀錄（js/sheet-log.js）：情境題全部答完送一筆；重新挑戰＝新的一份
 const SLQ = window.SheetLog && SheetLog.quiz({ kind: 'quiz', questions: SheetLog.fromScenarios(SCENARIOS) });
@@ -43,7 +42,9 @@ const list = document.getElementById('scenario-list');
 SCENARIOS.forEach((s, i) => {
   const div = document.createElement('div');
   div.className = 'scenario';
-  div.innerHTML = `<h4>${s.q}</h4><div class="choice-grid"><button class="choice" data-q="${i}" data-c="a">A. ${s.a}</button><button class="choice" data-q="${i}" data-c="b">B. ${s.b}</button></div><div class="feedback-slot"></div>`;
+  // 兩個選項的顯示位置每題隨機；data-c 仍是原始代號，判分與作答紀錄不受影響
+  const order = Math.random() < 0.5 ? ['a', 'b'] : ['b', 'a'];
+  div.innerHTML = `<h4>${s.q}</h4><div class="choice-grid">${order.map((k, n) => `<button class="choice" data-q="${i}" data-c="${k}">${'AB'[n]}. ${s[k]}</button>`).join('')}</div><div class="feedback-slot"></div>`;
   list.appendChild(div);
 });
 const answered = new Set();
@@ -63,7 +64,9 @@ list.querySelectorAll('.choice').forEach(btn => btn.addEventListener('click', ()
   document.getElementById('progress-bar').style.width = Math.min(100, total / MAX_SCORE * 100) + '%';
   if (answered.size === SCENARIOS.length) {
     if (SLQ) SLQ.finish({ score, max: SCENARIOS.length * 10 });
-    if (total >= PASS_SCORE) {
+    // 必修安全關：情境題要全對才通過
+    const wrongCount = SCENARIOS.length - score / 10;
+    if (wrongCount === 0) {
       document.getElementById('scenario-result').innerHTML = `<div class="feedback success" style="margin-top:20px"><strong>🏆 ${total} 分通過！</strong></div>`;
       document.getElementById('unlock').classList.remove('hidden');
       document.getElementById('next-btn').style.opacity = 1;
@@ -71,7 +74,7 @@ list.querySelectorAll('.choice').forEach(btn => btn.addEventListener('click', ()
       if (typeof SoundFX !== 'undefined') SoundFX.win();
       const p = loadP(); p.module2 = true; p.safetyPassed = true; saveP(p);
     } else {
-      document.getElementById('scenario-result').innerHTML = `<div class="feedback error" style="margin-top:20px">${total} 分，未達 ${PASS_SCORE} 分（情境題要答對 ${PASS_CORRECT} / ${SCENARIOS.length} 題）。護具關已完成不必重做，按下方按鈕重新作答情境題。<br><button type="button" class="btn btn-primary" id="retry-scenario" style="margin-top:12px">🔄 重新挑戰情境題</button></div>`;
+      document.getElementById('scenario-result').innerHTML = `<div class="feedback error" style="margin-top:20px">${total} 分，情境題答錯 ${wrongCount} 題。安全情境題要全部答對才能通過；護具關不必重做，請先看完上面每題的說明，再按下方按鈕重新作答情境題。<br><button type="button" class="btn btn-primary" id="retry-scenario" style="margin-top:12px">🔄 重新挑戰情境題</button></div>`;
       document.getElementById('retry-scenario').addEventListener('click', resetScenarios);
     }
   }

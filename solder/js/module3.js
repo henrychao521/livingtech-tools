@@ -3,7 +3,7 @@ const STEPS = [
   {
     title: '開機加熱',
     anim: 'heat',
-    desc: '插上電源、設定溫度，按下開關。焊錫廠商 Kester 的技術資料寫：烙鐵頭溫度含鉛錫最常用 315–343°C、無鉛錫 371–400°C<sup>[K]</sup>。指示燈閃爍代表加熱中，恆亮代表已達設定溫度可以開始焊接。',
+    desc: '插上電源、設定溫度，按下開關。焊錫廠商 Kester 的技術資料寫：烙鐵頭溫度含鉛錫最常用 315–343°C、無鉛錫 371–400°C<sup>[K]</sup>。升溫時加熱指示燈恆亮；到達設定溫度後指示燈開始閃爍、顯示的溫度也穩定下來，就可以開始焊接（白光 HAKKO FX-888D 說明書<sup>[H1]</sup>；其他機型的燈號以該機型說明書為準）。',
     tip: '等待預熱的時間可以準備海綿、檢查電路板。',
     warn: null,
   },
@@ -92,7 +92,7 @@ STEPS.forEach((s, i) => {
 
 const M3_SOURCES = `<details class="m3-src"><summary>出處</summary><ul>
   <li>[K] Kester，〈44 Flux-Cored Wire〉技術資料（Process Considerations）。</li>
-  <li>[H1] 白光 HAKKO，FX-888D 使用說明書（Setup the iron holder、CAUTION）。</li>
+  <li>[H1] 白光 HAKKO，FX-888D 使用說明書（Setup the iron holder、CAUTION、加熱指示燈說明：溫度顯示穩定後加熱燈開始閃爍）。</li>
   <li>[H2] 白光 HAKKO UK，烙鐵頭產品頁 Point soldering 說明（烙鐵頭同時接觸焊墊與通孔，再送錫形成平滑焊角）。</li>
   <li>[H3] 白光 HAKKO，980 型烙鐵資料頁（Do NOT leave the iron in contact with the joint any longer than necessary）。</li>
 </ul></details>`;

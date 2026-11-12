@@ -335,11 +335,12 @@ function renderScenarios() {
   SCENARIOS.forEach((s, i) => {
     const div = document.createElement('div');
     div.className = 'scenario';
+    // 兩個選項的顯示位置每題隨機（原本正解是 a,a,a,b,b,b… 三題一組）；data-c 仍是原始代號，判分與作答紀錄不受影響
+    const order = Math.random() < 0.5 ? ['a', 'b'] : ['b', 'a'];
     div.innerHTML = `
       <h4>${s.q}</h4>
       <div class="choice-grid">
-        <button class="choice" data-q="${i}" data-c="a">A. ${s.a}</button>
-        <button class="choice" data-q="${i}" data-c="b">B. ${s.b}</button>
+        ${order.map((k, n) => `<button class="choice" data-q="${i}" data-c="${k}">${'AB'[n]}. ${s[k]}</button>`).join('\n        ')}
       </div>
       <div class="feedback-slot"></div>
     `;
@@ -378,7 +379,9 @@ function checkAllDone() {
     const result = document.getElementById('scenario-result');
     const total = dressupScore + scenarioScore;
     if (SLQ) SLQ.finish({ score: scenarioScore, max: SCENARIOS.length * 10 });
-    if (total >= 120) {
+    // 必修安全關：情境題要 12 題全對才通過（原本環境配置 30 分＋答對 9 題＝120 分就過，可以答錯 3 題安全題）
+    const wrongCount = SCENARIOS.length - scenarioScore / 10;
+    if (wrongCount === 0) {
       result.innerHTML = `<div class="feedback success" style="font-size:16px;margin-top:20px"><strong>🏆 你以 ${Math.round(total)} 分通過了焊接安全規範闖關！</strong></div>`;
       document.getElementById('unlock').classList.remove('hidden');
       document.getElementById('next-btn').style.opacity = 1;
@@ -388,7 +391,7 @@ function checkAllDone() {
       prog.module2 = true; prog.safetyPassed = true;
       saveSolderProgress(prog);
     } else {
-      result.innerHTML = `<div class="feedback error" style="font-size:15px;margin-top:20px">目前 ${Math.round(total)} 分，未達 120 分。環境配置已完成不必重做，按下方按鈕重新作答情境題。<br><button type="button" class="btn btn-primary" id="retry-scenario" style="margin-top:12px">🔄 重新挑戰情境題</button></div>`;
+      result.innerHTML = `<div class="feedback error" style="font-size:15px;margin-top:20px">目前 ${Math.round(total)} 分，情境題答錯 ${wrongCount} 題。安全情境題要全部答對才能通過；環境配置不必重做，請先看完上面每題的說明，再按下方按鈕重新作答情境題。<br><button type="button" class="btn btn-primary" id="retry-scenario" style="margin-top:12px">🔄 重新挑戰情境題</button></div>`;
       document.getElementById('retry-scenario').addEventListener('click', resetScenarios);
     }
   }

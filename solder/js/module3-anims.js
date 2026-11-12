@@ -77,8 +77,9 @@
     <rect x="88" y="98" width="110" height="46" rx="4" fill="#0b1f0b"/>
     <text x="143" y="131" text-anchor="middle" fill="#4ade80" font-size="28" font-family="monospace" font-weight="700">330</text>
     <text x="190" y="112" fill="#4ade80" font-size="11" font-family="monospace">°C</text>
-    <circle cx="222" cy="112" r="6" fill="#f59e0b"><animate attributeName="opacity" values="1;.2;1" dur="0.8s" repeatCount="indefinite"/></circle>
-    <text x="222" y="134" text-anchor="middle" fill="#e2e8f0" font-size="10" ${F}>加熱中</text>
+    <circle cx="222" cy="112" r="6" fill="#f59e0b"><animate attributeName="opacity" values="1;1;.2;1;.2;1;.2;1;.2;1" keyTimes="0;.5;.5625;.625;.6875;.75;.8125;.875;.9375;1" dur="4.8s" repeatCount="indefinite"/></circle>
+    <text x="222" y="134" text-anchor="middle" fill="#e2e8f0" font-size="10" ${F}>升溫中<animate attributeName="opacity" values="1;0" keyTimes="0;.5" calcMode="discrete" dur="4.8s" repeatCount="indefinite"/></text>
+    <text x="222" y="134" text-anchor="middle" fill="#4ade80" font-size="10" opacity="0" ${F}>已到溫<animate attributeName="opacity" values="0;1" keyTimes="0;.5" calcMode="discrete" dur="4.8s" repeatCount="indefinite"/></text>
     <rect x="96" y="156" width="26" height="18" rx="4" fill="#64748b"/><text x="109" y="169" text-anchor="middle" fill="#fff" font-size="12">▲</text>
     <rect x="130" y="156" width="26" height="18" rx="4" fill="#64748b"/><text x="143" y="169" text-anchor="middle" fill="#fff" font-size="12">▼</text>
     <rect x="198" y="156" width="30" height="18" rx="4" fill="#16a34a"/><text x="213" y="169" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">ON</text>
@@ -87,8 +88,8 @@
     <ellipse cx="300.0" cy="190.0" rx="11" ry="4" transform="rotate(38 300.0 190.0)" fill="none" stroke="#9ca3af" stroke-width="2"/><ellipse cx="305.5" cy="182.8" rx="11" ry="4" transform="rotate(38 305.5 182.8)" fill="none" stroke="#9ca3af" stroke-width="2"/><ellipse cx="311.0" cy="175.6" rx="11" ry="4" transform="rotate(38 311.0 175.6)" fill="none" stroke="#9ca3af" stroke-width="2"/><ellipse cx="316.5" cy="168.4" rx="11" ry="4" transform="rotate(38 316.5 168.4)" fill="none" stroke="#9ca3af" stroke-width="2"/><ellipse cx="322.0" cy="161.2" rx="11" ry="4" transform="rotate(38 322.0 161.2)" fill="none" stroke="#9ca3af" stroke-width="2"/><ellipse cx="327.5" cy="154.0" rx="11" ry="4" transform="rotate(38 327.5 154.0)" fill="none" stroke="#9ca3af" stroke-width="2"/><ellipse cx="333.0" cy="146.8" rx="11" ry="4" transform="rotate(38 333.0 146.8)" fill="none" stroke="#9ca3af" stroke-width="2"/><ellipse cx="338.5" cy="139.6" rx="11" ry="4" transform="rotate(38 338.5 139.6)" fill="none" stroke="#9ca3af" stroke-width="2"/><ellipse cx="344.0" cy="132.4" rx="11" ry="4" transform="rotate(38 344.0 132.4)" fill="none" stroke="#9ca3af" stroke-width="2"/>
     <g transform="translate(348,126) rotate(-52)"><rect x="0" y="-11" width="50" height="22" rx="8" fill="#1d4ed8"/><rect x="-14" y="-6" width="14" height="12" fill="url(#m3Shaft)"/></g>
     <text x="310" y="232" text-anchor="middle" font-size="11" fill="#334155" ${F}>烙鐵頭朝下插在烙鐵架</text>
-    <text x="150" y="214" text-anchor="middle" font-size="12" fill="#334155" ${F}>設定溫度，等指示燈由閃爍轉為恆亮</text>
-    <text x="155" y="60" text-anchor="middle" font-size="12" fill="#334155" ${F}>含鉛錫常用 315–343°C、無鉛錫 371–400°C（Kester）</text>`, '控溫焊台加熱中，顯示設定溫度');
+    <text x="150" y="214" text-anchor="middle" font-size="12" fill="#334155" ${F}>設定溫度，等指示燈由恆亮轉為閃爍</text>
+    <text x="155" y="60" text-anchor="middle" font-size="12" fill="#334155" ${F}>含鉛錫常用 315–343°C、無鉛錫 371–400°C（Kester）</text>`, '控溫焊台：升溫時指示燈恆亮，到達設定溫度後開始閃爍');
 
   // 2. 海綿沾水擰乾：烙鐵架上的清潔海綿
   A.sponge = svg(`
