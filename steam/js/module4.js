@@ -20,13 +20,12 @@ const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 function solve() {
   const { dobj, f, h } = state;
   const denom = (1 / f) - (1 / dobj);
-  if (Math.abs(denom) < 1e-9) return { di: Infinity, m: Infinity, type: '無法成像', real: false };
+  if (Math.abs(denom) < 1e-9) return { di: Infinity, m: Infinity, type: '不成像（折射光平行）', real: false };
   const di = 1 / denom;
   const m = -di / dobj;
   const real = di > 0;
   let type;
-  if (!isFinite(di)) type = '無法成像（平行光）';
-  else if (real) type = Math.abs(m) > 1.02 ? '倒立放大實像' : (Math.abs(m) < 0.98 ? '倒立縮小實像' : '倒立等大實像');
+  if (real) type = Math.abs(m) > 1.02 ? '倒立放大實像' : (Math.abs(m) < 0.98 ? '倒立縮小實像' : '倒立等大實像');
   else type = '正立放大虛像';
   return { di, m, type, real };
 }

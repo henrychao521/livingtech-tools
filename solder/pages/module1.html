@@ -52,14 +52,10 @@
             <stop offset="1" stop-color="#1e3a8a"/>
           </linearGradient>
           <linearGradient id="m1-tip" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stop-color="#fbbf24"/>
-            <stop offset=".6" stop-color="#f59e0b"/>
-            <stop offset="1" stop-color="#dc2626"/>
+            <stop offset="0" stop-color="#d1d5db"/>
+            <stop offset=".6" stop-color="#9ca3af"/>
+            <stop offset="1" stop-color="#6b7280"/>
           </linearGradient>
-          <radialGradient id="m1-glow">
-            <stop offset="0" stop-color="rgba(255,100,0,.7)"/>
-            <stop offset="1" stop-color="rgba(255,100,0,0)"/>
-          </radialGradient>
           <filter id="m1-shadow" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
             <feOffset dx="0" dy="6"/>
@@ -111,8 +107,7 @@
             <rect x="50" y="-12" width="48" height="3" fill="#d1d5db"/>
             <rect x="50" y="9" width="48" height="3" fill="#374151"/>
             <text x="74" y="3" text-anchor="middle" font-size="7" fill="#1f2937" font-family="Inter,sans-serif">HEATING</text>
-            <!-- 烙鐵頭發紅 -->
-            <ellipse cx="120" cy="0" rx="44" ry="32" fill="url(#m1-glow)"/>
+            <!-- 烙鐵頭：350°C 的金屬不會發出可見紅光，外觀維持金屬色（不畫紅色光暈） -->
             <rect x="98" y="-8" width="34" height="16" fill="url(#m1-tip)"/>
             <polygon points="132,-8 154,0 132,8" fill="url(#m1-tip)"/>
             <!-- 高光 -->
@@ -144,11 +139,11 @@
         <!-- 煙的飄逸 -->
         <g opacity=".5">
           <circle cx="370" cy="180" r="6" fill="#9ca3af">
-            <animate attributeName="cy" values="220;120;220" dur="3s" repeatCount="indefinite"/>
+            <animate attributeName="cy" values="220;120" dur="3s" repeatCount="indefinite"/>
             <animate attributeName="opacity" values="0;.5;0" dur="3s" repeatCount="indefinite"/>
           </circle>
           <circle cx="385" cy="160" r="5" fill="#9ca3af">
-            <animate attributeName="cy" values="200;100;200" dur="4s" repeatCount="indefinite"/>
+            <animate attributeName="cy" values="200;100" dur="4s" repeatCount="indefinite"/>
             <animate attributeName="opacity" values="0;.4;0" dur="4s" repeatCount="indefinite"/>
           </circle>
         </g>

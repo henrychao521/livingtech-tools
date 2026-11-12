@@ -95,7 +95,7 @@
         <!-- 正反轉撥桿（forward/reverse） -->
         <g filter="url(#m1dShadow)">
           <rect x="225" y="278" width="28" height="10" rx="2" fill="url(#m1dBlack)"/>
-          <polygon points="232,283 228,287 232,287" fill="#22c55e"/>
+          <polygon points="229,280 234,283 229,286" fill="#22c55e"/>
           <text x="246" y="286" font-size="8" fill="#fbbf24" font-weight="700" font-family="Inter">FWD</text>
         </g>
 
@@ -121,13 +121,14 @@
           <circle cx="360" cy="230" r="28" fill="url(#m1dBlack)"/>
           <!-- 刻度 -->
           <g font-size="7" fill="#fbbf24" font-weight="700" font-family="Inter">
-            <text x="360" y="200" text-anchor="middle">10</text>
+            <text x="360" y="206" text-anchor="middle">10</text>
             <text x="386" y="223" text-anchor="middle">15</text>
             <g transform="translate(384,257)" fill="#fbbf24"><rect x="-1.4" y="-8" width="2.8" height="6"/><polygon points="-1.4,-2 1.4,-2 0,1.5"/><title>鑽頭圖示（純鑽孔）</title></g>
             <text x="334" y="234" text-anchor="middle">5</text>
             <text x="360" y="270" text-anchor="middle">1</text>
           </g>
-          <polygon points="360,190 365,200 355,200" fill="#fff"/>
+          <!-- 指標尖端朝下指向刻度；「10」往下移到 y=206，不被指標蓋住 -->
+          <polygon points="360,196 355,186 365,186" fill="#fff"/>
         </g>
 
         <!-- 夾頭（chuck，金屬） -->

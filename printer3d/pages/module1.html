@@ -85,7 +85,7 @@
           <!-- LCD 控制面板 -->
           <rect x="360" y="438" width="150" height="38" rx="4" fill="#0a2a0a" stroke="#3aff6a" stroke-width="1"/>
           <text x="435" y="455" text-anchor="middle" fill="#3aff6a" font-size="11" font-family="monospace" font-weight="700">PRINTING 45%</text>
-          <text x="435" y="470" text-anchor="middle" fill="#3aff6a" font-size="9" font-family="monospace">Layer 78/240  T:200°C</text>
+          <text x="435" y="470" text-anchor="middle" fill="#3aff6a" font-size="9" font-family="monospace">Layer 108/240  T:200°C</text>
           <!-- SD 卡槽 -->
           <rect x="245" y="440" width="36" height="22" rx="2" fill="#0f172a"/>
           <rect x="248" y="443" width="30" height="3" fill="#64748b"/>
@@ -133,7 +133,7 @@
           <line x1="497" y1="130" x2="503" y2="135"/>
           <line x1="497" y1="160" x2="503" y2="165"/>
           <line x1="497" y1="190" x2="503" y2="195"/>
-          <line x1="497" y1="220" x2="503" y2="240"/>
+          <line x1="497" y1="220" x2="503" y2="225"/>
         </g>
         <!-- 平滑桿（線性導軌）-->
         <line x1="125" y1="86" x2="125" y2="425" stroke="#cbd5e1" stroke-width="2"/>
@@ -180,7 +180,7 @@
           </g>
         </g>
 
-        <!-- 步進馬達（左右兩端的 NEMA17）-->
+        <!-- X 軸：左端 NEMA17 步進馬達、右端惰輪座（一條時規皮帶只有一端是馬達） -->
         <g filter="url(#m1pShadow)">
           <rect x="60" y="170" width="40" height="40" rx="3" fill="#1e293b"/>
           <circle cx="80" cy="190" r="14" fill="#0f172a"/>
@@ -188,9 +188,9 @@
           <text x="80" y="194" text-anchor="middle" font-size="6" fill="#1e293b" font-weight="700" font-family="Inter">M</text>
         </g>
         <g filter="url(#m1pShadow)">
-          <rect x="500" y="170" width="40" height="40" rx="3" fill="#1e293b"/>
-          <circle cx="520" cy="190" r="14" fill="#0f172a"/>
-          <circle cx="520" cy="190" r="6" fill="#fbbf24"/>
+          <rect x="500" y="176" width="26" height="28" rx="3" fill="#334155"/>
+          <circle cx="513" cy="190" r="7" fill="#94a3b8"/>
+          <circle cx="513" cy="190" r="2" fill="#0f172a"/>
         </g>
 
         <!-- 2026-11 修正：送料路徑＝線材卷 → 線材 → 擠出機（裝在框架左上角頂樑上）→ 鐵氟龍導管 → 加熱頭。
@@ -232,9 +232,9 @@
           <rect x="125" y="377" width="350" height="2" fill="rgba(255,255,255,.5)"/>
           <!-- 文字 -->
           <text x="300" y="408" text-anchor="middle" fill="#fef2f2" font-size="12" font-weight="700" font-family="Inter">HEATED BED 60°C</text>
-          <!-- 已列印模型（圓柱杯子）-->
-          <g transform="translate(280,344)">
-            <!-- 由層線堆疊 -->
+          <!-- 列印中的模型（圓柱）：底層貼在熱床上表面，最上層頂緣 y≈257 緊貼噴嘴尖端 (302,254)，與噴嘴同一條垂直線 -->
+          <g transform="translate(302,371)">
+            <!-- 由層線堆疊（每層 3px，共 37 層） -->
             <ellipse cx="0" cy="0" rx="22" ry="6" fill="#0891B2"/>
             <ellipse cx="0" cy="-3" rx="22" ry="6" fill="#06B6D4"/>
             <ellipse cx="0" cy="-6" rx="22" ry="6" fill="#22d3ee" opacity=".9"/>
@@ -244,8 +244,35 @@
             <ellipse cx="0" cy="-18" rx="22" ry="6" fill="#0891B2"/>
             <ellipse cx="0" cy="-21" rx="22" ry="6" fill="#06B6D4"/>
             <ellipse cx="0" cy="-24" rx="22" ry="6" fill="#22d3ee" opacity=".9"/>
-            <ellipse cx="0" cy="-27" rx="22" ry="6" fill="#67e8f9"/>
-            <text x="0" y="-15" text-anchor="middle" fill="#fff" font-size="8" font-weight="700" opacity=".7">PLA</text>
+            <ellipse cx="0" cy="-27" rx="22" ry="6" fill="#0891B2"/>
+            <ellipse cx="0" cy="-30" rx="22" ry="6" fill="#06B6D4"/>
+            <ellipse cx="0" cy="-33" rx="22" ry="6" fill="#22d3ee" opacity=".9"/>
+            <ellipse cx="0" cy="-36" rx="22" ry="6" fill="#0891B2"/>
+            <ellipse cx="0" cy="-39" rx="22" ry="6" fill="#06B6D4"/>
+            <ellipse cx="0" cy="-42" rx="22" ry="6" fill="#22d3ee" opacity=".9"/>
+            <ellipse cx="0" cy="-45" rx="22" ry="6" fill="#0891B2"/>
+            <ellipse cx="0" cy="-48" rx="22" ry="6" fill="#06B6D4"/>
+            <ellipse cx="0" cy="-51" rx="22" ry="6" fill="#22d3ee" opacity=".9"/>
+            <ellipse cx="0" cy="-54" rx="22" ry="6" fill="#0891B2"/>
+            <ellipse cx="0" cy="-57" rx="22" ry="6" fill="#06B6D4"/>
+            <ellipse cx="0" cy="-60" rx="22" ry="6" fill="#22d3ee" opacity=".9"/>
+            <ellipse cx="0" cy="-63" rx="22" ry="6" fill="#0891B2"/>
+            <ellipse cx="0" cy="-66" rx="22" ry="6" fill="#06B6D4"/>
+            <ellipse cx="0" cy="-69" rx="22" ry="6" fill="#22d3ee" opacity=".9"/>
+            <ellipse cx="0" cy="-72" rx="22" ry="6" fill="#0891B2"/>
+            <ellipse cx="0" cy="-75" rx="22" ry="6" fill="#06B6D4"/>
+            <ellipse cx="0" cy="-78" rx="22" ry="6" fill="#22d3ee" opacity=".9"/>
+            <ellipse cx="0" cy="-81" rx="22" ry="6" fill="#0891B2"/>
+            <ellipse cx="0" cy="-84" rx="22" ry="6" fill="#06B6D4"/>
+            <ellipse cx="0" cy="-87" rx="22" ry="6" fill="#22d3ee" opacity=".9"/>
+            <ellipse cx="0" cy="-90" rx="22" ry="6" fill="#0891B2"/>
+            <ellipse cx="0" cy="-93" rx="22" ry="6" fill="#06B6D4"/>
+            <ellipse cx="0" cy="-96" rx="22" ry="6" fill="#22d3ee" opacity=".9"/>
+            <ellipse cx="0" cy="-99" rx="22" ry="6" fill="#0891B2"/>
+            <ellipse cx="0" cy="-102" rx="22" ry="6" fill="#06B6D4"/>
+            <ellipse cx="0" cy="-105" rx="22" ry="6" fill="#22d3ee" opacity=".9"/>
+            <ellipse cx="0" cy="-108" rx="22" ry="6" fill="#67e8f9"/>
+            <text x="0" y="-51" text-anchor="middle" fill="#fff" font-size="8" font-weight="700" opacity=".7">PLA</text>
           </g>
         </g>
 

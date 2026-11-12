@@ -83,10 +83,6 @@
             <path d="M181 160 Q187 157 193 160 M207 160 Q213 157 219 160" stroke="#2b1d14" stroke-width="2" fill="none"/>
             <path d="M200 172 L197 184 L203 184" stroke="#c98e63" stroke-width="1.6" fill="none"/>
             <path d="M192 192 Q200 196 208 192" stroke="#a85a4a" stroke-width="2" fill="none"/>
-            <!-- 兩手前臂伸向電路板（左手拿焊錫絲、右手拿烙鐵的位置） -->
-            <path d="M146 300 Q150 352 176 386" stroke="#f8fafc" stroke-width="20" fill="none" stroke-linecap="round"/>
-            <path d="M254 300 Q250 352 226 386" stroke="#f8fafc" stroke-width="20" fill="none" stroke-linecap="round"/>
-            <circle cx="178" cy="390" r="10" fill="#f6d0ad"/><circle cx="224" cy="390" r="10" fill="#f6d0ad"/>
           </g>
           <!-- 工作台：桌面（略有透視）＋前緣 -->
           <polygon points="0,352 500,352 500,432 0,432" fill="url(#benchTop)"/>
@@ -97,6 +93,13 @@
           <polygon points="140,386 262,386 268,414 134,414" fill="#15803d" stroke="#14532d"/>
           <g fill="#fbbf24"><circle cx="160" cy="400" r="2.4"/><circle cx="176" cy="400" r="2.4"/><circle cx="192" cy="400" r="2.4"/><circle cx="208" cy="400" r="2.4"/><circle cx="224" cy="400" r="2.4"/><circle cx="240" cy="400" r="2.4"/></g>
           <rect x="150" y="390" width="20" height="7" rx="2" fill="#d6b98c"/><rect x="214" y="389" width="10" height="9" rx="1" fill="#1f2937"/>
+          <!-- 前臂與手畫在桌面、防靜電墊之後，才不會被桌面蓋住 -->
+          <g id="student-arms">
+            <!-- 兩手前臂伸向電路板（左手拿焊錫絲、右手拿烙鐵的位置） -->
+            <path d="M146 300 Q150 352 176 386" stroke="#f8fafc" stroke-width="20" fill="none" stroke-linecap="round"/>
+            <path d="M254 300 Q250 352 226 386" stroke="#f8fafc" stroke-width="20" fill="none" stroke-linecap="round"/>
+            <circle cx="178" cy="390" r="10" fill="#f6d0ad"/><circle cx="224" cy="390" r="10" fill="#f6d0ad"/>
+          </g>
           <!-- 左手拿焊錫絲 -->
           <line x1="178" y1="390" x2="196" y2="402" stroke="#cbd5e1" stroke-width="2"/>
           <text x="200" y="460" text-anchor="middle" font-size="11" fill="#fef3c7" font-family="Noto Sans TC,sans-serif">電路板在防靜電墊上</text>

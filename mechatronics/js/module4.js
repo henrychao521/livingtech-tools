@@ -20,18 +20,23 @@ const state = { d: 40, ang: 0, t: 20, mat: 'wall' };
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 const progEl = document.getElementById('prog'), nextBtn = document.getElementById('next-btn');
 
-function measure() {
+const ECHO_MIN = 0.12;                 // 回音強度低於此值就收不到
+// 有效回音強度：材質反射率 × 斜角衰減 × 距離衰減（ang 可代入別的傾角做對照）
+function echoAt(ang) {
   const m = MATERIALS.find(x => x.id === state.mat);
-  // 有效回音強度：材質反射率 × 斜角衰減 × 距離衰減
-  const angFactor = state.ang <= BEAM ? 1 : Math.max(0, Math.cos((state.ang - BEAM) * Math.PI / 180) ** 3);
+  const angFactor = ang <= BEAM ? 1 : Math.max(0, Math.cos((ang - BEAM) * Math.PI / 180) ** 3);
   const distFactor = Math.max(0.15, 1 - state.d / (D_MAX * 1.25));
-  const glassPenalty = (m.id === 'glass' && state.ang > 20) ? 0.15 : 1;
-  const echo = m.refl * angFactor * distFactor * glassPenalty;
+  const glassPenalty = (m.id === 'glass' && ang > 20) ? 0.15 : 1;
+  return m.refl * angFactor * distFactor * glassPenalty;
+}
+
+function measure() {
+  const echo = echoAt(state.ang);
 
   let fail = null;
   if (state.d < D_MIN) fail = '盲區';
   else if (state.d > D_MAX) fail = '超出量測範圍';
-  else if (echo < 0.12) fail = '回音太弱';
+  else if (echo < ECHO_MIN) fail = '回音太弱';
 
   if (fail) return { fail, meas: 0, real: state.d, err: null, echo };
 
@@ -102,7 +107,8 @@ const QUESTS = [
   { id: 'q_blind', text: '讓障礙物落進盲區，看程式收到什麼', hint: '距離拉到 2 cm 以下（規格書量測範圍是 2–400 cm，2 cm 本身還量得到）',
     test: (r) => r.fail === '盲區' },
   { id: 'q_angle', text: '物體明明在前面，卻因為角度而量不到', hint: '把傾角調大，或選玻璃這種光滑面',
-    test: (r) => r.fail === '回音太弱' && state.ang >= 30 },
+    // 「因為角度」＝現在回音太弱，但同距離、同材質正對（傾角 0°）時量得到；與 measure() 的失效條件同一套算式
+    test: (r) => r.fail === '回音太弱' && echoAt(0) >= ECHO_MIN },
   { id: 'q_temp',  text: '在同一距離下，因溫度造成 3 cm 以上的誤差', hint: '距離拉遠一點，再把溫度調到極端',
     test: (r) => !r.fail && Math.abs(r.err) >= 3 },
 ];
