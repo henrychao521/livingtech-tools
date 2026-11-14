@@ -106,7 +106,7 @@ const SCENARIOS = [
     a: '先拔掉電源，再平放在桌面上等它冷卻',
     b: '永遠放在烙鐵架上',
     correct: 'b',
-    explain: '拔掉電源不等於安全：烙鐵頭還有 300°C 以上，拔電後仍有 5–15 分鐘高溫，平放在桌上照樣燒焦桌面、紙張或電線，也容易滾落燙到人。不管有沒有通電，都要放回烙鐵架。'
+    explain: '拔掉電源不等於安全：剛拔電的烙鐵頭還有攝氏幾百度，不會馬上降溫，平放在桌上照樣燒焦桌面、紙張或電線，也容易滾落燙到人。不管有沒有通電，都要放回烙鐵架。'
   },
   {
     q: '焊接過程中需要看清楚接點，怎麼做最安全？',
@@ -156,7 +156,7 @@ const SCENARIOS = [
     a: '按下電源開關關閉就好，不需要額外確認',
     b: '拔掉電源插頭，等烙鐵頭冷卻後再收拾，確認周圍無易燃物',
     correct: 'b',
-    explain: '開關可能故障（接觸不良），拔插頭才真正斷電。拔電後烙鐵頭仍有 5–15 分鐘高溫，必須確認冷卻後再收拾，並確認周圍沒有紙張等易燃物，以防火災。'
+    explain: '開關可能故障（接觸不良），拔插頭才真正斷電。拔電後烙鐵頭還會燙一陣子，必須確認完全冷卻後再收拾，並確認周圍沒有紙張等易燃物，以防火災。'
   },
   {
     q: '焊點完成後表面呈現「霧白粗糙」而非光亮錐形，這是什麼問題？',
@@ -442,9 +442,9 @@ function updateScore() {
     <p style="color:#64748b;font-size:14px;margin-bottom:16px">以下為焊接安全的官方資料與職業傷害記錄，作為各項安全規範的具體佐證。</p>
 
     <div style="${CARD_ACCIDENT}">
-      <div style="font-weight:700;color:#c2410c;margin-bottom:6px">🔥 烙鐵頭溫度實測：接觸 1 秒即三度燙傷</div>
-      <p style="margin:0 0 8px;font-size:14px;color:#374151">美國賓州大學環境健康與放射安全處（EHRS）焊接安全規範指出：電烙鐵工作溫度為 <strong>149–482°C（300–900°F）</strong>，人體皮膚在接觸 482°C 表面<strong>不到 1 秒</strong>即可造成三度燙傷。即使拔掉電源，烙鐵頭的餘溫仍可維持 5–15 分鐘的危險溫度。這正是「放回烙鐵架讓它自然冷卻」「不要用手摸測試溫度」「確認冷卻後再收拾」這幾條規則的根本原因。</p>
-      <a href="https://ehrs.upenn.edu/health-safety/lab-safety/standard-lab-procedures-slps/soldering-safety" target="_blank" rel="noopener noreferrer" style="${TL}">📄 原文來源：UPenn EHRS — Soldering Safety Procedures（英文）</a>
+      <div style="font-weight:700;color:#c2410c;margin-bottom:6px">🔥 烙鐵頭有多燙：攝氏三、四百度</div>
+      <p style="margin:0 0 8px;font-size:14px;color:#374151">美國倫斯勒理工學院（RPI）環境衛生與安全處的焊接安全準則指出：電烙鐵的工作溫度通常在 <strong>315–425°C（600–800°F）</strong>，碰到烙鐵、熔化的焊錫或剛加熱過的零件，都可能造成嚴重燙傷；不使用時一定要放回烙鐵架，不可以直接放在桌面上；剛焊好的零件在烙鐵移開後還會燙一陣子，要等完全冷卻再碰。這正是「放回烙鐵架讓它自然冷卻」「不要用手摸測試溫度」「確認冷卻後再收拾」這幾條規則的根本原因。</p>
+      <a href="https://ehs.rpi.edu/lab-research-shop-safety/soldering-safety-guidelines" target="_blank" rel="noopener noreferrer" style="${TL}">📄 原文來源：RPI Environmental Health &amp; Safety — Soldering Safety Guidelines（英文）</a>
     </div>
 
     <div style="${CARD_RESEARCH}">
