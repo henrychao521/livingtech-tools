@@ -5,7 +5,7 @@
 window.SOURCES = {
   // ---------- 共用平台來源（每個工具都會包含的基底）----------
   _platform: [
-    { tag: 'CURR', text: '教育部《十二年國民基本教育課程綱要 — 科技領域》生活科技第四學習階段。學習內容 生 P-IV-3「手工具的操作與使用」、生 P-IV-4「材料的選用與加工處理」、生 P-IV-6「常用的機具操作與使用」；學習表現 設 c-IV-1「能運用設計流程，實際設計並製作科技產品以解決問題」。', url: 'https://cirn.moe.edu.tw/' },
+    { tag: 'CURR', text: '教育部《十二年國民基本教育課程綱要 — 科技領域》生活科技第四學習階段。學習內容 生 P-IV-3「手工具的操作與使用」、生 P-IV-5「材料的選用與加工處理」、生 P-IV-6「常用的機具操作與使用」；學習表現 設 c-IV-1「能運用設計流程，實際設計並製作科技產品以解決問題」。', url: 'https://cirn.k12ea.gov.tw/' },
     { tag: 'HLE',  text: '翰林版《國中生活科技》1上–3下（K0–K5 各章節對應實作）。', url: 'https://www.hle.com.tw/' },
   ],
 
@@ -51,7 +51,7 @@ window.SOURCES = {
     { tag: 'ALGO', text: 'Cormen et al.《Introduction to Algorithms》— 氣泡／選擇／插入排序的比較次數與 O(n²) 分析。', url: 'https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/' },
     { tag: 'ISO',  text: 'ISO 16《Acoustics — Standard tuning frequency》— A4 = 440 Hz 標準音高。', url: 'https://www.iso.org/standard/3601.html' },
     { tag: 'PHYS', text: 'OpenStax《College Physics》— 聲波、傅立葉合成與薄透鏡公式 1/f = 1/dₒ + 1/dᵢ、放大率 m = −dᵢ/dₒ。', url: 'https://openstax.org/details/books/college-physics-2e' },
-    { tag: 'CURR', text: '教育部十二年國教課程綱要 — 科技領域核心素養 科-J-A2「運用科技工具，理解與歸納問題」；資訊科技 資 A-IV-2「簡單的排序與搜尋演算法」、資 D-IV-2「數位資料的表示方法」；自然科學 Ka「波動、光及聲音」；數學 N「數與量」。', url: 'https://cirn.moe.edu.tw/' },
+    { tag: 'CURR', text: '教育部十二年國教課程綱要 — 科技領域核心素養 科-J-A2「運用科技工具，理解與歸納問題」；資訊科技 資 A-IV-3「基本演算法的介紹」、資 D-IV-2「數位資料的表示方法」；自然科學 Ka「波動、光及聲音」；數學 N「數與量」。', url: 'https://cirn.k12ea.gov.tw/' },
   ],
 
   lasercut: [
@@ -63,7 +63,7 @@ window.SOURCES = {
     { tag: 'NIOSH', text: 'NIOSH《Control of Smoke From Laser/Electric Arc Surgical Procedures》與雷射加工排煙建議 — 加工煙塵（LGAC）之危害與局部排氣需求。', url: 'https://www.cdc.gov/niosh/' },
     { tag: 'PVC',  text: '美國 EPA / 各國職衛資料：含氯高分子（PVC）熱裂解會產生氯化氫（HCl）與戴奧辛類化合物，為雷切禁用材料之依據。', url: 'https://www.epa.gov/' },
     { tag: 'HLE',  text: '趙珩宇《雷射切割課程》教學文（livingtech.education, 2017）— 七步驟流程與三種加工方式的課堂實作紀錄。', url: 'https://livingtech.education/2017/02/07/%E9%9B%B7%E5%B0%84%E5%88%87%E5%89%B2%E8%AA%B2%E7%A8%8B/' },
-    { tag: 'CURR', text: '教育部十二年國教科技領域課程綱要 — 生 P-IV-4「材料的選用與加工處理」、生 P-IV-6「常用的機具操作與使用」。', url: 'https://cirn.moe.edu.tw/' },
+    { tag: 'CURR', text: '教育部十二年國教科技領域課程綱要 — 生 P-IV-5「材料的選用與加工處理」、生 P-IV-6「常用的機具操作與使用」。', url: 'https://cirn.k12ea.gov.tw/' },
   ],
 
   mechatronics: [
@@ -72,18 +72,18 @@ window.SOURCES = {
     { tag: 'CTRL', text: 'Åström & Murray《Feedback Systems: An Introduction for Scientists and Engineers》(Princeton, 開放取用) — 比例／微分控制與過度增益振盪的理論依據。', url: 'https://www.cds.caltech.edu/~murray/amwiki/' },
     { tag: 'HCSR', text: 'HC-SR04 超音波模組 Datasheet — 量測範圍約 2–400 cm、波束角約 15°、盲區與時序規格。', url: 'https://www.handsontec.com/dataspecs/HC-SR04-Ultrasonic.pdf' },
     { tag: 'IPC',  text: 'IPC-A-620《Acceptability of Cable and Wire Harness Assemblies》— 接線與壓接品質，對應除錯章節的接觸不良判讀。', url: 'https://www.ipc.org/' },
-    { tag: 'CURR', text: '教育部十二年國教科技領域課程綱要 — 生 A-IV-5「日常科技產品的電與控制應用」、設 c-IV-1「能運用設計流程，實際設計並製作科技產品以解決問題」；3 下統整專題「自動化裝置」。', url: 'https://cirn.moe.edu.tw/' },
+    { tag: 'CURR', text: '教育部十二年國教科技領域課程綱要 — 生 A-IV-5「日常科技產品的電與控制應用」、設 c-IV-1「能運用設計流程，實際設計並製作科技產品以解決問題」；3 下統整專題「自動化裝置」。', url: 'https://cirn.k12ea.gov.tw/' },
   ],
 
   'emerging-tech': [
-    { tag: 'NIST', text: 'NIST《Face Recognition Vendor Test (FRVT)》與 FpVTE 指紋評測報告 — 生物辨識 FAR／FRR／EER 的標準定義與實測方法。本模組分布為教學示意值，非廠商實測數據。', url: 'https://www.nist.gov/programs-projects/face-technology-evaluations-frvt' },
+    { tag: 'NIST', text: 'NIST 人臉辨識技術評測（FRTE／FATE，原名 Face Recognition Vendor Test，FRVT）— 各家演算法誤接受、誤拒絕表現的實測評比（NIST 報告用的名稱是 FMR／FNMR）。本模組分布為教學示意值，非廠商實測數據。', url: 'https://www.nist.gov/programs-projects/face-technology-evaluations-frtefate' },
     { tag: 'ISO',  text: 'ISO/IEC 19795-1《Biometric performance testing and reporting》— 誤接受率、誤拒絕率與等錯誤率的量測與報告規範。', url: 'https://www.iso.org/standard/73515.html' },
     { tag: 'PDPA', text: '中華民國《個人資料保護法》— 生物特徵屬個人資料，蒐集處理須符合特定目的與當事人同意等要件。', url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021' },
     { tag: 'AIRMF', text: 'NIST AI 100-1《AI Risk Management Framework》— AI 系統的可靠性、公平性與情境限制（模型只在其訓練分布內可靠）。', url: 'https://www.nist.gov/itl/ai-risk-management-framework' },
     { tag: 'MILG', text: 'Milgram & Kishino《A Taxonomy of Mixed Reality Visual Displays》(1994) — 虛實連續體（Reality–Virtuality Continuum），VR／AR／MR 分類的原始依據。', url: 'https://search.ieice.org/bin/summary.php?id=e77-d_12_1321' },
     { tag: 'ASHRAE', text: 'ASHRAE Standard 55《Thermal Environmental Conditions for Human Occupancy》— 室內舒適溫濕度範圍，作為節能控制策略的舒適度底線。', url: 'https://www.ashrae.org/technical-resources/bookstore/standard-55-thermal-environmental-conditions-for-human-occupancy' },
     { tag: 'EBA',  text: '經濟部能源署《能源統計手冊》與建築節能相關指引 — 空調與照明耗電占比、節能措施效益估算依據。', url: 'https://www.esist.org.tw/' },
-    { tag: 'CURR', text: '教育部十二年國教科技領域課程綱要 — 生 A-IV-6「新興科技的應用」、生 A-IV-3「科技與社會的互動關係」；核心素養 科-J-C1「具備科技倫理與法律概念」。', url: 'https://cirn.moe.edu.tw/' },
+    { tag: 'CURR', text: '教育部十二年國教科技領域課程綱要 — 生 A-IV-6「新興科技的應用」、生 S-IV-1「科技與社會的互動關係」；核心素養 科-J-C1「理解科技與人文議題，培養科技發展衍生之守法觀念與公民意識」。', url: 'https://cirn.k12ea.gov.tw/' },
     { tag: 'REDC', text: '中華民國紅十字會 — 急救訓練資訊。', url: 'https://www.redcross.org.tw/home.jsp?serno=202202180035' },
   ],
 
@@ -98,7 +98,7 @@ window.SOURCES = {
   drill: [
     { tag: 'OSHA', text: 'U.S. OSHA 29 CFR 1910.243《Portable Powered Tools》— 手電鑽防護與使用規範。', url: 'https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.243' },
     { tag: 'MMS',  text: '《Machinery\'s Handbook》Industrial Press — 鑽孔切削速度 SFM 公式與材料對照表（軟木 200–500、鋁 200–300、鋼 30–80）。', url: 'https://industrialpress.com/' },
-    { tag: 'OSHA-D', text: 'U.S. OSHA Hand and Power Tools booklet（OSHA 3080）— 手持動力工具一般安全規範。', url: 'https://www.osha.gov/Publications/OSHA3080/osha3080.html' },
+    { tag: 'OSHA-D', text: 'U.S. OSHA Hand and Power Tools booklet（OSHA 3080）— 手持動力工具一般安全規範。', url: 'https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf' },
     { tag: 'MAKITA', text: 'Makita DF002G 充電式起子電鑽 產品資料（台灣牧田）。', url: 'https://makita.com.tw/wp-content/uploads/2020/10/DF002GD201-information.pdf' },
     { tag: 'MAKITA', text: 'Makita DF012D 充電式起子機 產品資料（台灣牧田）。', url: 'https://makita.com.tw/wp-content/uploads/2017/10/df012-information.pdf' },
     { tag: 'BOSCH', text: 'Bosch GSR 120-LI 鋰電起子電鑽（台灣博世）。', url: 'https://www.bosch-pt.com.tw/tw/zh/products/gsr-120-li-06019G80C1' },
@@ -162,7 +162,7 @@ window.SOURCES = {
   powertrain: [
     { tag: 'EPA',  text: 'U.S. EPA Fuel Economy Guide（fueleconomy.gov）— 各車型油耗 L/100km 與電耗 kWh/100km。', url: 'https://www.fueleconomy.gov/' },
     { tag: 'IEA-EV', text: 'IEA《Global EV Outlook 2024》— 電動車整體效率（電池→輪 ~85–90%）。', url: 'https://www.iea.org/reports/global-ev-outlook-2024' },
-    { tag: 'EBA-T', text: '經濟部能源署《車輛能源消耗指南》、《電動車耗電量資料庫》。', url: 'https://www.energy-efficiency.org.tw/' },
+    { tag: 'EBA-T', text: '經濟部能源署《車輛油耗指南》與電動車能效查詢。', url: 'https://www.moeaea.gov.tw/ECW/populace/content/wfrmStatistics.aspx?type=5&menu_id=1303&sub_menu_id=5755' },
     { tag: 'MOTC', text: '交通部運輸研究所《道路擁擠成本研究》、《道路交通安全統計》。', url: 'https://www.iot.gov.tw/' },
     { tag: 'MOEAEA', text: '經濟部能源署《電力排碳係數》（114 年度 0.467 kg CO₂e/度）。', url: 'https://www.moeaea.gov.tw/ecw/populace/content/ContentDesc.aspx?menu_id=27028' },
   ],
@@ -183,7 +183,7 @@ window.SOURCES = {
 
   orthographic: [
     { tag: 'CNS',  text: 'CNS 3《工程製圖》— 第三角投影法、視圖排列、線條型式。', url: 'https://www.cnsonline.com.tw/' },
-    { tag: 'ISO',  text: 'ISO 128《Technical drawings — General principles of presentation》。', url: 'https://www.iso.org/standard/29842.html' },
+    { tag: 'ISO',  text: 'ISO 128-1:2020《Technical product documentation (TPD) — General principles of representation — Part 1》（工程圖表示法通則；舊版名稱為 Technical drawings — General principles of presentation）。', url: 'https://www.iso.org/standard/65296.html' },
     { tag: 'TEXT', text: '林昭智《工程圖學》、Bertoline《Fundamentals of Graphics Communication》。', url: '' },
   ],
 
@@ -196,7 +196,7 @@ window.SOURCES = {
 
   'hand-tools': [
     { tag: 'OSHA', text: '勞動部職業安全衛生署《手工具作業安全衛生指引》與 OSHA 29 CFR 1910.242。', url: 'https://www.osha.gov.tw/' },
-    { tag: 'CURR', text: '教育部《十二年國教課程綱要・科技領域》生 P-IV-3「手工具的操作與使用」、生 P-IV-4「材料的選用與加工處理」。', url: 'https://cirn.moe.edu.tw/' },
+    { tag: 'CURR', text: '教育部《十二年國教課程綱要・科技領域》生 P-IV-3「手工具的操作與使用」、生 P-IV-5「材料的選用與加工處理」。', url: 'https://cirn.k12ea.gov.tw/' },
     { tag: 'HLE',  text: '翰林版《國中生活科技 1 上》K3「設計與製作的基礎」。', url: 'https://www.hle.com.tw/' },
     { tag: 'STAN', text: 'Stanley Black & Decker《Hand Tool Care & Maintenance Guide》。', url: 'https://www.stanleyblackanddecker.com/' },
     { tag: 'LV',   text: 'Lee Valley Tools《Files & Rasps Care》— 銼刀單向使用與保養。', url: 'https://www.leevalley.com/en-ca/learn/articles/files-and-rasps' },

@@ -448,9 +448,9 @@ function updateScore() {
     </div>
 
     <div style="${CARD_RESEARCH}">
-      <div style="font-weight:700;color:#1e40af;margin-bottom:6px">🫁 焊接煙霧致職業性氣喘｜OSHA 職業健康研究</div>
-      <p style="margin:0 0 8px;font-size:14px;color:#374151">助焊劑（Flux）加熱揮發產生的煙霧中含有多種刺激性化合物，長期吸入可引發<strong>職業性氣喘（Occupational Asthma）</strong>。美國 OSHA 將焊接煙霧列為工作場所有害物，要求焊接站必須配備局部抽排煙（LEV）系統。史丹佛大學 EHS 安全規範同樣明確：「Flux fumes can cause occupational asthma in sensitive individuals」。</p>
-      <a href="https://ehs.stanford.edu/reference/soldering-safety" target="_blank" rel="noopener noreferrer" style="${TL}">📄 原文來源：Stanford EHS — Soldering Safety（英文）</a>
+      <div style="font-weight:700;color:#1e40af;margin-bottom:6px">🫁 松香助焊劑的煙霧：反覆吸入可能引發氣喘｜史丹佛大學 EHS</div>
+      <p style="margin:0 0 8px;font-size:14px;color:#374151">史丹佛大學環境衛生與安全處的焊接安全參考資料指出：電子焊接用的焊錫通常含有松香芯，焊接時松香受熱產生的煙霧會刺激眼睛與呼吸道，<strong>反覆暴露可能引發氣喘</strong>。資料建議在排煙櫃裡焊接，或使用其他局部排氣裝置，焊接時間超過幾分鐘時尤其重要。</p>
+      <a href="https://ehs-library.stanford.edu/reference/soldering-safety-reference-sheet" target="_blank" rel="noopener noreferrer" style="${TL}">📄 原文來源：Stanford EHS — Soldering Safety Reference Sheet（英文）</a>
     </div>
 
     <div style="${CARD_GOV}">

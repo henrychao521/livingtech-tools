@@ -104,9 +104,9 @@ function resetScenarios() {
     <p style="color:#64748b;font-size:14px;margin-bottom:16px">以下為國內外手電鑽操作相關安全事故的官方記錄與研究資料。</p>
 
     <div style="${CARD_ACCIDENT}">
-      <div style="font-weight:700;color:#c2410c;margin-bottom:6px">🌀 旋轉工件甩飛＝教室最常見手電鑽傷害</div>
-      <p style="margin:0 0 8px;font-size:14px;color:#374151">美國 OSHA 機械防護指引明確指出：使用電動鑽孔工具時，<strong>未夾緊工件</strong>是造成受傷的最主要原因。鑽頭咬住工件後，未固定的薄板金屬片會瞬間以鑽頭為軸高速旋轉，邊緣可切穿手掌、造成深層割傷，甚至骨折。工件越小、越薄，甩飛的危險越高。</p>
-      <a href="https://www.osha.gov/etools/machine-guarding/drills" target="_blank" rel="noopener noreferrer" style="${TL}">📄 原文來源：OSHA eTool — Machine Guarding / Drills（英文）</a>
+      <div style="font-weight:700;color:#c2410c;margin-bottom:6px">🌀 工件沒夾緊，會跟著鑽頭旋轉、被甩出去</div>
+      <p style="margin:0 0 8px;font-size:14px;color:#374151">美國職業安全衛生署（OSHA）的鑽床安全訓練教材寫明：工件一定要用虎鉗或夾具<strong>固定</strong>；沒有夾緊的工件會跟著旋轉，甚至被機器甩出去，打傷操作者或旁邊的人。這份教材講的是鑽床；本模組的手電鑽操作步驟同樣要求先把工件夾緊。</p>
+      <a href="https://www.osha.gov/sites/default/files/2021-04/Drill%20Press%20-%20Trainer%20Script.pdf" target="_blank" rel="noopener noreferrer" style="${TL}">📄 原文來源：OSHA — Drill Press Trainer Script（英文，PDF）</a>
     </div>
 
     <div style="${CARD_ACCIDENT}">
