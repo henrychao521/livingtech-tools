@@ -4,65 +4,65 @@ const MAINT = [
   { name: '清潔', icon: '🧹', target: '所有工具',
     method: '每次使用後用毛刷掃屑、乾布擦汗液 / 油汙。金屬工具不要用水洗（會生鏽）。鋸子的齒間要清木屑。',
     why: '汗液中的鹽分與木屑會加速金屬生鏽、卡住鋸齒。',
-    cite: '[5][6]' },
+    cite: '' },
 
   { name: '上油防鏽', icon: '🛢', target: '金屬工具（鉸鏈、刀刃、螺紋等金屬接觸面）',
     method: '每月用「3 in 1 油」或「縫紉機油」塗一層薄油即可。台灣潮濕季節（4–9 月）建議每週檢查。鉸鏈位置上油可保持靈活轉動。',
     why: '形成油膜阻隔水分與氧氣接觸金屬，明顯延長工具壽命。',
-    cite: '[5]' },
+    cite: '' },
 
   { name: '磨刃 / 換刃', icon: '⚔', target: '美工刀（換刃片）、雕刻刀（磨刀石）、鋸（送專業磨）；銼刀齒不可重磨',
     method: '美工刀：把刀片伸出 1 格，用內附折斷器或刀套底部金屬槽折斷舊刃（請勿徒手折）；嚴重缺角整片換新。雕刻刀：用磨刀石（油石）順著原刃角單向磨。鋸：齒形磨耗或變形應送專業鋸刃店重整。',
-    why: '鈍刀切要施力大、易滑掉——「鈍刀比利刀危險」。銼刀齒部經熱處理硬化，磨平後無法重磨，只能更換<sup>[6]</sup>。',
-    cite: '[2][4][6]' },
+    why: '鈍刀切要施力大、易滑掉——「鈍刀比利刀危險」。銼刀齒部經熱處理硬化，磨平後無法重磨，只能更換。',
+    cite: '[1][2][4]' },
 
   { name: '鬆緊調整', icon: '🔧', target: '鉗子鉸鏈、活動扳手調整螺桿',
     method: '鉸鏈鬆掉用六角扳手或專用螺絲微調；活動扳手的調節螺絲卡死可用 WD-40 噴一下後再轉。',
     why: '鬆動的工具會在使力時打滑——失控可能傷人或傷工件。',
-    cite: '[1][7]' },
+    cite: '' },
 
   { name: '修補握把', icon: '🪵', target: '銼刀、雕刻刀等不承受敲擊的木柄',
     method: '銼刀、雕刻刀的木柄輕微裂痕，可用木膠（白膠或環氧）灌入再夾緊 24 小時。\n⚠ 鎚子例外：鎚柄承受敲擊，出現任何裂痕一律停用、更換鎚柄，不可用木膠黏合；鎚頭與柄鬆動也一樣直接換柄。',
     why: '裂柄或鬆動的鎚頭使用中可能整顆飛出——是工坊重大事故之一。',
-    cite: '[1][8]' },
+    cite: '[1]' },
 
   { name: '收納分類', icon: '📦', target: '所有工具',
     method: '「影子板」（shadow board）：在工具牆上畫工具輪廓，每件有固定位置。或用工具盒分隔。',
     why: '一眼能看出「少了哪件工具」——也方便下一個使用者找工具。',
-    cite: '[8]' },
+    cite: '' },
 
   { name: '防潮處理', icon: '🌫', target: '台灣 4–9 月梅雨季 / 夏天高濕度',
     method: '工具箱放乾燥劑（矽膠包）。長期不用的金屬工具上厚一層油用塑膠袋密封。',
     why: '台灣全年平均相對濕度約 75–80%——金屬工具放在通風差的櫃內，幾週就可能出現浮鏽。',
-    cite: '[5]' },
+    cite: '' },
 
   { name: '報廢判斷', icon: '🚮', target: '所有工具',
-    method: '出現以下情況應立即停用並送修或汰換：\n• 鎚柄出現裂痕（依勞安規範，任何裂痕都應停用）\n• 鋸齒明顯缺損（影響切割線品質）\n• 螺絲起子刀頭歪斜或圓滑（已無法咬合）\n• 鉗子鉸鏈鬆到夾不住目標物\n• 銼刀齒磨平（手摸無刺感，已無切削力）',
+    method: '出現以下情況應立即停用並送修或汰換：\n• 鎚柄出現裂痕（OSHA 指出木柄鬆動、碎裂或有裂痕時，鎚頭可能飛出）\n• 鋸齒明顯缺損（影響切割線品質）\n• 螺絲起子刀頭歪斜或圓滑（已無法咬合）\n• 鉗子鉸鏈鬆到夾不住目標物\n• 銼刀齒磨平（手摸無刺感，已無切削力）',
     why: '勉強用損壞工具是事故源——汰換成本遠低於受傷成本。',
-    cite: '[1][8]' },
+    cite: '[1]' },
 ];
 
-// 報廢情境：依 OSHA 1910.242 與職安署指引「破損工具立即停用」原則調整
+// 報廢情境：OSHA 3080 手工具一節（[1]）與 29 CFR 1910.242(a)（[3]）（2026-11-15 查證後改寫，查無的出處已移除）
 const QUIZ = [
   { sit: '鎚子木柄出現 3 cm 細裂痕，敲擊時稍有晃動', ans: 'replace',
-    explain: '應報廢/換柄。依勞安署與 OSHA 指引，鎚柄任何裂痕都應立即停用，因為敲擊時鎚頭可能整顆飛出造成嚴重傷害。木膠修補僅適用於「無敲擊負荷」的工具（如刀柄）。',
-    cite: '[1][3][8]' },
+    explain: '應報廢/換柄。OSHA 的手工具安全手冊指出，鎚子等工具的木柄鬆動、碎裂或有裂痕時，鎚頭可能飛出打到使用者或旁人；這支鎚柄有裂痕、敲擊時又會晃動，應立即停用。木膠修補僅適用於「無敲擊負荷」的工具（如刀柄）。',
+    cite: '[1]' },
 
   { sit: '銼刀齒嚴重磨平（手摸無刺感，光滑）', ans: 'replace',
     explain: '報廢。銼齒經熱處理硬化，磨平後無法重磨（強行重磨會破壞硬度與齒形）。繼續用只是浪費時間、磨不動。',
-    cite: '[6]' },
+    cite: '' },
 
   { sit: '螺絲起子刀頭歪斜約 30°', ans: 'replace',
     explain: '報廢。歪斜的刀頭鎖螺絲必崩牙、拆螺絲也容易打滑，傷工件也傷人。',
-    cite: '[1][7]' },
+    cite: '' },
 
   { sit: '尖嘴鉗鉸鏈卡卡轉不順，鉗口本身完好', ans: 'repair',
     explain: '可修：噴 WD-40 鬆動後上油即可。鉸鏈本身沒壞、只是缺潤滑。',
-    cite: '[5]' },
+    cite: '' },
 
   { sit: '鋼鋸框架有 5° 輕微彎曲，鋸條尚可張緊', ans: 'replace',
-    explain: '應停用、交給老師處理或汰換。鋼鋸框在裝鋸條時承受張力，變形的框架鋸條容易歪斜、斷裂彈出；「自己敲回正」沒有可依循的安全規範支持，依「破損工具立即停用」原則處理。',
-    cite: '[3]' },
+    explain: '應停用、交給老師處理或汰換。鋼鋸框在裝鋸條時承受張力，變形的框架鋸條容易歪斜、斷裂彈出；所以不要自己敲回正。OSHA 的手工具安全手冊也指出，不得發放或允許使用不安全的手工具。',
+    cite: '[1]' },
 ];
 
 const PK = 'ht_progress_v1';
@@ -76,7 +76,7 @@ MAINT.forEach(m => {
     <p style="font-size:12px;color:#64748B;font-weight:700;background:#F1F5F9;padding:5px 10px;border-radius:5px;margin:6px 0">適用：${m.target}</p>
     <p style="font-size:12.5px;color:#444;margin:6px 0">${m.method.replace(/\n/g, '<br>')}</p>
     <p style="font-size:12px;color:#666"><strong>為什麼：</strong>${m.why}</p>
-    <p style="font-size:11px;color:#94a3b8;margin-top:4px">📚 參考：${m.cite}（見頁尾資料來源）</p>`;
+    ${m.cite ? `<p style="font-size:11px;color:#94a3b8;margin-top:4px">📚 參考：${m.cite}（見頁尾資料來源）</p>` : ''}`;
   mEl.appendChild(c);
 });
 
@@ -101,7 +101,7 @@ quizEl.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () =
   if (SLQ) SLQ.answer('q' + i, ['repair', 'replace'].indexOf(b.dataset.c));
   const parent = b.closest('.quiz-item');
   parent.querySelectorAll('.choice').forEach(x => { x.disabled = true; if (x.dataset.c === QUIZ[i].ans) x.classList.add('correct'); if (x === b && !ok) x.classList.add('wrong'); });
-  parent.querySelector('.feedback-slot').innerHTML = `<div class="feedback ${ok?'success':'error'}" style="margin-top:6px">${ok?'✓':'✗'} ${QUIZ[i].explain}<br><span style="font-size:11px;color:#94a3b8">📚 參考：${QUIZ[i].cite}（見頁尾資料來源）</span></div>`;
+  parent.querySelector('.feedback-slot').innerHTML = `<div class="feedback ${ok?'success':'error'}" style="margin-top:6px">${ok?'✓':'✗'} ${QUIZ[i].explain}${QUIZ[i].cite ? `<br><span style="font-size:11px;color:#94a3b8">📚 參考：${QUIZ[i].cite}（見頁尾資料來源）</span>` : ''}</div>`;
   if (ok) { correct++; if (typeof SoundFX !== 'undefined') SoundFX.success(); } else if (typeof SoundFX !== 'undefined') SoundFX.error();
   answered.add(i);
   if (answered.size === QUIZ.length) {

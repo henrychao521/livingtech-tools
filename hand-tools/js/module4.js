@@ -13,43 +13,43 @@ const QUIZ = [
     ans: '十字螺絲起子',
     options: ['一字螺絲起子', '十字螺絲起子', '六角扳手', '尖嘴鉗'],
     explain: '十字螺絲必須用十字起子，並依螺絲頭的「凹槽尺寸」選 PH0–PH3（一般電器類最常見 PH2）。一字起子勉強塞進十字螺絲會崩牙；六角扳手與鉗類不適用十字頭。',
-    cite: '[4][7]' },
+    cite: '[4]' },
 
   { task: '在 0.5 mm 鋁板上切出形狀', icon: '✂',
     ans: '金工剪',
     options: ['線鋸', '金工剪', '鋼鋸', '美工刀'],
     explain: '0.5 mm 鋁板薄而韌，用金工剪（鐵皮剪）剪出形狀。鋼鋸的齒距（14–32 齒／吋，約 1.8–0.8 mm）比板厚還大，鋸齒容易卡住薄板、把板子扯變形，而且鋸條只能鋸直線；線鋸主要用於木材；美工刀切不動金屬。',
-    cite: '[3][4]' },
+    cite: '[4]' },
 
   { task: '把金屬零件的孔徑稍微擴大 0.5 mm', icon: '🪒',
     ans: '圓銼刀',
     options: ['平銼刀', '半圓銼刀', '圓銼刀', '三角銼刀'],
     explain: '圓形孔擴孔要用「圓銼刀」——形狀貼合孔壁、孔形不變。平銼與三角銼會把孔銼出角度；半圓銼只適合大圓弧內側修整。',
-    cite: '[6]' },
+    cite: '' },
 
   { task: '剝開電線外皮（不傷銅線）', icon: '🔌',
     ans: '剝線鉗',
     options: ['尖嘴鉗', '剝線鉗', '美工刀', '斜口鉗'],
     explain: '剝線鉗有依電線線徑（AWG / mm²）對應的剝線孔——能夾住外皮而不切到銅線。用美工刀或斜口鉗剝皮容易切到銅、降低導電性與機械強度；尖嘴鉗則沒有剝皮專用刃口。',
-    cite: '[1][4]' },
+    cite: '[4]' },
 
   { task: '鎖一顆 M6 內六角螺絲', icon: '🔧',
     ans: '六角扳手',
     options: ['一字螺絲起子', '六角扳手', '活動扳手', '梅花扳手'],
     explain: '「內六角」螺絲頭凹槽是六角形，必須用六角扳手（Allen key）；尺寸依螺絲規格選 — M6 一般對應 5 mm（M5 對應 4 mm，ISO 4762）。一字起子與外側扳手無法咬合內六角凹槽。',
-    cite: '[4][7]' },
+    cite: '[4]' },
 
   { task: '量測一根小金屬圓棒的外徑 12.5 mm 是否符合圖面', icon: '📏',
     ans: '游標卡尺',
     options: ['直尺', '捲尺', '游標卡尺', '角尺'],
     explain: '0.1 mm 級的尺寸需要游標卡尺（解析度可達 0.02 mm）。直尺最小刻度通常為 1 mm，誤差過大；捲尺更粗；角尺只能量直角。',
-    cite: '[1]' },
+    cite: '' },
 
   { task: '在木板畫好的線上精準切割直線', icon: '🪚',
     ans: '夾背鋸',
     options: ['線鋸', '夾背鋸', '鋼鋸', '美工刀'],
     explain: '夾背鋸（back saw）背部加了金屬條防止鋸條彎曲，切直線最穩定。線鋸用於曲線；鋼鋸主要用於金屬，齒形不適合精細木工直線。',
-    cite: '[3][4]' },
+    cite: '[4]' },
 
   { task: '把厚紙板裁出一條筆直、整齊的邊（要安全、不傷桌面）', icon: '🔪',
     ans: '美工刀 + 鋼尺 + 切割墊',
@@ -61,7 +61,7 @@ const QUIZ = [
     ans: '桌虎鉗',
     options: ['C 型夾夾在桌邊', '桌虎鉗', '尖嘴鉗手持', '徒手按住'],
     explain: '小金屬件銼修需要極穩、且工件高度要適合站姿——桌虎鉗鎖在工作台正面、夾力大、有高度，是這個任務的標準解。C 型夾可用但夾在桌邊高度過低、工件凸出易碰膝。鉗子與徒手皆無法承受銼修力。',
-    cite: '[1][8]' },
+    cite: '' },
 ];
 
 // 每個選項配一張工具照片（js/photo-credits.js 列出處；檔案在 ../assets/wiki-photos/）
@@ -111,7 +111,7 @@ quizEl.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () =
   if (SLQ) SLQ.answer('q' + i, QUIZ[i].options.indexOf(b.dataset.c));
   const parent = b.closest('.quiz-item');
   parent.querySelectorAll('.choice').forEach(x => { x.disabled = true; if (x.dataset.c === QUIZ[i].ans) x.classList.add('correct'); if (x === b && !ok) x.classList.add('wrong'); });
-  parent.querySelector('.feedback-slot').innerHTML = `<div class="feedback ${ok?'success':'error'}" style="margin-top:6px">${ok?'✓':'✗'} ${QUIZ[i].explain}<br><span style="font-size:11px;color:#94a3b8">📚 參考：${QUIZ[i].cite}（見頁尾資料來源）</span></div>`;
+  parent.querySelector('.feedback-slot').innerHTML = `<div class="feedback ${ok?'success':'error'}" style="margin-top:6px">${ok?'✓':'✗'} ${QUIZ[i].explain}${QUIZ[i].cite ? `<br><span style="font-size:11px;color:#94a3b8">📚 參考：${QUIZ[i].cite}（見頁尾資料來源）</span>` : ''}</div>`;
   if (ok) { correct++; if (typeof SoundFX !== 'undefined') SoundFX.success(); } else if (typeof SoundFX !== 'undefined') SoundFX.error();
   answered.add(i);
   progEl.textContent = `已答 ${answered.size} / ${QUIZ.length} 題`;

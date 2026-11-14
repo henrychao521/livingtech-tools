@@ -10,31 +10,31 @@
       safety: '戴護目鏡（釘子可能彈飛）', cite: '[1][4]' },
     { no: 'H-02', id: 'driver', tool: '螺絲起子', img: 'driver-grip-side.jpg', angle: '側面斜上方 45°，看得到刀頭卡進螺絲頭',
       grip: '握握把中段（控制好），刀頭要穩穩卡進螺絲頭再轉動', other: '扶穩工件，手指不要在刀頭前方',
-      safety: '選對刀頭種類與尺寸（PH0–PH3），避免崩牙打滑', cite: '[4][7]' },
+      safety: '選對刀頭種類與尺寸（PH0–PH3），避免崩牙打滑', cite: '[4]' },
     { no: 'H-03', id: 'backsaw', tool: '夾背鋸（日式拉切／西式推切）', img: 'backsaw-grip-side.jpg', video: 'backsaw-stroke-side.mp4', sec: 8, angle: '側面，鏡頭對準鋸條平面；另拍一張俯視看起鋸拇指位置',
       grip: '握把手；長鋸用全臂、短鋸用前臂帶動', other: '起鋸時用拇指側面扶住鋸條，離鋸齒一段距離',
-      safety: '工件先用夾具夾緊；依鋸子種類在推或拉時施力', cite: '[3][4]' },
+      safety: '工件先用夾具夾緊；依鋸子種類在推或拉時施力', cite: '[4]' },
     { no: 'H-04', id: 'hacksaw', tool: '鋼鋸', img: 'hacksaw-grip-side.jpg', video: 'hacksaw-stroke-side.mp4', sec: 8, angle: '側面，工件夾在桌虎鉗上，鏡頭與鋸弓同平面',
       grip: '一手握把手、另一手扶鋸弓前端；推時施力、拉回放鬆', other: '扶鋸弓前端的手在鋸弓上，不碰鋸條',
-      safety: '工件夾緊在桌虎鉗；鋸條鋸齒朝前（推切）', cite: '[3][4]' },
+      safety: '工件夾緊在桌虎鉗；鋸條鋸齒朝前（推切）', cite: '[4]' },
     { no: 'H-05', id: 'coping', tool: '線鋸（弓形）', img: 'coping-saw-grip-front.jpg', angle: '正面稍高，看得到鋸條與工件上的線',
       grip: '握把手，鋸條垂直工件上下運動', other: '工件先夾緊（見步驟 3），扶工件的手遠離鋸條',
-      safety: '看鋸條齒向判斷推切或拉切（鋸齒朝把手就是拉切）', cite: '[3][4]' },
+      safety: '看鋸條齒向判斷推切或拉切（鋸齒朝把手就是拉切）', cite: '[4]' },
     { no: 'H-06', id: 'file', tool: '銼刀', img: 'file-grip-side.jpg', video: 'file-stroke-side.mp4', sec: 6, angle: '側面，工件夾在桌虎鉗上',
       grip: '一手握柄、另一手扶壓銼刀前端', other: '工件夾在桌虎鉗上，不用手拿工件',
-      safety: '只推著銼（單向），回拉時抬起；銼刀一定要裝柄', cite: '[1][6]' },
+      safety: '只推著銼（單向），回拉時抬起；銼刀一定要裝柄', cite: '' },
     { no: 'H-07', id: 'pliers', tool: '鉗子（尖嘴鉗、斜口鉗）', img: 'pliers-grip-top.jpg', angle: '俯視，手與鉗子都入鏡',
       grip: '握把手中段（控制好）', other: '剪線時側著剪（碎片不朝人）',
       safety: '剪線時側著剪、戴護目鏡；斜口鉗不剪硬鋼絲', cite: '[1][4]' },
     { no: 'H-08', id: 'knife', tool: '美工刀＋鋼尺', img: 'knife-ruler-grip-top.jpg', angle: '俯視，鋼尺、兩隻手、切割墊都入鏡',
       grip: '握刀的手靠近刀刃處（精細），刀子貼著鋼尺、往遠離身體的方向切', other: '壓緊鋼尺，手指不要伸到刀子要走的那一側',
-      safety: '刀刃方向遠離扶工件的手；下面墊切割墊', cite: '[1]' },
+      safety: '刀刃方向遠離扶工件的手；下面墊切割墊', cite: '' },
     { no: 'H-09', id: 'wrench', tool: '扳手', img: 'wrench-grip-side.jpg', angle: '側面，看得到施力方向',
       grip: '握扳手柄，朝自己「拉」而不是推', other: '不要放在扳手可能滑脫的路徑上',
-      safety: '活動扳手先把調整輪轉到夾緊；梅花扳手比開口扳手不易打滑', cite: '[4][7]' },
+      safety: '活動扳手先把調整輪轉到夾緊；梅花扳手比開口扳手不易打滑', cite: '[4][5]' },
     { no: 'H-10', id: 'punch', tool: '中心衝＋鎚子', img: 'punch-grip-side.jpg', angle: '側面，鏡頭與工件同高',
       grip: '一手握衝具、衝尖對準記號；另一手握鎚子（握法同 H-01），用圓頭鎚等金屬鎚敲擊', other: '工件用虎鉗或夾具固定，不用手拿工件；持衝具的手握穩衝具中段',
-      safety: '不要用橡膠槌敲衝具；用完衝尖要保護收納', cite: '[3][4]' },
+      safety: '不要用橡膠槌敲衝具；用完衝尖要保護收納', cite: '[4]' },
   ];
 
   // ── 簡化示意：工具外形（灰）＋手（米色連指手套輪廓）＋箭頭。viewBox 0 0 240 120 ──
@@ -99,7 +99,7 @@
       <h4>${g.no}　${g.tool}</h4>
       <div class="grip-fig">${AVAILABLE.has(g.img) ? `<img src="${BASE + g.img}" alt="${g.tool}握姿實拍" loading="lazy" hidden>` : ''}${ph}</div>${vid}
       <ul><li><strong>握：</strong>${g.grip}</li><li><strong>另一手：</strong>${g.other}</li><li><strong>安全：</strong>${g.safety}</li></ul>
-      <p class="grip-cite">📚 參考：${g.cite}（見頁尾資料來源）</p></div>`;
+      ${g.cite ? `<p class="grip-cite">📚 參考：${g.cite}（見頁尾資料來源）</p>` : ''}</div>`;
   }
   // 照片存在就顯示照片、隱藏示意；影片存在才顯示播放器
   function wire(scope) {
