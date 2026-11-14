@@ -316,7 +316,10 @@ function updateVals() {
   const where = Math.abs(ln.dist - ln.span / 2) < 1e-6 ? '中央' : (ln.dist < ln.span / 2 ? '偏左' : '偏右');
   els.vPos.textContent = `上弦第 ${ln.order}/${ln.topCount} 節點（${where}）`;
   els.vPos.title = `距左支承 ${Math.round(ln.dist)} px（跨度 ${Math.round(ln.dist / ln.span * 100)}%）`;
+  // 已施加荷重後再拖荷重滑桿：畫布與數值面板會跟著重算，下方提示也要顯示目前的荷重（2026-11-15）
+  if (loaded) els.verdict.textContent = loadedText();
 }
+function loadedText() { return `✓ 已施加 ${els.load.value}N 荷重。觀察紅色=張力、藍色=壓力。`; }
 ['span', 'height', 'load', 'pos'].forEach(k => els[k].addEventListener('input', () => { updateVals(); animProgress = 0; }));
 document.querySelectorAll('.truss-preset').forEach(p => p.addEventListener('click', () => {
   document.querySelectorAll('.truss-preset').forEach(x => x.classList.remove('active'));
@@ -330,7 +333,7 @@ els.start.addEventListener('click', () => {
   loaded = true;
   animProgress = 0;
   els.verdict.className = 'verdict good';
-  els.verdict.textContent = `✓ 已施加 ${els.load.value}N 荷重。觀察紅色=張力、藍色=壓力。`;
+  els.verdict.textContent = loadedText();
   if (typeof SoundFX !== 'undefined') SoundFX.success();
   const p = loadP(); p.module4 = true; saveP(p);
 });

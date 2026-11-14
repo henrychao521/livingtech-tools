@@ -64,7 +64,8 @@ function limitText(i, pushing) {
   const ax = arm.axes[i];
   if (pushing) {
     if (i === 3 && (held || openAround)) return '爪碰到瓶身、夾住了：水推不進從動針筒，所以主動針筒推不動';
-    if (i === 3 && ax.xsMax < arm.slave.stroke - 0.01) return '兩片爪尖已經碰在一起，推不動了';
+    // 爪尖相碰要真的走到 xsMax 才算；5 ml 主動針筒推到底時從動端還沒走到，要落到下面「水量只夠…」
+    if (i === 3 && ax.xsMax < arm.slave.stroke - 0.01 && ax.xs >= ax.xsMax - 0.1) return '兩片爪尖已經碰在一起，推不動了';
     if (arm.reach < arm.slave.area * arm.slave.stroke - 1 && ax.push >= arm.master.stroke - 0.06)
       return arm.air && arm.master.area * arm.master.stroke >= arm.slave.area * arm.slave.stroke - 1
         ? `主動針筒（${arm.masterMl} ml）已推到底：一部分行程用來壓扁空氣，從動針筒走不到全行程`
@@ -113,7 +114,8 @@ function drawPair(i, ax) {
   const mPlunger = mx0 + mLen * (1 - waterM);
   const sPlunger = sx1 - sLen * (1 - waterS);
   const y = 23, c = AXIS_UI[i].color;
-  const airW = arm.air ? Math.max(4, 10 + ax.vAir / 120) : 0;
+  // vAir 正＝空氣被壓扁（泡泡變小）、負＝被拉開（泡泡變大）
+  const airW = arm.air ? Math.max(4, 10 - ax.vAir / 120) : 0;
   $('pair' + i).innerHTML = `
     <rect x="${mx0}" y="${y - mH / 2}" width="${mLen}" height="${mH}" rx="3" fill="#f8fafc" stroke="#475569"/>
     <rect x="${mPlunger}" y="${y - mH / 2 + 2}" width="${mx0 + mLen - mPlunger}" height="${mH - 4}" fill="#60a5fa"/>

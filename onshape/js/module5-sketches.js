@@ -287,7 +287,8 @@
     if (s.magnify) {
       const mx = 226, my = 30, R = 24, z = s.magnify.zoom;
       const [ax, ay] = s.magnify.at;
-      const T = (x, y) => [mx + (x - ax) * K * z / 2.4 * 0.5, my - (y - ay) * K * z / 2.4 * 0.5];
+      // 放大 z 倍＝主圖每 mm K 單位的 z 倍（2026-11-15：原本多除了 2.4×2，標「8 倍」實際只有 1.67 倍，0.6 mm 縫的兩個端點圈疊在一起）
+      const T = (x, y) => [mx + (x - ax) * K * z, my - (y - ay) * K * z];
       const d2 = s.pts.D2, dd = s.pts.D;
       let inner = '';
       const seg = (p, q) => { const [x1, y1] = T(p[0], p[1]), [x2, y2] = T(q[0], q[1]); inner += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${col}" stroke-width="2.2" stroke-linecap="round"/>`; };

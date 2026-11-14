@@ -451,10 +451,13 @@ function triggerCollapse(canvas, truss, result) {
    進階挑戰（Free Design）
 ════════════════════════════════════════════════════ */
 const CHALLENGES = [
-  { id: 'c1', name: '市區人行天橋', span: '8m', load: '30kN', budget: '$5,000', desc: '跨度 8m，承受 30kN 行人荷重，預算 $5,000（鋼 $1/kg）', targetSpan: 8, targetLoad: 30000, maxCost: 5000 },
-  { id: 'c2', name: '公路橋', span: '12m', load: '100kN', budget: '$10,000', desc: '跨度 12m，承受 100kN 卡車荷重，需含颱風側風力', targetSpan: 12, targetLoad: 100000, maxCost: 10000 },
-  { id: 'c3', name: '最輕量競賽', span: '6m', load: '20kN', budget: '無限制', desc: '跨度 6m，承受 20kN，目標設計最輕的安全橋', targetSpan: 6, targetLoad: 20000, maxCost: Infinity },
-  { id: 'c4', name: '紙橋模擬', span: '4m', load: '5kN', budget: '$1,000', desc: '模擬班級紙橋比賽：4m跨度，目標承 5kN，材料費最省', targetSpan: 4, targetLoad: 5000, maxCost: 1000 },
+// 2026-11-15：原本 c1／c2／c4 寫了預算（maxCost），程式卻從未計算材料費、也不比對預算；
+// 木材、竹子沒有可依據的單價，所以拿掉預算字樣，改用畫面上有顯示的「總重量」當目標。
+// c2 的颱風側風力照模組 4「颱風橋」的做法：每個受載的頂部節點加水平風力 8kN（windFxPerNode，fx 向右）。
+  { id: 'c1', name: '市區人行天橋', span: '8m', load: '30kN', desc: '跨度 8m，承受 30kN 行人荷重', targetSpan: 8, targetLoad: 30000 },
+  { id: 'c2', name: '公路橋', span: '12m', load: '100kN', desc: '跨度 12m，承受 100kN 卡車荷重，需含颱風側風力（每個頂部節點水平 8kN）', targetSpan: 12, targetLoad: 100000, windFxPerNode: 8000 },
+  { id: 'c3', name: '最輕量競賽', span: '6m', load: '20kN', desc: '跨度 6m，承受 20kN，目標設計最輕的安全橋', targetSpan: 6, targetLoad: 20000 },
+  { id: 'c4', name: '紙橋模擬', span: '4m', load: '5kN', desc: '模擬班級紙橋比賽：4m跨度，目標承 5kN，總重量最輕', targetSpan: 4, targetLoad: 5000 },
 ];
 
 let currentChallenge = CHALLENGES[0];
@@ -722,7 +725,23 @@ function redrawAdv() {
 }
 
 // FEM 求解
+// 2026-11-15：桿件的 E 與強度原本在畫的當下就寫死，之後改材料只有總重換成新材料、SF 仍用舊材料。
+// 改成：求解前與切換材料時，所有桿件一律套用目前選的材料；切換材料會清掉舊的求解結果。
+function applyAdvMaterial() {
+  const mat = MATERIALS[document.getElementById('adv-material').value];
+  advMembers.forEach(m => {
+    m.E = mat.E; m.yieldStress = mat.yieldStress; m.tensileStress = mat.tensileStress || mat.yieldStress;
+  });
+}
+document.getElementById('adv-material').addEventListener('change', () => {
+  applyAdvMaterial();
+  advResult = null;
+  updateAdvStats();
+  redrawAdv();
+});
+
 document.getElementById('adv-solve-btn').addEventListener('click', () => {
+  applyAdvMaterial();
   if (advNodes.length < 2) {
     showToast('至少需要 2 個節點才能求解', 'warn'); return;
   }
@@ -737,11 +756,12 @@ document.getElementById('adv-solve-btn').addEventListener('click', () => {
   const pinNode    = bottomNodes[0];
   const rollerNode = bottomNodes[bottomNodes.length - 1];
 
-  // 荷重：在頂部節點均布
+  // 荷重：在頂部節點均布；c2 另在每個受載節點加水平側風力
+  const windFx = currentChallenge.windFxPerNode || 0;
   const topNodes = advNodes.filter(n => n.y > 0.5).sort((a,b) => a.x-b.x);
   const loads = topNodes.length > 0
-    ? topNodes.map(nd => ({ nodeId: nd.id, fx: 0, fy: -currentChallenge.targetLoad / topNodes.length }))
-    : [{ nodeId: advNodes[Math.floor(advNodes.length/2)].id, fx: 0, fy: -currentChallenge.targetLoad }];
+    ? topNodes.map(nd => ({ nodeId: nd.id, fx: windFx, fy: -currentChallenge.targetLoad / topNodes.length }))
+    : [{ nodeId: advNodes[Math.floor(advNodes.length/2)].id, fx: windFx, fy: -currentChallenge.targetLoad }];
 
   const supports = [
     { nodeId: pinNode.id, fixX: true, fixY: true },

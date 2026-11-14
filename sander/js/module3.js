@@ -265,7 +265,10 @@ if (typeof SequencePuzzle === 'function') {
     const W = canvas.width, H = canvas.height;
     let speed = 1.2; // 0.3–3.0
     let beltOffset = 0;
-    let workX = W - 20;
+    // 2026-11-15：工件原本從 x=W−20 起算、畫的時候卻夾在 x=260，前段行程工件在畫面上停住不動（速度 1.2 約 3.3 秒、0.3 約 13 秒），
+    // 和「不可停留同一點 > 2 秒」矛盾。改成一開始就放在磨削位置（x=260＝420−工件寬 160），按下開始就連續往左移。
+    const WORK_X0 = 420 - 160;
+    let workX = WORK_X0;
     let heat = 0;
     let stage = 'idle'; // idle | running | done_good | done_burn | done_rough
     let dustP = [];
@@ -309,8 +312,11 @@ if (typeof SequencePuzzle === 'function') {
       ctx.fillRect(100, 156, 300, 8);
       // 砂帶紋理
       ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 1;
+      // 環形砂帶：上段往右走、下段往左走（2026-11-15：原本上下段紋理同向）
       for (let x = (beltOffset % 16) - 16; x < 300; x += 16) {
         ctx.beginPath(); ctx.moveTo(100 + x, 96); ctx.lineTo(100 + x + 8, 96); ctx.stroke();
+      }
+      for (let x = -(beltOffset % 16); x < 300; x += 16) {
         ctx.beginPath(); ctx.moveTo(100 + x, 164); ctx.lineTo(100 + x + 8, 164); ctx.stroke();
       }
       ctx.restore();
@@ -334,7 +340,7 @@ if (typeof SequencePuzzle === 'function') {
       // 工件（放在砂帶「上段」磨削面上，底面貼砂帶）
       if (workX < W) {
         const wW = 160, wH = 40, wY = 96 - wH;
-        const wx = Math.min(workX, 420 - wW);
+        const wx = workX;
         // 燒焦效果
         ctx.fillStyle = '#a16207'; rr(ctx, wx, wY, wW, wH, 3); ctx.fill();
         if (burnAlpha > 0 && speed < 0.8) {
@@ -414,14 +420,14 @@ if (typeof SequencePuzzle === 'function') {
 
     document.getElementById('belt-start').addEventListener('click', () => {
       if (stage === 'running') return;
-      stage = 'running'; workX = W - 20; heat = 0; burnAlpha = 0; dustP = [];
+      stage = 'running'; workX = WORK_X0; heat = 0; burnAlpha = 0; dustP = [];
       document.getElementById('belt-result').innerHTML = '';
       if (rafId) cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(tick);
     });
     document.getElementById('belt-reset').addEventListener('click', () => {
       if (rafId) cancelAnimationFrame(rafId);
-      stage = 'idle'; workX = W - 20; heat = 0; burnAlpha = 0; dustP = []; speed = 1.2;
+      stage = 'idle'; workX = WORK_X0; heat = 0; burnAlpha = 0; dustP = []; speed = 1.2;
       document.getElementById('belt-speed-label').textContent = getSpeedLabel();
       document.getElementById('belt-result').innerHTML = '';
       draw();

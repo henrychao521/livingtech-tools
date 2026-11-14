@@ -146,7 +146,10 @@ function drawCam() {
   ctx.fillStyle = '#14B8A6';
   ctx.fillRect(cx - faceW / 2, faceY - 14, faceW, 14);
   ctx.strokeStyle = '#0F766E'; ctx.lineWidth = 6;
-  ctx.beginPath(); ctx.moveTo(cx, faceY - 14); ctx.lineTo(cx, 60); ctx.stroke();
+  // 從動桿是剛體：固定桿長 210 px，整支隨平底升降（原本桿頂寫死 y=60，看起來像桿子在伸縮）。
+  // k=0.1～0.9 時桿頂 y 在 −24～66 之間，始終高於導套頂端 y=70，桿子一直穿過導套
+  const ROD_L = 210;
+  ctx.beginPath(); ctx.moveTo(cx, faceY - 14); ctx.lineTo(cx, faceY - 14 - ROD_L); ctx.stroke();
   // 導套
   ctx.fillStyle = '#475569'; ctx.fillRect(cx - 22, 70, 14, 50); ctx.fillRect(cx + 8, 70, 14, 50);
   // 接觸點

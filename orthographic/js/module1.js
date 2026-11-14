@@ -172,9 +172,12 @@ const CONCEPTS = [
       <line x1="40" y1="30" x2="40" y2="80" stroke="#1E1B4B" stroke-width="0.6"/>
       <line x1="34" y1="30" x2="46" y2="30" stroke="#1E1B4B" stroke-width="0.6"/>
       <line x1="34" y1="80" x2="46" y2="80" stroke="#1E1B4B" stroke-width="0.6"/>
+      <polygon points="40,30 38,36 42,36" fill="#1E1B4B"/>
+      <polygon points="40,80 38,74 42,74" fill="#1E1B4B"/>
       <text x="32" y="58" text-anchor="middle" font-size="9" fill="#1E1B4B" font-weight="700" transform="rotate(-90 32 58)">50</text>
       <!-- 直徑標 -->
-      <line x1="125" y1="48" x2="210" y2="20" stroke="#1E1B4B" stroke-width="0.6"/>
+      <line x1="123.2" y1="50.4" x2="210" y2="20" stroke="#1E1B4B" stroke-width="0.6"/>
+      <polygon points="123.2,50.4 129.5,50.3 128.2,46.5" fill="#1E1B4B"/>
       <text x="212" y="22" font-size="10" fill="#dc2626" font-weight="700">⌀28</text>
       <!-- 公差標 -->
       <text x="180" y="100" font-size="9" fill="#1E1B4B" font-weight="700">公差：±0.1</text>
@@ -189,8 +192,8 @@ const CONCEPTS = [
         <pattern id="hatch45" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)">
           <line x1="0" y1="0" x2="0" y2="5" stroke="#1E1B4B" stroke-width="0.5"/>
         </pattern>
-        <marker id="cutArrow" viewBox="0 0 6 6" refX="3" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0,6 L3,0 L6,6 Z" fill="#DC2626"/>
+        <marker id="cutArrow" viewBox="0 0 6 6" refX="6" refY="3" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#DC2626"/>
         </marker>
       </defs>
       <!-- 左上：俯視圖。方塊中央有一個上下貫穿的圓孔（Ø36）。粗鏈線 A-A＝剖切平面，箭頭指向觀看方向（往後看）-->
@@ -213,10 +216,12 @@ const CONCEPTS = [
         <text x="40" y="76" text-anchor="middle" font-size="9" fill="#1E1B4B" font-weight="700">外觀正視（虛線難判讀）</text>
       </g>
       <polygon points="108,99 120,99 120,94 130,102 120,110 120,105 108,105" fill="#4F46E5"/>
-      <!-- 右下：A-A 剖視圖。孔上下貫通，所以孔的位置上下都沒有輪廓線；切到的材料畫 45° 剖面線 -->
+      <!-- 右下：A-A 剖視圖。切到的材料畫 45° 剖面線；孔的範圍內看到的是孔後方的孔壁，後半塊頂面、底面的邊線仍看得到，要用粗實線畫出來 -->
       <g transform="translate(140,72)">
         <rect x="0" y="0" width="22" height="60" fill="url(#hatch45)" stroke="#1E1B4B" stroke-width="1.4"/>
         <rect x="58" y="0" width="22" height="60" fill="url(#hatch45)" stroke="#1E1B4B" stroke-width="1.4"/>
+        <line x1="22" y1="0" x2="58" y2="0" stroke="#1E1B4B" stroke-width="1.4"/>
+        <line x1="22" y1="60" x2="58" y2="60" stroke="#1E1B4B" stroke-width="1.4"/>
         <line x1="40" y1="-4" x2="40" y2="64" stroke="#1E1B4B" stroke-width="0.5" stroke-dasharray="6 2 2 2"/>
         <text x="40" y="76" text-anchor="middle" font-size="9" fill="#1E1B4B" font-weight="700">剖視 A-A</text>
         <text x="40" y="88" text-anchor="middle" font-size="8" fill="#1E1B4B">（斜線＝切到的材料）</text>

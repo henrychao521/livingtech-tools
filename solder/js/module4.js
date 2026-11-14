@@ -281,7 +281,8 @@ function update() {
     }
     if (j.status === 'empty' && j.solderAmount > 0) {
       // 焊接中，未完成
-      if (j.heatTime > 0.3 && !state.contactPad) {
+      // 太早送錫（j.early）的點不論停留多久，烙鐵一離開就定型成冷焊（原本停不到 0.3 秒就離開會卡在 empty）
+      if ((j.heatTime > 0.3 || j.early) && !state.contactPad) {
         // 烙鐵離開了，定型：太早送錫＝冷焊（加熱不足）；錫量太少＝缺錫
         if (j.early) j.status = 'cold';
         else if (j.solderAmount < 0.3) j.status = 'insufficient';

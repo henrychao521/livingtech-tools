@@ -106,7 +106,7 @@ const SCENARIOS = [
     a: '先拔掉電源，再平放在桌面上等它冷卻',
     b: '永遠放在烙鐵架上',
     correct: 'b',
-    explain: '拔掉電源不等於安全：烙鐵頭還有 300°C 以上，要 10 分鐘以上才會降溫，平放在桌上照樣燒焦桌面、紙張或電線，也容易滾落燙到人。不管有沒有通電，都要放回烙鐵架。'
+    explain: '拔掉電源不等於安全：烙鐵頭還有 300°C 以上，拔電後仍有 5–15 分鐘高溫，平放在桌上照樣燒焦桌面、紙張或電線，也容易滾落燙到人。不管有沒有通電，都要放回烙鐵架。'
   },
   {
     q: '焊接過程中需要看清楚接點，怎麼做最安全？',
@@ -443,7 +443,7 @@ function updateScore() {
 
     <div style="${CARD_ACCIDENT}">
       <div style="font-weight:700;color:#c2410c;margin-bottom:6px">🔥 烙鐵頭溫度實測：接觸 1 秒即三度燙傷</div>
-      <p style="margin:0 0 8px;font-size:14px;color:#374151">美國賓州大學環境健康與放射安全處（EHRS）焊接安全規範指出：電烙鐵工作溫度為 <strong>149–482°C（300–900°F）</strong>，人體皮膚在接觸 482°C 表面<strong>不到 1 秒</strong>即可造成三度燙傷。即使拔掉電源，烙鐵頭的餘溫仍可維持 5–15 分鐘的危險溫度。這正是「放回烙鐵架」與「等 10 分鐘再徒手摸」規則的根本原因。</p>
+      <p style="margin:0 0 8px;font-size:14px;color:#374151">美國賓州大學環境健康與放射安全處（EHRS）焊接安全規範指出：電烙鐵工作溫度為 <strong>149–482°C（300–900°F）</strong>，人體皮膚在接觸 482°C 表面<strong>不到 1 秒</strong>即可造成三度燙傷。即使拔掉電源，烙鐵頭的餘溫仍可維持 5–15 分鐘的危險溫度。這正是「放回烙鐵架讓它自然冷卻」「不要用手摸測試溫度」「確認冷卻後再收拾」這幾條規則的根本原因。</p>
       <a href="https://ehrs.upenn.edu/health-safety/lab-safety/standard-lab-procedures-slps/soldering-safety" target="_blank" rel="noopener noreferrer" style="${TL}">📄 原文來源：UPenn EHRS — Soldering Safety Procedures（英文）</a>
     </div>
 
