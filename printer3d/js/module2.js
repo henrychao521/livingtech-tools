@@ -99,22 +99,22 @@ renderScenarios();
     <p style="color:#64748b;font-size:14px;margin-bottom:16px">以下為國內外真實發生的 3D 列印相關事故，作為模組安全規範的具體佐證。</p>
 
     <div style="${CARD_ACCIDENT}">
-      <div style="font-weight:700;color:#c2410c;margin-bottom:6px">🔥 青少年死亡事故｜美國舊金山，2020 年</div>
-      <p style="margin:0 0 8px;font-size:14px;color:#374151">17 歲的 Calvin Yu 在家中使用 Tronxy X5SA 3D 印表機，因依照網路教學關閉了「Thermal Runaway（過熱自動斷電）」保護機制，導致加熱頭持續過熱起火，引發住宅火災，造成其死亡。其家人對阿里巴巴與 Tronxy 提出訴訟，此案引發全球對消費型 3D 印表機安全設計的重新審視。</p>
+      <div style="font-weight:700;color:#c2410c;margin-bottom:6px">🔥 3D 印表機過熱起火的死亡事故｜美國舊金山，2020 年</div>
+      <p style="margin:0 0 8px;font-size:14px;color:#374151">2020 年，美國舊金山的 Calvin Yu 在家中因一台 Tronxy X5SA 3D 印表機過熱、引燃沙發而起火，他因燒傷過世。舊金山消防局認定起火原因是這台印表機。他的父母之後對印表機製造商 Tronxy 與阿里巴巴（印表機購自它旗下的 AliExpress）提出訴訟。報導提到，有使用者指出 Tronxy 印表機曾有「過熱保護（Thermal Runaway Protection）沒有啟用」的已知問題，但報導也說明這在本案只是推測。</p>
       <a href="https://www.3dnatives.com/en/alibaba-and-tronxy-3d-sued-140620225/" target="_blank" rel="noopener noreferrer" style="${TL}">📄 原文報導：3DNatives — Alibaba and Tronxy 3D Sued（英文）</a>
     </div>
 
     <div style="${CARD_ACCIDENT}">
-      <div style="font-weight:700;color:#c2410c;margin-bottom:6px">🔥 Bambu Lab A1 熱床線纜召回（觸電與火災風險）｜全球，2024 年</div>
-      <p style="margin:0 0 8px;font-size:14px;color:#374151">Bambu Lab A1 印表機（較小的 A1 mini 不在召回範圍）的熱床線纜在列印時長期反覆彎折，可能受損而造成溫度讀值異常、過熱，甚至短路冒出火花。Bambu Lab 在 2024 年宣布全球召回，提供免費更換熱床與線纜或全額退款。這再度說明「長時間無人監控列印」的潛在火災風險不可忽視。</p>
-      <a href="https://www.tomshardware.com/3d-printing/reports-of-the-bambu-lab-3d-printer-being-a-fire-hazard-resurface-after-recall-bambu-lab-confirms-theres-an-upgrade-kit-for-fire-risk" target="_blank" rel="noopener noreferrer" style="${TL}">📄 原文報導：Tom's Hardware — Bambu Lab A1 Fire Hazard（英文）</a><br>
+      <div style="font-weight:700;color:#c2410c;margin-bottom:6px">🔥 Bambu Lab A1 熱床線纜召回（觸電與火災風險）｜2024 年</div>
+      <p style="margin:0 0 8px;font-size:14px;color:#374151">Bambu Lab A1 印表機（較小的 A1 mini 不在召回範圍）的熱床線纜如果被彎折或受損，可能造成溫度讀值錯誤，甚至短路、冒出火花或燒穿絕緣層。Bambu Lab 在 2024 年召回 A1，提供全額退款或免費更換熱床與線纜；美國消費品安全委員會（CPSC）也發布了召回公告。</p>
+      <a href="https://www.tomshardware.com/3d-printing/bambu-lab-issues-a1-printer-heat-bed-recall-heres-how-to-get-a-free-replacement-part" target="_blank" rel="noopener noreferrer" style="${TL}">📄 原文報導：Tom's Hardware — Bambu Lab Issues A1 Printer Heat Bed Recall（英文）</a><br>
       <a href="https://www.cpsc.gov/Recalls/2024/Bambu-Lab-Recalls-A1-3D-Printers-Due-to-Electric-Shock-and-Fire-Hazards" target="_blank" rel="noopener noreferrer" style="${TL}">📄 官方公告：U.S. CPSC — Bambu Lab Recalls A1 3D Printers（英文）</a>
     </div>
 
     <div style="${CARD_RESEARCH}">
-      <div style="font-weight:700;color:#1e40af;margin-bottom:6px">🔬 研究：ABS 列印釋放 177 種揮發性有機物（VOCs）</div>
-      <p style="margin:0 0 8px;font-size:14px;color:#374151">2021 年刊登於 PubMed Central（PMC）的研究測量了多種 FDM 3D 印表機在列印 ABS 材料時的空氣品質，偵測到超過 177 種揮發性有機物，包含苯乙烯（Styrene），已被 IARC 列為第 2A 級致癌物。研究建議：使用 ABS 或其他工程塑膠列印時必須保持充分通風。</p>
-      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7673646/" target="_blank" rel="noopener noreferrer" style="${TL}">📄 原文研究：PMC / Indoor Air — Emissions from desktop 3D printers（英文）</a>
+      <div style="font-weight:700;color:#1e40af;margin-bottom:6px">🔬 研究：ABS 列印的排放物與吸入毒性（NIOSH 動物實驗）</div>
+      <p style="margin:0 0 8px;font-size:14px;color:#374151">美國國家職業安全衛生研究所（NIOSH）的研究人員讓大鼠吸入桌上型 3D 印表機列印 ABS 線材時的排放物（2020 年發表於 Inhalation Toxicology）。論文前言指出，先前的研究曾在 ABS 列印過程中偵測到 177 種個別的揮發性有機物（VOCs）；這項實驗的結論則是：在該實驗條件下，ABS 線材的排放物只造成輕微、暫時的肺部與全身毒性。</p>
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7673646/" target="_blank" rel="noopener noreferrer" style="${TL}">📄 原文研究：Farcas 等（NIOSH）— Inhalation Toxicology 2020（英文，PMC 全文）</a>
     </div>
 
     <p style="font-size:12px;color:#94a3b8;margin-top:4px">※ 以上連結為公開新聞報導或學術論文，引用於教學安全佐證之用。</p>

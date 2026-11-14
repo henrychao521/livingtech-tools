@@ -174,21 +174,21 @@ renderScenarios();
     <p style="color:#64748b;font-size:14px;margin-bottom:16px">以下為麵包板與電子實驗相關的安全事故案例與研究資料。</p>
 
     <div style="${CARD_ACCIDENT}">
-      <div style="font-weight:700;color:#c2410c;margin-bottom:6px">💥 電解電容接反爆炸｜大學物理實驗室案例</div>
-      <p style="margin:0 0 8px;font-size:14px;color:#374151">電解電容（Electrolytic Capacitor）若極性接反，內部化學反應失控後會造成電容外殼鼓脹、碎裂，甚至爆炸並飛射金屬碎片。美國多所大學實驗室安全報告記錄過因電容極性接錯而造成學生眼部受傷的案例。這正是焊接與實驗課嚴格要求戴護目鏡的原因之一。電解電容外殼上的「−」標記與短腳必須辨別清楚。</p>
-      <a href="https://www.nsc.org/home-safety/tools-we-use/laboratory-safety" target="_blank" rel="noopener noreferrer" style="${TL}">📄 參考來源：NSC（National Safety Council）— Laboratory Safety（英文）</a>
+      <div style="font-weight:700;color:#c2410c;margin-bottom:6px">💥 電解電容有極性，接反會短路或損壞｜原廠使用注意事項</div>
+      <p style="margin:0 0 8px;font-size:14px;color:#374151">日本貴彌功（Nippon Chemi-Con）的鋁電解電容使用注意事項寫明：鋁電解電容有極性，<strong>絕對不可以加上反向電壓或交流電壓</strong>；極性接反會讓電容短路或損壞，洩壓閥也會提早打開。安裝之前要先確認極性，極性標示印在電容本體上。</p>
+      <a href="https://www.chemi-con.co.jp/products/relatedfiles/capacitor/catalog/al-precaution-e.pdf" target="_blank" rel="noopener noreferrer" style="${TL}">📄 原文來源：Nippon Chemi-Con — Precautions and Guidelines (Aluminum Electrolytic Capacitors)（英文，PDF）</a>
     </div>
 
     <div style="${CARD_ACCIDENT}">
-      <div style="font-weight:700;color:#c2410c;margin-bottom:6px">🔋 9V 電池短路起火｜金屬接觸兩極即可引燃</div>
-      <p style="margin:0 0 8px;font-size:14px;color:#374151">9V 電池的「頂帽式」正負極相距僅數毫米，一枚硬幣、髮夾或導線同時接觸兩極便能形成低阻抗短路，電池在數秒內開始發熱並可能引燃接觸物。美國消費品安全委員會（CPSC）有記錄多起因 9V 電池存放不當（與金屬物混放在抽屜或口袋中）引發的居家火災。在電子實驗中，連接電路前務必先完成佈線再接電源。</p>
-      <a href="https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Batteries" target="_blank" rel="noopener noreferrer" style="${TL}">📄 參考來源：CPSC — Battery Safety（英文）</a>
+      <div style="font-weight:700;color:#c2410c;margin-bottom:6px">🔋 9V 電池短路會起火｜兩極很近，金屬物一碰就短路</div>
+      <p style="margin:0 0 8px;font-size:14px;color:#374151">美國愛達荷州保險局（該州的消防主管單位 State Fire Marshal 設在這個機關底下）的電池安全宣導指出：9V 電池的正負兩極靠得很近，<strong>金屬物同時碰到兩極就會短路，產生的熱足以引起火災</strong>；不要把 9V 電池和迴紋針、硬幣、筆或其他電池放在同一個抽屜，也有火災是因為 9V 電池和其他金屬物一起丟進垃圾而引起；電量不足的電池仍可能有足夠的電引起火災。</p>
+      <a href="https://doi.idaho.gov/psa/9-volt-battery-safety/" target="_blank" rel="noopener noreferrer" style="${TL}">📄 原文來源：Idaho Department of Insurance — 9-Volt Battery Safety（英文）</a>
     </div>
 
     <div style="${CARD_RESEARCH}">
-      <div style="font-weight:700;color:#1e40af;margin-bottom:6px">✈️ FAA 追蹤：鋰電池短路——2006–2024 年 780+ 起航班事件</div>
-      <p style="margin:0 0 8px;font-size:14px;color:#374151">美國聯邦航空管理局（FAA）長期追蹤商業航班上的鋰電池過熱與起火事件。自 2006 至 2024 年，記錄在案的鋰電池（行動電源、筆電、相機電池）火情超過 780 起，<strong>短路</strong>是最常見的觸發原因。鋰電池的熱失控（Thermal Runaway）一旦發生，在數秒內即無法控制。電子實驗課中即便是小型 CR2032 鈕扣電池，短路後也能在 30 秒內燙傷人體組織。</p>
-      <a href="https://www.faa.gov/hazmat/resources/lithium_batteries/incidents" target="_blank" rel="noopener noreferrer" style="${TL}">📄 原文來源：FAA — Lithium Battery Incident Chart（英文）</a>
+      <div style="font-weight:700;color:#1e40af;margin-bottom:6px">✈️ FAA 持續記錄：航空器上的鋰電池冒煙、起火與過熱事件</div>
+      <p style="margin:0 0 8px;font-size:14px;color:#374151">美國聯邦航空管理局（FAA）自 2006 年起，持續彙整它所知道的、發生在航空器上與鋰電池有關的冒煙、起火或極端高溫事件，並公開在網站上（最新件數請看原始頁面的統計圖）。</p>
+      <a href="https://www.faa.gov/hazmat/resources/lithium_batteries/incidents" target="_blank" rel="noopener noreferrer" style="${TL}">📄 原文來源：FAA — Lithium Battery Incidents（英文）</a>
     </div>
 
     <p style="font-size:12px;color:#94a3b8;margin-top:4px">※ 以上連結均為政府官方或研究機構文件，引用於教學安全佐證之用。</p>

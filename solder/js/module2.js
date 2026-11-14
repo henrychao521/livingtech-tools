@@ -455,7 +455,7 @@ function updateScore() {
 
     <div style="${CARD_GOV}">
       <div style="font-weight:700;color:#15803d;margin-bottom:6px">🏛️ 燙傷急救五步驟「沖、脫、泡、蓋、送」｜冷水沖 15–30 分鐘</div>
-      <p style="margin:0 0 8px;font-size:14px;color:#374151">中華民國兒童燙傷基金會推廣、臺北市消防局防災教育也採用的燙傷處置步驟為「沖、脫、泡、蓋、送」。其中「沖」是用流動的冷水<strong>連續沖 15–30 分鐘</strong>（臺北市消防局寫 20–30 分鐘），可降低餘熱、減少組織損傷深度；幼童或大面積燙傷則不要沖泡太久，以免體溫過低。牙膏、醬油、白酒等民俗療法反而會加重感染與傷口損傷。焊接教室應張貼此急救流程供師生參考。</p>
+      <p style="margin:0 0 8px;font-size:14px;color:#374151">中華民國兒童燙傷基金會與臺北市政府消防局防災教育雲，都用「沖、脫、泡、蓋、送」整理燒燙傷的處置步驟。其中「沖」：兒童燙傷基金會寫要<strong>連續沖水 15–30 分鐘</strong>，臺北市消防局寫用乾淨的冷水輕輕沖洗或浸泡 20 至 30 分鐘。完整步驟請看下面兩個原始頁面。</p>
       <a href="https://www.cbf.org.tw/ugC_News_Detail.asp?hidNewsCatID=2&hidNewsID=241" target="_blank" rel="noopener noreferrer" style="${TL}">📄 參考來源：中華民國兒童燙傷基金會 —「沖脫泡蓋送」落實正確急救五步驟（中文）</a><br>
       <a href="https://www.disasterlearning.gov.taipei/tw/Knowledge/ugC_Knowledge_Detail.aspx?ID=120&TID=6" target="_blank" rel="noopener noreferrer" style="${TL}">📄 參考來源：臺北市政府消防局防災教育雲 — 燒燙傷處置：沖脫泡蓋送（中文）</a>
     </div>
