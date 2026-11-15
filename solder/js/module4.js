@@ -545,7 +545,7 @@ function drawPad(j) {
 }
 
 function drawJoint(j) {
-  if (j.solderAmount === 0 && !j.defective) return;
+  if (j.solderAmount === 0 && !j.defective && j.status !== 'burnt') return;   // 沒送錫就燒焦也要畫焦痕（2026-11-15）
 
   const status = j.defective || j.status;
   ctx.save();
@@ -744,6 +744,13 @@ function evaluate() {
   if (!state.startedAt) {
     showToast('請先按「開始焊接」', 'warn');
     return;
+  }
+  // 2026-11-15 三輪檢查：烙鐵還停在接點上就按「提交評分」（平板放開手指，烙鐵不會移開）時，
+  // 接點原本卡在「焊接中」不結算、送錫正確也得 0 分。改成視同烙鐵離開，照「離開才定型」同一組規則結算
+  if (state.contactPad && !state.finished) {
+    mouseX = -999;
+    mouseY = -999;
+    update();
   }
   const total = state.joints.length;
   const good = state.joints.filter(j => j.status === 'soldered').length;

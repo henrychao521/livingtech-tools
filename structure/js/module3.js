@@ -265,7 +265,7 @@ function guidedSolve() {
     const nj = guidedTruss.nodes.find(n => n.id === m.n2Id);
     if (!ni || !nj) return sum;
     const L = Math.sqrt((nj.x-ni.x)**2 + (nj.y-ni.y)**2);
-    return sum + L * DEFAULT_AREA * mat.density;
+    return sum + L * (m.A || DEFAULT_AREA) * mat.density;   // 用各桿實際斷面積（K 型斜桿 0.8A，2026-11-15）
   }, 0);
 
   const sfColor  = minSF < 1.5 ? '#f97316' : minSF < 2 ? '#ca8a04' : '#16a34a';

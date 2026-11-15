@@ -104,7 +104,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
     },
     {
       id: 'masonry', name: '碳化鎢磚石', color: '#78716c',
-      material: '磚牆 · 混凝土 · 磁磚',
+      material: '磚牆 · 混凝土（磁磚請改用磁磚專用鑽頭）',
       rpm: '低速（300–600 RPM）', tip: '壓製碳化鎢硬頭',
       desc: '前端為壓製燒結碳化鎢，硬度極高。配電鎚模式（旋轉＋衝擊）才能有效打磚牆。鑽木材或金屬完全無效，且尖頭會快速崩裂。',
       photo: { url: '../assets/photos/schlagbohrer-f-r-mauerwerk-18mm-durchmes.webp', caption: '18mm 磚石鑽頭：前端淡黃色即為碳化鎢硬頭', page: 'https://commons.wikimedia.org/wiki/File:Schlagbohrer_f%C3%BCr_Mauerwerk_18mm_Durchmesser,_Masonry_bit_1671.JPG', license: 'CC BY-SA 3.0 · Hedwig Storch / Wikimedia Commons' },

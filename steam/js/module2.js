@@ -22,7 +22,7 @@ function record(a, hl, cmp, swp, note, sortedFrom) {
 
 function buildFrames(src, kind) {
   const a = [...src]; frames = []; let cmp = 0, swp = 0;
-  record(a, [], cmp, swp, '開始', a.length);
+  record(a, [], cmp, swp, '開始', kind === 'bubble' ? a.length : 0);   // 開始時沒有任何一根已排好（選擇／插入排序以「前面幾根」計，2026-11-15）
 
   if (kind === 'bubble') {
     for (let i = 0; i < a.length - 1; i++) {

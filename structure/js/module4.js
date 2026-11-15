@@ -21,7 +21,7 @@ const SCENARIOS = [
     id: 's3', icon: '🌀', name: '颱風橋',
     desc: '沿海公路橋，跨度 12m，除了自重與活載，颱風期間額外受水平風力（每節點 8kN）。目標 SF ≥ 2.0（荷重組合最不利）。',
     bridgeType: 'warren', span: 12, height: 3.5, loadPerNode: 50000, special: 'wind',
-    tip: '風力為水平荷重（fx），與垂直重力疊加。Warren 桁架沒有豎桿，風力讓端斜桿受力複雜。',
+    tip: '風力為水平荷重（fx），與垂直重力疊加。Warren 桁架沒有豎桿；本模擬的水平風力加在下弦節點，會沿下弦桿傳到左端鉸支承，下弦桿拉力增加（越靠鉸支承增加越多）。',
   },
   {
     id: 's4', icon: '🌍', name: '地震橋',
@@ -151,7 +151,7 @@ function solveScenario() {
     const nj = truss.nodes.find(n => n.id === m.n2Id);
     if (!ni || !nj) return sum;
     const L = Math.sqrt((nj.x-ni.x)**2+(nj.y-ni.y)**2);
-    return sum + L * DEFAULT_AREA * mat.density;
+    return sum + L * (m.A || DEFAULT_AREA) * mat.density;   // 用各桿實際斷面積（2026-11-15）
   }, 0);
 
   document.getElementById('sc-results').innerHTML = `

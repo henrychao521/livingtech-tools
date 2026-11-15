@@ -280,8 +280,9 @@ class ScrollSaw3D {
     // 鋸齒紋路：鋸齒在鋸條「前緣」（+Z，面向站在機台前方的操作者），只畫工作台以上的部分
     for (let i = 0; i < 16; i++) {
       const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.03, 0.04), matMetal);
-      tooth.position.set(0, 1.18 + i * 0.09, 1.05);
-      this.scene.add(tooth);
+      // 2026-11-15：鋸齒掛在鋸條底下（局部座標＝世界座標減鋸條位置），啟動時跟著鋸條上下往復
+      tooth.position.set(0, (1.18 + i * 0.09) - BLADE_Y, 0.05);
+      blade.add(tooth);
     }
 
     // ============================================================

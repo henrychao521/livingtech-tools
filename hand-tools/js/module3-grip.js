@@ -44,7 +44,7 @@
       <path d="M-16,-6 Q-30,-8 -28,6 Q-26,14 -16,10" fill="#fde2c4" stroke="#b07a4f" stroke-width="1.6"/>
       ${label ? `<text x="0" y="40" font-size="10" text-anchor="middle" fill="#7c4a22" ${F} transform="rotate(${-rot})">${label}</text>` : ''}</g>`;
   const arrow = (x1, y1, x2, y2, c = '#dc2626') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5" marker-end="url(#gArr)"/>`;
-  const DEFS = `<defs><marker id="gArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker></defs>`;
+  const DEFS = `<defs><marker id="gArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker><marker id="gArrS" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#dc2626"/></marker></defs>`;   // gArrS：起點用、尖端朝線段反方向（雙向箭頭的左端，2026-11-15；不用 auto-start-reverse 以相容舊版 WebKit）
   const T = '#64748b', W = '#a16207';
   const SKETCH = {
     hammer: `<rect x="20" y="61" width="152" height="12" rx="5" fill="${W}"/>
@@ -59,12 +59,12 @@
     backsaw: `<polygon points="20,50 170,50 170,92 20,92" fill="#cbd5e1"/><rect x="20" y="44" width="150" height="8" fill="${T}"/>
       <path d="M20,92 ${Array.from({ length: 25 }, (_, i) => `L${26 + i * 6},${i % 2 ? 92 : 97}`).join(' ')} L170,92" fill="#94a3b8"/>
       <path d="M170 42 L212 42 L218 96 L170 96 Z" fill="${W}"/>${mitt(196, 70, 0, '握把手')}<circle cx="34" cy="62" r="7" fill="#fde2c4" stroke="#b07a4f"/><text x="8" y="36" font-size="10" fill="#7c4a22" ${F}>起鋸：拇指扶鋸條（離齒）</text>
-      <line x1="22" y1="106" x2="112" y2="106" stroke="#dc2626" stroke-width="2.5" marker-end="url(#gArr)" marker-start="url(#gArr)"/><text x="8" y="119" font-size="10" fill="#dc2626" ${F}>推或拉時施力（依鋸種）</text>`,
+      <line x1="22" y1="106" x2="112" y2="106" stroke="#dc2626" stroke-width="2.5" marker-end="url(#gArr)" marker-start="url(#gArrS)"/><text x="8" y="119" font-size="10" fill="#dc2626" ${F}>推或拉時施力（依鋸種）</text>`,
     hacksaw: `<path d="M30 40 L190 40 L190 86 M30 40 L30 86" fill="none" stroke="${T}" stroke-width="6"/><line x1="30" y1="80" x2="190" y2="80" stroke="#94a3b8" stroke-width="4"/>
       <path d="M190 40 L222 48 L222 92 L196 92 Z" fill="#1e3a8a"/>${mitt(210, 72, 0, '握把手')}${mitt(36, 30, 0, '扶前端')}${arrow(150, 106, 90, 106)}<text x="120" y="102" font-size="10" text-anchor="middle" fill="#dc2626" ${F}>推時施力</text>`,
     coping: `<path d="M40 30 L40 92 M40 30 L170 30 L170 92" fill="none" stroke="${T}" stroke-width="6"/><line x1="40" y1="92" x2="170" y2="92" stroke="#94a3b8" stroke-width="2"/>
       <rect x="170" y="86" width="52" height="13" rx="5" fill="${W}"/>${mitt(198, 92, 0, '')}<text x="236" y="56" font-size="10" text-anchor="end" fill="#7c4a22" ${F}>握把手</text>
-      <line x1="60" y1="108" x2="150" y2="108" stroke="#dc2626" stroke-width="2.5" marker-end="url(#gArr)" marker-start="url(#gArr)"/><text x="40" y="20" font-size="10" fill="#dc2626" ${F}>沿鋸條方向來回運動</text>`,
+      <line x1="60" y1="108" x2="150" y2="108" stroke="#dc2626" stroke-width="2.5" marker-end="url(#gArr)" marker-start="url(#gArrS)"/><text x="40" y="20" font-size="10" fill="#dc2626" ${F}>沿鋸條方向來回運動</text>`,
     file: `<rect x="20" y="56" width="56" height="22" rx="9" fill="${W}"/><polygon points="76,58 210,62 210,72 76,76" fill="#94a3b8"/>
       ${Array.from({ length: 18 }, (_, i) => `<line x1="${82 + i * 7}" y1="59" x2="${78 + i * 7}" y2="75" stroke="#64748b"/>`).join('')}
       ${mitt(46, 66, 0, '握柄')}${mitt(188, 46, 0, '扶壓前端')}${arrow(90, 104, 170, 104)}<text x="130" y="100" font-size="10" text-anchor="middle" fill="#dc2626" ${F}>只推不拉</text>`,

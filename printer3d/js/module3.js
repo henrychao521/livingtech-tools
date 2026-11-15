@@ -217,13 +217,14 @@ function renderAnim(type) {
       </g>
       <!-- 噴頭（移動）-->
       <g>
-        <rect x="190" y="80" width="40" height="40" rx="3" fill="#1e293b">
-          <animateTransform attributeName="transform" type="translate" values="0,0; -90,0; 90,0; 0,0" dur="4s" repeatCount="indefinite"/>
-          <animate attributeName="y" values="80;40;80" dur="6s" repeatCount="indefinite"/>
+        <!-- 2026-11-15：噴嘴尖端跟著物件頂面升高（155→120），左右移動限制在物件寬度內（150～250）；原本懸空 21～26px、超出物件兩側 -->
+        <rect x="190" y="101" width="40" height="40" rx="3" fill="#1e293b">
+          <animateTransform attributeName="transform" type="translate" values="0,0; -40,0; 40,0; 0,0" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="y" values="101;66;101" dur="6s" repeatCount="indefinite"/>
         </rect>
-        <polygon points="200,120 220,120 210,134" fill="#fbbf24">
-          <animateTransform attributeName="transform" type="translate" values="0,0; -90,0; 90,0; 0,0" dur="4s" repeatCount="indefinite"/>
-          <animate attributeName="points" values="200,120 220,120 210,134;200,80 220,80 210,94;200,120 220,120 210,134" dur="6s" repeatCount="indefinite"/>
+        <polygon points="200,141 220,141 210,155" fill="#fbbf24">
+          <animateTransform attributeName="transform" type="translate" values="0,0; -40,0; 40,0; 0,0" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="points" values="200,141 220,141 210,155;200,106 220,106 210,120;200,141 220,141 210,155" dur="6s" repeatCount="indefinite"/>
         </polygon>
       </g>
       <!-- 進度文字 -->

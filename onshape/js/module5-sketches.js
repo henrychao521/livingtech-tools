@@ -320,8 +320,9 @@
     g += poly([[0, 0, 0], [L, 0, 0], [L, L, 0], [0, L, 0]], 'fill="#93c5fd" fill-opacity=".18" stroke="#60a5fa" stroke-width="0.7"');        // Top (XY)
     g += poly([[0, 0, 0], [L, 0, 0], [L, 0, L], [0, 0, L]], 'fill="#fcd34d" fill-opacity=".14" stroke="#f59e0b" stroke-width="0.7"');        // Front (XZ)
     g += poly([[0, 0, 0], [0, L, 0], [0, L, L], [0, 0, L]], 'fill="#c4b5fd" fill-opacity=".14" stroke="#8b5cf6" stroke-width="0.7"');        // Right (YZ)
+    // 2026-11-15：Front 標籤原本在 Front 上緣外、落進 Right 平面範圍；改放 Front 底邊（X 軸）下方空白處，不和任何平面重疊
     const lab = (p, t, col) => { const [x, y] = pj(...p); return `<text x="${x}" y="${y}" font-size="9" fill="${col}" text-anchor="middle" ${FONT}>${t}</text>`; };
-    g += lab([L + 4, L / 2 + 14, 0], 'Top（上）', '#1d4ed8') + lab([L / 2, -4, L + 6], 'Front（前）', '#b45309') + lab([-6, L / 2, L + 4], 'Right（右）', '#6d28d9');
+    g += lab([L + 4, L / 2 + 14, 0], 'Top（上）', '#1d4ed8') + lab([29, 0, -26], 'Front（前）', '#b45309') + lab([-6, L / 2, L + 4], 'Right（右）', '#6d28d9');
     // 零件：60×40×10 的板
     const box = good ? [0, 60, 0, 40, 0, 10] : [0, 60, 0, 10, 0, 40];
     const [x0, x1, y0, y1, z0, z1] = box;

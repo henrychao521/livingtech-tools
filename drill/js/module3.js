@@ -103,12 +103,14 @@ function renderAnim(type) {
       <!-- 十字標記 -->
       <line x1="190" y1="115" x2="210" y2="115" stroke="#dc2626" stroke-width="2"/>
       <line x1="200" y1="105" x2="200" y2="125" stroke="#dc2626" stroke-width="2"/>
-      <!-- C 型夾 -->
-      <g transform="translate(80,90)">
+      <!-- 墊廢板（工件下方，鑽穿時保護桌面、減少背面撕裂） -->
+      <rect x="50" y="150" width="300" height="8" fill="#d6a76c"/>
+      <!-- C 型夾：夾桿在工件左緣外，上顎壓工件頂面、下顎頂住廢板底面（2026-11-15 修正：原本夾桿穿過工件、下顎懸空） -->
+      <g transform="translate(44,90)">
         <rect x="0" y="0" width="6" height="80" fill="#475569"/>
-        <rect x="-15" y="0" width="20" height="10" fill="#475569"/>
-        <rect x="-15" y="68" width="20" height="10" fill="#475569"/>
-        <circle cx="-10" cy="73" r="6" fill="#1e293b"/>
+        <rect x="0" y="0" width="26" height="10" fill="#475569"/>
+        <rect x="0" y="68" width="26" height="10" fill="#475569"/>
+        <circle cx="18" cy="74" r="6" fill="#1e293b"/>
       </g>
       <text x="200" y="185" text-anchor="middle" font-size="11" fill="#444" font-family="Noto Sans TC">畫十字、夾緊工件、墊廢板</text>
     </svg>`,
@@ -287,7 +289,7 @@ stepProgressEl.textContent = `已學習 ${seenSteps.size} / ${STEPS.length} 步`
     const screw = SCREWS.find(s => s.id === selScrew);
     let low = isDrill ? 21 : Math.max(1, mat.range[0] + screw.mod);
     let high = isDrill ? 21 : Math.min(20, mat.range[1] + screw.mod);
-    const rangeLabel = isDrill ? '鑽頭圖示' : `${low}–${high}`;
+    const rangeLabel = isDrill ? '鑽頭圖示' : (low === high ? `${low}` : `${low}–${high}`);   // 上下限相同只顯示一個刻度（2026-11-15）
     // 指針角度：刻度 v 對應 -130° + v/21 × 260°（10 約在頂端、鑽頭圖示＝21 在 +130°）；下方刻度標籤用同一公式算座標
     const mid = isDrill ? 21 : (low + high) / 2;
     const angle = -130 + (mid / 21) * 260;

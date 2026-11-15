@@ -112,12 +112,13 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
       ref: { name: 'Prusa Knowledge Base — First layer issues', url: 'https://help.prusa3d.com/article/first-layer-issues_1804' },
       svg: `<rect x="30" y="148" width="240" height="25" fill="#16a34a"/>
         <g stroke="#0891b2" stroke-width="2" fill="#bfdbfe" fill-opacity=".5">
-          <ellipse cx="75" cy="147" rx="20" ry="7"/>
-          <ellipse cx="125" cy="145" rx="18" ry="6"/>
-          <ellipse cx="178" cy="148" rx="22" ry="8"/>
-          <ellipse cx="232" cy="146" rx="17" ry="6"/>
+          <ellipse cx="75" cy="137" rx="20" ry="7"/>
+          <ellipse cx="125" cy="139" rx="18" ry="6"/>
+          <ellipse cx="178" cy="138" rx="22" ry="8"/>
+          <ellipse cx="232" cy="140" rx="17" ry="6"/>
         </g>
-        <text x="150" y="130" text-anchor="middle" font-size="12" fill="#0891b2" font-weight="700">絲料浮起、未壓實</text>`,
+        <!-- 2026-11-15：絲料下緣（含 2px 描邊，下緣 ≤ 147）離開熱床頂面 y=148，畫出浮起；標字上移避開 -->
+        <text x="150" y="120" text-anchor="middle" font-size="12" fill="#0891b2" font-weight="700">絲料浮起、未壓實</text>`,
       cause: 'Z 軸原點偏高，噴頭離熱床太遠，首層沒被壓入表面。熱床不平整 / Baby Step 未調整 / 首層速度過快。',
       fix: '① 重新 Auto Level 或手動校正床平 ② Baby Step Z 微調 −0.05mm 直到首層壓扁如紙 ③ 首層速度降到 15–20 mm/s ④ 確認熱床溫度到位'
     }

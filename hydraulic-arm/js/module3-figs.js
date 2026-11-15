@@ -27,6 +27,7 @@
     );
   }
 
+  // plungerOut＝推桿長度（活塞到手把）；筒身從 x+6 到 x+50，手把要落在 x+50 之外（2026-11-15：圖 1、6、7② 原本手把畫進筒內）
   function syringeH(x, y, fillW = 0, waterColor = RED_W, plungerOut = 18) {
     const bw = 44;
     const bh = 12;
@@ -57,17 +58,17 @@
       <path d="M 26 96 Q 30 92 34 96 T 42 96 T 50 96 T 58 96 T 66 96 T 74 96 T 82 96 T 90 96 T 98 96 T 106 96 T 114 96 T 122 96 T 130 96 T 138 96" fill="none" stroke="${DARK}" stroke-width="1"/>
       <!-- 2026-10 審查：4 軸 × 每軸 2 支（主動＋從動）＝ 8 支，與步驟 1 文字一致 -->
       <rect x="158" y="27" width="162" height="18" rx="3" fill="none" stroke="${METAL}" stroke-width="1" stroke-dasharray="3,3"/>
-      ${syringeH(162, 30, 0, RED_W, 22)}
-      ${syringeH(240, 30, 0, RED_W, 22)}
+      ${syringeH(162, 30, 0, RED_W, 46)}
+      ${syringeH(240, 30, 0, RED_W, 46)}
       <rect x="158" y="47" width="162" height="18" rx="3" fill="none" stroke="${METAL}" stroke-width="1" stroke-dasharray="3,3"/>
-      ${syringeH(162, 50, 0, RED_W, 22)}
-      ${syringeH(240, 50, 0, RED_W, 22)}
+      ${syringeH(162, 50, 0, RED_W, 46)}
+      ${syringeH(240, 50, 0, RED_W, 46)}
       <rect x="158" y="67" width="162" height="18" rx="3" fill="none" stroke="${METAL}" stroke-width="1" stroke-dasharray="3,3"/>
-      ${syringeH(162, 70, 0, RED_W, 22)}
-      ${syringeH(240, 70, 0, RED_W, 22)}
+      ${syringeH(162, 70, 0, RED_W, 46)}
+      ${syringeH(240, 70, 0, RED_W, 46)}
       <rect x="158" y="87" width="162" height="18" rx="3" fill="none" stroke="${METAL}" stroke-width="1" stroke-dasharray="3,3"/>
-      ${syringeH(162, 90, 0, RED_W, 22)}
-      ${syringeH(240, 90, 0, RED_W, 22)}
+      ${syringeH(162, 90, 0, RED_W, 46)}
+      ${syringeH(240, 90, 0, RED_W, 46)}
       <ellipse cx="68" cy="158" rx="32" ry="18" fill="none" stroke="${DARK}" stroke-width="5"/>
       <ellipse cx="68" cy="158" rx="32" ry="18" fill="none" stroke="${SYR}" stroke-width="3"/>
       <ellipse cx="68" cy="158" rx="22" ry="12" fill="none" stroke="${DARK}" stroke-width="5"/>
@@ -204,7 +205,7 @@
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="步驟六：以大弧度軟管連接主動針筒與從動針筒，避免折死角">
       <rect width="360" height="220" fill="#ffffff"/>
       <rect x="20" y="140" width="92" height="14" fill="${CARD}" stroke="${DARK}" stroke-width="1.8"/>
-      ${syringeH(28, 122, 24, RED_W, 18)}
+      ${syringeH(28, 122, 24, RED_W, 46)}
       <rect x="216" y="122" width="84" height="12" fill="${CARD}" stroke="${DARK}" stroke-width="1.8"/>
       <rect x="228" y="64" width="16" height="58" fill="${CARD}" stroke="${DARK}" stroke-width="1.8"/>
       <polygon points="228,72 308,46 312,58 232,84" fill="${CARD}" stroke="${DARK}" stroke-width="1.8"/>
@@ -226,11 +227,14 @@
       ${badge(6)}
     </svg>`,
 
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="步驟七：充水排氣三步驟，吸滿水、推至管末冒出水、從動針筒推到底再接回">
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="步驟七：充水排氣三步驟，軟管開口入水吸滿水、推至管末冒出水、從動針筒推到底再接回">
       <rect width="360" height="220" fill="#ffffff"/>
       <rect x="14" y="18" width="98" height="128" rx="4" fill="#ffffff" stroke="${METAL}" stroke-width="1.2"/>
       <polygon points="44,98 82,98 78,138 48,138" fill="${SYR}" stroke="${DARK}" stroke-width="1.6"/>
       <polygon points="46,108 80,108 77,136 49,136" fill="${RED_W}"/>
+      <!-- 2026-11-15：針筒已黏在控制台上，改畫軟管開口伸進水裡（原本針筒懸在水面上方、吸不到水） -->
+      <path d="M 63 100 C 63 108, 56 112, 56 128" fill="none" stroke="${DARK}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 63 100 C 63 108, 56 112, 56 128" fill="none" stroke="${RED_W}" stroke-width="2.6" stroke-linecap="round"/>
       <rect x="57" y="56" width="12" height="44" fill="${SYR}" stroke="${DARK}" stroke-width="1.6"/>
       <rect x="58.5" y="70" width="9" height="29" fill="${RED_W}"/>
       <line x1="63" y1="70" x2="63" y2="44" stroke="${METAL}" stroke-width="3"/>
@@ -238,7 +242,7 @@
       <path d="M 80 76 V 54" fill="none" stroke="${ACCENT}" stroke-width="1.6"/>
       <polygon points="77,56 80,50 83,56" fill="${ACCENT}"/>
       <rect x="120" y="18" width="102" height="128" rx="4" fill="#ffffff" stroke="${METAL}" stroke-width="1.2"/>
-      ${syringeH(128, 96, 26, RED_W, 14)}
+      ${syringeH(128, 96, 14, RED_W, 46)}
       <path d="M 128 102 C 122 68, 178 64, 198 86" fill="none" stroke="${DARK}" stroke-width="5" stroke-linecap="round"/>
       <path d="M 128 102 C 122 68, 178 64, 198 86" fill="none" stroke="${RED_W}" stroke-width="2.6" stroke-linecap="round"/>
       <circle cx="203" cy="94" r="3" fill="${RED_W}" stroke="${DARK}" stroke-width="1"/>
@@ -252,7 +256,7 @@
       <circle cx="56" cy="181" r="3.2" fill="#ffffff" stroke="${DARK}" stroke-width="1"/>
       <circle cx="66" cy="180" r="2.6" fill="#ffffff" stroke="${DARK}" stroke-width="1"/>
       <circle cx="74" cy="182" r="3" fill="#ffffff" stroke="${DARK}" stroke-width="1"/>
-      ${leader(63, 42, 63, 38, 64, 36, "① 針筒吸滿水", "middle")}
+      ${leader(63, 42, 63, 38, 64, 36, "① 軟管入水吸滿", "middle")}
       ${leader(203, 91, 175, 42, 175, 36, "② 管末冒出水", "middle")}
       ${leader(290, 90, 288, 42, 288, 36, "③ 推到底接回", "middle")}
       ${leader(74, 182, 194, 182, 202, 186, "✗ 有空氣會軟", "start", NG)}

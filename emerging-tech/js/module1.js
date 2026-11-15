@@ -117,10 +117,11 @@ function render(r) {
 
   // 遮擋
   if (state.occ > 0) {
-    const w = W * (state.occ / 100);
-    ctx.fillStyle = '#0b1220'; ctx.fillRect(W - w, 0, w, H);
+    // 2026-11-15：遮擋百分比以辨識框寬度（260）計算、從框的右緣往左遮，原本用整張畫布寬度、30% 只遮到背景
+    const x0 = W / 2 + 130 - 260 * (state.occ / 100);
+    ctx.fillStyle = '#0b1220'; ctx.fillRect(x0, 0, W - x0, H);
     ctx.strokeStyle = '#F59E0B'; ctx.setLineDash([8, 6]); ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(W - w, 0); ctx.lineTo(W - w, H); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x0, H); ctx.stroke(); ctx.setLineDash([]);
   }
 
   // 雜訊

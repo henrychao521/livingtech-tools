@@ -323,8 +323,13 @@ function drawPlanCanvas(pts, template) {
     ctx.fillText('!', x, y + 4);
   });
 
-  // 起點
-  const [sx, sy] = pts[0];
+  // 起點：起點同時是尖角時，綠點移到旁邊空白處、細線指回起點，不蓋住紅點「!」（2026-11-15）
+  const [sx, sy] = startMarkerPos(pts, sharp, canvas.width, canvas.height);
+  if (sx !== pts[0][0] || sy !== pts[0][1]) {
+    ctx.strokeStyle = '#2EBD66';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); ctx.lineTo(sx, sy); ctx.stroke();
+  }
   ctx.fillStyle = '#2EBD66';
   ctx.beginPath(); ctx.arc(sx, sy, 11, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#fff';
@@ -347,6 +352,31 @@ function drawPlanCanvas(pts, template) {
   ctx.fillStyle = 'rgba(0,0,0,.3)';
   ctx.textAlign = 'right';
   ctx.fillText('珩宇老師製作・數位線鋸機教學平台', canvas.width - 16, canvas.height - 12);
+}
+
+// 起點綠點的位置：起點不是尖角就畫在起點上；是尖角就沿「離開圖樣中心」的方向往外 26px，
+// 避開標題列（上方 56px）、畫布邊緣、切割路徑與其他尖角紅點，找不到空位才放右側
+function startMarkerPos(pts, sharp, W, H) {
+  const [sx, sy] = pts[0];
+  if (!sharp.includes(0)) return [sx, sy];
+  const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length;
+  const cy = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+  const base = Math.atan2(sy - cy, sx - cx);
+  const R = 26;
+  const segDist = (x, y, p, q) => {
+    const dx = q[0] - p[0], dy = q[1] - p[1], L2 = dx * dx + dy * dy;
+    const t = L2 ? Math.max(0, Math.min(1, ((x - p[0]) * dx + (y - p[1]) * dy) / L2)) : 0;
+    return Math.hypot(x - (p[0] + t * dx), y - (p[1] + t * dy));
+  };
+  for (let k = 0; k < 16; k++) {
+    const a = base + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.PI / 8;
+    const x = sx + R * Math.cos(a), y = sy + R * Math.sin(a);
+    if (x < 12 || x > W - 12 || y < 56 + 12 || y > H - 12) continue;
+    if (pts.some((p, i) => i > 0 && segDist(x, y, pts[i - 1], p) < 13)) continue;
+    if (sharp.some(i => i !== 0 && Math.hypot(pts[i][0] - x, pts[i][1] - y) < 22)) continue;
+    return [x, y];
+  }
+  return [sx + R, sy];
 }
 
 function pathLength(pts) {

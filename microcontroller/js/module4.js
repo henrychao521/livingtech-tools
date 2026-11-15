@@ -218,10 +218,13 @@ function draw() {
     ctx.strokeStyle = '#fbbf24';
     ctx.lineWidth = 4;
     ctx.beginPath();
+    // 2026-11-15：L298N 兩組輸出分別接左、右馬達（原本左馬達再串一條線到右馬達，畫成兩顆串接、不能各自正反轉）
     ctx.moveTo(270, 340);
-    ctx.lineTo(394, 340);
-    ctx.moveTo(446, 340);
-    ctx.lineTo(494, 340);
+    ctx.lineTo(394, 340);                          // 驅動板輸出 A → 左馬達
+    ctx.moveTo(350, 330);
+    ctx.lineTo(350, 300);
+    ctx.lineTo(520, 300);
+    ctx.lineTo(520, 314);                          // 驅動板輸出 B → 右馬達（從板子上緣分出）
     ctx.stroke();
     // 馬達驅動板：Arduino 腳位只能給小電流，馬達要經過驅動板（H 橋）
     ctx.fillStyle = '#dc2626';
@@ -263,7 +266,10 @@ function draw() {
     // Trig：Arduino → 感測器（左到右）；Echo：感測器 → Arduino（右到左）；Arduino → 馬達（左到右）
     const xTrig = 270 + ((t * 4) % 230);
     const x1 = 500 - ((t * 4) % 230);
-    const x2 = 270 + ((t * 3) % 224);
+    const x2 = 270 + ((t * 3) % 124);              // 到左馬達邊緣（x=394）
+    // 右馬達那一路：板子上緣 (350,318) → (350,300) → (520,300) → 右馬達頂 (520,314)，總長 202
+    const sB = (t * 3) % 202;
+    const pB = sB < 18 ? [350, 318 - sB] : sB < 188 ? [350 + (sB - 18), 300] : [520, 300 + (sB - 188)];
     ctx.fillStyle = '#fbbf24';
     ctx.beginPath();
     ctx.arc(xTrig, 231, 5, 0, Math.PI * 2);
@@ -273,6 +279,9 @@ function draw() {
     ctx.fill();
     ctx.beginPath();
     ctx.arc(x2, 340, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(pB[0], pB[1], 6, 0, Math.PI * 2);
     ctx.fill();
   } else if (active) {
     const x = 270 + ((t * 4) % 300);
