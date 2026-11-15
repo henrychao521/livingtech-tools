@@ -94,6 +94,12 @@ class TrussSolver {
     const Fr = freeDOFs.map(r => F[r]);
 
     // 4. Gauss 消去法求解 Kr * dr = Fr
+    // 奇異判定用相對門檻（2026-11-15 三輪檢查）：剛度矩陣元素約 1e8（EA/L），不穩定結構（機構）
+    // 消去後只剩浮點誤差（約 1e-8）的主元，原本的絕對門檻 1e-14 擋不下，四連桿機構會被判成「安全」。
+    // 改成跟矩陣本身的大小比：主元 < 1e-9 × 最大對角元素就視為奇異。
+    let maxDiag = 0;
+    for (let k = 0; k < nr; k++) maxDiag = Math.max(maxDiag, Math.abs(Kr[k][k]));
+    const pivotTol = 1e-9 * Math.max(maxDiag, 1e-300);
     const aug = Kr.map((row, i) => [...row, Fr[i]]);
     for (let col = 0; col < nr; col++) {
       // 主元素選取（部分主元）
@@ -103,7 +109,7 @@ class TrussSolver {
       }
       [aug[col], aug[maxRow]] = [aug[maxRow], aug[col]];
       const pivot = aug[col][col];
-      if (Math.abs(pivot) < 1e-14) {
+      if (!(Math.abs(pivot) >= pivotTol)) {   // 也擋下 NaN
         return { ok: false, error: '剛度矩陣奇異（結構不穩定或缺少支承）' };
       }
       for (let row = col + 1; row < nr; row++) {

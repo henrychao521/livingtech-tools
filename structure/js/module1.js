@@ -20,7 +20,7 @@ const HOTSPOTS = {
   'bot-chord': {
     name: '下弦桿（Bottom Chord）',
     role: 'TENSION MEMBER',
-    desc: '桁架橋最下方的水平桿件，垂直荷重讓它<strong>受拉</strong>伸長。鋼和繩索最擅長受拉，木材和混凝土則不擅長承受張力。',
+    desc: '桁架橋最下方的水平桿件，垂直荷重讓它<strong>受拉</strong>伸長。鋼和繩索最擅長受拉；混凝土、磚石則不擅長承受張力（木材順著纖維方向其實能受拉，木桁架的下弦就是受拉桿）。',
     formula: gradeText({ '7': '', '8': 'F > 0 代表張力（正號表示受拉；實際大小要看荷重、跨度與桁高）', '9': 'σ = F/A ≤ σ_allow' }),
     color: '#dc2626', tag: '受拉',
     fact: '下弦桿受張力，不會挫曲。但受拉桿件也要注意銷孔、螺栓孔的應力集中——銀橋（Silver Bridge）就是懸吊鏈眼桿的銷孔處裂開而倒塌。'
@@ -29,7 +29,7 @@ const HOTSPOTS = {
     name: '斜桿（Diagonal）',
     role: 'DIAGONAL MEMBER',
     desc: '連接上下弦桿的傾斜桿件。受張力還是壓力，取決於桁架型態：Pratt 桁架的斜桿<strong>受拉</strong>（更輕量），Howe 桁架的斜桿<strong>受壓</strong>。',
-    formula: gradeText({ '7': '', '8': '力向量分解：Fdiag = P / sin(θ)', '9': '節點法：ΣFx=0，ΣFy=0' }),
+    formula: gradeText({ '7': '', '8': '力向量分解：Fdiag = V / sin(θ)，V＝這支斜桿要傳的垂直力（本圖熱點 3 這支 V＝0.5P、最外側斜桿 V＝1.5P）', '9': '節點法：ΣFx=0，ΣFy=0' }),
     color: '#7c3aed', tag: '張或壓',
     fact: 'Pratt 桁架讓斜桿受張力（可以用更細的桿）、豎桿受壓，1844 年取得專利後，成為鐵路橋的標準設計。'
   },

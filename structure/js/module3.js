@@ -277,6 +277,7 @@ function guidedSolve() {
     <div class="fem-stat"><span class="label">最小安全係數</span><span class="value" style="color:${sfColor}">${isFinite(minSF) ? minSF.toFixed(2) : '∞'} ${sfLabel}</span></div>
     <div class="fem-stat"><span class="label">估計重量</span><span class="value">${(totalWeight).toFixed(0)} kg</span></div>
     <div class="fem-stat"><span class="label">材料</span><span class="value">${mat.name}</span></div>
+    <div style="font-size:12px;line-height:1.6;color:var(--text-muted);margin-top:8px">※ 本模擬只檢查材料強度，沒有算挫曲；細長的受壓桿實際上會更早失效（突然側彎）。</div>
   `;
 
   // 年級說明
@@ -840,6 +841,8 @@ function updateAdvStats() {
   } else {
     verdict = `<div class="feedback success">✅ SF=${minSF.toFixed(2)} ≥ 2.0，結構安全！重量 ${totalWeight.toFixed(0)}kg</div>`;
   }
+  // 2026-11-15 三輪檢查：SF 只算材料強度，沒有算受壓桿挫曲，要在畫面上講明
+  verdict += `<div style="font-size:12px;line-height:1.6;color:var(--text-muted);margin-top:8px">※ 本模擬只檢查材料強度，沒有算挫曲；細長的受壓桿實際上會更早失效（突然側彎）。</div>`;
   document.getElementById('adv-verdict').innerHTML = verdict;
   redrawAdv();
 }
