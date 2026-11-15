@@ -323,7 +323,9 @@ function shuffle(a) {
       <rect x="20" y="20" width="560" height="280" rx="8" fill="url(#pcbG)" stroke="#14532d" stroke-width="2"/>
       <!-- 銅線軌跡 -->
       <g stroke="#fbbf24" stroke-width="2.5" fill="none" opacity=".75">
-        <path d="M 100 100 L 300 100 L 300 200 L 500 200"/>
+        <!-- 2026-11 修正：原本這條一路接到 (500,200)，讓連錫的兩個焊點本來就同一網路；改成在 IC1 上下兩隻腳斷開 -->
+        <path d="M 100 100 L 300 100 L 300 135"/>
+        <path d="M 300 165 L 300 200 L 400 200"/>
         <path d="M 100 200 L 200 200 L 200 100"/>
         <path d="M 400 100 L 400 200"/>
         <path d="M 500 100 L 500 200"/>

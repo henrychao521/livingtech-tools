@@ -134,6 +134,7 @@ function update() {
 
   const sv = document.getElementById('scVerdict');
   if (r.far < .001 && r.frr < .05) { sv.className = 'verdict good'; sv.textContent = '✅ 平衡不錯：幾乎不放錯人，本人也很少被擋。'; }
+  else if (r.far >= .01 && r.frr >= .15) { sv.className = 'verdict bad'; sv.textContent = `❌ 兩邊都太高：每天約有 ${accepts.toFixed(1)} 次外人被誤放、${rejects.toFixed(0)} 人次被擋在門外——這個特徵兩群分數重疊太多，單靠調門檻很難兩全。`; }
   else if (r.far >= .01) { sv.className = 'verdict bad'; sv.textContent = `❌ 門檻太寬鬆：每天約有 ${accepts.toFixed(1)} 次外人被誤放，門禁形同虛設。`; }
   else if (r.frr >= .15) { sv.className = 'verdict bad'; sv.textContent = `❌ 門檻太嚴格：每天約 ${rejects.toFixed(0)} 人次被擋在門外，會塞爆校門口。`; }
   else { sv.className = 'verdict warn'; sv.textContent = '🟡 可用，但仍有一邊的代價偏高——想想你的場域比較怕哪一種錯。'; }

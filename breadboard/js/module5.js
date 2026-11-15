@@ -113,9 +113,9 @@ function renderErrorSVG(id) {
 
     'wrong-row': `<svg viewBox="0 0 200 140" style="width:90%">
       ${bbBase(false, 'bbg-wr')}
-      <!-- 凸顯同一直行的金屬條（紅色虛線，a–e 五孔垂直相連）-->
-      <rect x="76" y="66" width="8" height="32" rx="2" fill="rgba(220,38,38,.15)" stroke="#dc2626" stroke-width="1" stroke-dasharray="3 2"/>
-      <text x="12" y="136" text-anchor="start" font-size="7" fill="#dc2626" font-weight="700" font-family="Noto Sans TC">同一直行 5 孔 → 金屬條相連</text>
+      <!-- 凸顯同一直行的金屬條（紅色虛線框住這條直行畫出的全部孔；示意圖多畫一孔，實物每組是 a–e 5 孔）-->
+      <rect x="76" y="66" width="8" height="37" rx="2" fill="rgba(220,38,38,.15)" stroke="#dc2626" stroke-width="1" stroke-dasharray="3 2"/>
+      <text x="12" y="136" text-anchor="start" font-size="7" fill="#dc2626" font-weight="700" font-family="Noto Sans TC">同一直行的孔 → 金屬條相連（實物每組 a–e 5 孔）</text>
       <!-- LED 兩腳都插在同一直行（上下兩孔）-->
       <line x1="80" y1="32" x2="80" y2="70" stroke="#9ca3af" stroke-width="1.5"/>
       <polyline points="88,32 88,84 80,88" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
@@ -129,8 +129,8 @@ function renderErrorSVG(id) {
       </g>
       <!-- 對照組：正確接法（兩腳分插兩個不同直行，兩條金屬條互不相通）-->
       <g transform="translate(105,0)">
-        <rect x="16" y="66" width="8" height="32" rx="2" fill="none" stroke="#16a34a" stroke-width="1" stroke-dasharray="3 2" opacity=".7"/>
-        <rect x="31" y="66" width="8" height="32" rx="2" fill="none" stroke="#16a34a" stroke-width="1" stroke-dasharray="3 2" opacity=".7"/>
+        <rect x="16" y="66" width="8" height="37" rx="2" fill="none" stroke="#16a34a" stroke-width="1" stroke-dasharray="3 2" opacity=".7"/>
+        <rect x="31" y="66" width="8" height="37" rx="2" fill="none" stroke="#16a34a" stroke-width="1" stroke-dasharray="3 2" opacity=".7"/>
         <line x1="20" y1="32" x2="20" y2="70" stroke="#9ca3af" stroke-width="1.5"/>
         <line x1="35" y1="32" x2="35" y2="70" stroke="#9ca3af" stroke-width="1.5"/>
         <ellipse cx="27" cy="22" rx="11" ry="10" fill="#22c55e" stroke="#15803d" stroke-width="1"/>
@@ -494,12 +494,13 @@ if ('IntersectionObserver' in window) {
         bands[idx] = COLORS[parseInt(e.target.value)];
         if (typeof SoundFX !== 'undefined') SoundFX.click();
         const wasMatch = isMatch;
-        render();
+        // 先更新已通過題數再重畫，答對當下就顯示正確的「已通過 N」
         const nowMatch = calcValue() === CHALLENGES[currentChallenge].target;
         if (!wasMatch && nowMatch) {
           successCount = Math.max(successCount, currentChallenge + 1);
-          if (typeof SoundFX !== 'undefined') SoundFX.win();
         }
+        render();
+        if (!wasMatch && nowMatch && typeof SoundFX !== 'undefined') SoundFX.win();
       });
     });
 

@@ -134,7 +134,7 @@ function render(r) {
 
   // 辨識框
   const ok = r.top === state.obj;
-  const color = !ok ? '#ef4444' : (r.trueScore >= .7 ? '#22c55e' : '#eab308');
+  const color = !ok ? '#ef4444' : (r.trueScore >= .8 ? '#22c55e' : '#eab308');
   ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.setLineDash([12, 7]);
   ctx.strokeRect(W / 2 - 130, H / 2 - 130, 260, 250); ctx.setLineDash([]);
   ctx.fillStyle = color; ctx.fillRect(W / 2 - 130, H / 2 - 152, 168, 22);

@@ -49,10 +49,11 @@ function compute() {
                      * (0.4 + a.motion * 0.6);
 
   let err = Math.max(0.4, motionTerm + staticTerm);
-  const errPct = err / a.hr * 100;
   // 誤差方向：動作假影常讓 PPG 低估或鎖到步頻，這裡以低估呈現
   // 讀值＝真實 − 誤差，三張數據卡相減一致，挑戰判定也用同一個誤差值
   const errR = Math.round(err);
+  // 百分比用畫面上顯示的整數誤差算，避免出現「誤差 0 bpm（0.6%）」
+  const errPct = errR / a.hr * 100;
   const reading = a.hr - errR;
   return { truth: a.hr, reading, err: errR, errPct, act: a };
 }

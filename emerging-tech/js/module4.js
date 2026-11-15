@@ -1,6 +1,6 @@
 // 新興科技 模組 4：物聯網 × 綠建築 24 小時能源模擬
 // 模型為教學用簡化版：以典型上學日的室外溫度、日照、人員在室曲線，
-// 比較「全時開啟」基準與「感測器驅動控制」的耗電差異，並計算舒適度違規時數。
+// 比較「上課時段（8–17 時）全開」基準與「感測器驅動控制」的耗電差異，並計算舒適度違規時數。
 
 const PK = 'et_progress_v1';
 function loadP() { try { return JSON.parse(localStorage.getItem(PK)) || {}; } catch { return {}; } }
@@ -127,10 +127,10 @@ function render(sim, base) {
 
   // 圖例
   ctx.font = '700 11px Inter, sans-serif';
-  ctx.fillStyle = '#475569'; ctx.fillText('■ 基準全開', pad.l, 20);
-  ctx.fillStyle = '#10b981'; ctx.fillText('■ 你的策略', pad.l + 84, 20);
-  ctx.fillStyle = 'rgba(6,182,212,.55)'; ctx.fillText('■ 有人時段', pad.l + 172, 20);
-  ctx.fillStyle = '#ef4444'; ctx.fillText('● 舒適違規', pad.l + 258, 20);
+  ctx.fillStyle = '#475569'; ctx.fillText('■ 基準（上課時段全開）', pad.l, 20);
+  ctx.fillStyle = '#10b981'; ctx.fillText('■ 你的策略', pad.l + 136, 20);
+  ctx.fillStyle = 'rgba(6,182,212,.55)'; ctx.fillText('■ 有人時段', pad.l + 224, 20);
+  ctx.fillStyle = '#ef4444'; ctx.fillText('● 舒適違規', pad.l + 310, 20);
 }
 
 // ---------- 更新 ----------
@@ -154,7 +154,7 @@ function update() {
   else if (sim.discomfort > 0) { v.className = 'verdict bad'; v.textContent = `❌ 既沒省多少，又造成 ${sim.discomfort} 小時不適，策略要重想。`; }
   else if (savePct >= 30) { v.className = 'verdict good'; v.textContent = `✅ 很好！省下 ${savePct.toFixed(1)}% 且完全沒有影響舒適度。`; }
   else if (savePct > 0) { v.className = 'verdict warn'; v.textContent = `🟡 有省到 ${savePct.toFixed(1)}%，但還有空間——試試再加一個策略。`; }
-  else { v.className = 'verdict bad'; v.textContent = '❌ 目前和「全時開啟」一樣耗電：先裝感測器，再啟用策略。'; }
+  else { v.className = 'verdict bad'; v.textContent = '❌ 目前和「上課時段全開」一樣耗電：先裝感測器，再啟用策略。'; }
 
   // 成本
   let cost = 0; state.sensors.forEach(id => cost += SENSORS.find(s => s.id === id).cost);
