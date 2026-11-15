@@ -234,6 +234,7 @@ if (typeof SequencePuzzle === 'function') {
   let keyPos   = { x: 378, y: 182 }; // key current position
   let keyTrail = [];    // trail dots
   let spindleAngle = 0; // spindle rotation (correct)
+  let spinFrames = 0;   // 鑰匙歸位後主軸轉動的幀數（轉約 2 秒後停止重繪）
   let flashAlpha   = 0; // red flash (wrong)
   let animId = null;
 
@@ -285,8 +286,8 @@ if (typeof SequencePuzzle === 'function') {
     ctx.closePath();
     ctx.fill();
 
-    // ── Spindle rotation indicator (correct anim) ──
-    if (stage === 'correct_anim' || stage === 'done_correct') {
+    // ── Spindle rotation indicator：鑰匙放回工具盒（done_correct）之後才開機轉動，鑰匙移動途中主軸不轉 ──
+    if (stage === 'done_correct') {
       ctx.save();
       ctx.translate(W - 110, 138);
       ctx.rotate(spindleAngle);
@@ -430,13 +431,14 @@ if (typeof SequencePuzzle === 'function') {
         if (typeof showToast === 'function') showToast('🗝️ 夾頭鑰匙處置正確！', 'good');
         document.getElementById('ck-start').style.display = 'inline-block';
         document.getElementById('ck-label').textContent = '再試一次？';
-        cancelAnimationFrame(animId);
-        draw();
-        return;
+        spinFrames = 0;   // 接著由下面的 done_correct 分支讓主軸轉一陣子
+      } else {
+        keyPos.x += dx / dist * 4;
+        keyPos.y += dy / dist * 4;
       }
-      keyPos.x += dx / dist * 4;
-      keyPos.y += dy / dist * 4;
+    } else if (stage === 'done_correct') {
       spindleAngle += 0.12;
+      if (++spinFrames > 120) { cancelAnimationFrame(animId); draw(); return; }
     }
     draw();
     animId = requestAnimationFrame(tick);
@@ -444,6 +446,7 @@ if (typeof SequencePuzzle === 'function') {
 
   // ─── Buttons ────────────────────────────
   document.getElementById('ck-start')?.addEventListener('click', () => {
+    cancelAnimationFrame(animId);
     stage = 'decision';
     keyPos = { ...KEY_HOME };
     keyAngle = -Math.PI / 2; keyTrail = []; flashAlpha = 0; spindleAngle = 0;
@@ -493,7 +496,7 @@ if (typeof SequencePuzzle === 'function') {
     },
     {
       q: '木板厚度 20mm，需要鑽一個 12mm 深的<strong>盲孔</strong>（鉸鏈座，不鑽穿），深度應設在？',
-      correct: 12, range: [11, 13],
+      correct: 12, range: [12, 12],   // 盲孔照目標深度設，解說寫「直接設 12mm」，只有 12 算對
       explain: '盲孔的深度就是想要的孔深——不加餘量，否則會鑽穿。12mm 盲孔就直接設 12mm。Forstner 平底鑽加上精確的限位環是這類加工的標準做法。',
       hint: '盲孔 = 目標深度（不加餘量，否則鑽穿）',
     },

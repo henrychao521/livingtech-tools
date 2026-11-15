@@ -205,12 +205,17 @@ function renderAnim(type) {
       <!-- 列印中（含動畫）-->
       <rect x="40" y="160" width="320" height="20" fill="#7f1d1d"/>
       <rect x="40" y="158" width="320" height="4" fill="#dc2626"/>
-      <!-- 物件（逐漸增高）-->
+      <!-- 物件（逐漸增高；2026-11-15：只往上長，6 秒後重新開始一件，不再縮回去）-->
       <rect x="150" y="120" width="100" height="40" fill="#a78bfa" stroke="#5b21b6">
-        <animate attributeName="y" values="155;120;155" dur="6s" repeatCount="indefinite"/>
-        <animate attributeName="height" values="3;40;3" dur="6s" repeatCount="indefinite"/>
+        <animate attributeName="y" values="155;120" dur="6s" repeatCount="indefinite"/>
+        <animate attributeName="height" values="3;40" dur="6s" repeatCount="indefinite"/>
       </rect>
-      <g stroke="#5b21b6" stroke-width=".4" opacity=".5">
+      <!-- 層紋只畫在已經印出來的物件範圍內（裁切範圍跟著物件長高）-->
+      <defs><clipPath id="p3d-print-clip"><rect x="150" y="120" width="100" height="40">
+        <animate attributeName="y" values="155;120" dur="6s" repeatCount="indefinite"/>
+        <animate attributeName="height" values="3;40" dur="6s" repeatCount="indefinite"/>
+      </rect></clipPath></defs>
+      <g stroke="#5b21b6" stroke-width=".4" opacity=".5" clip-path="url(#p3d-print-clip)">
         <line x1="150" y1="130" x2="250" y2="130"/>
         <line x1="150" y1="140" x2="250" y2="140"/>
         <line x1="150" y1="150" x2="250" y2="150"/>
@@ -220,11 +225,11 @@ function renderAnim(type) {
         <!-- 2026-11-15：噴嘴尖端跟著物件頂面升高（155→120），左右移動限制在物件寬度內（150～250）；原本懸空 21～26px、超出物件兩側 -->
         <rect x="190" y="101" width="40" height="40" rx="3" fill="#1e293b">
           <animateTransform attributeName="transform" type="translate" values="0,0; -40,0; 40,0; 0,0" dur="4s" repeatCount="indefinite"/>
-          <animate attributeName="y" values="101;66;101" dur="6s" repeatCount="indefinite"/>
+          <animate attributeName="y" values="101;66" dur="6s" repeatCount="indefinite"/>
         </rect>
         <polygon points="200,141 220,141 210,155" fill="#fbbf24">
           <animateTransform attributeName="transform" type="translate" values="0,0; -40,0; 40,0; 0,0" dur="4s" repeatCount="indefinite"/>
-          <animate attributeName="points" values="200,141 220,141 210,155;200,106 220,106 210,120;200,141 220,141 210,155" dur="6s" repeatCount="indefinite"/>
+          <animate attributeName="points" values="200,141 220,141 210,155;200,106 220,106 210,120" dur="6s" repeatCount="indefinite"/>
         </polygon>
       </g>
       <!-- 進度文字 -->
@@ -381,7 +386,8 @@ window.selectStep = selectStep; window.markDone = markDone;
     ctx.fillRect(0, 0, 220, 180);
 
     // Draw layers (cross-section of a simple rectangular object)
-    const objW = 140, objH = 120, objX = 40, objY = 38;   // 底邊留空給「截面示意圖」標籤，避免文字疊在底層上
+    // 底邊留空給「截面示意圖」標籤，避免文字疊在底層上；objH=126 是 7、14、21 的公倍數，三種層高都剛好疊滿（18／9／6 層，總高相同）
+    const objW = 140, objH = 126, objX = 40, objY = 32;
     const layerPx = Math.round(parseFloat(lh.mm) * 70);   // 2026-10 審查：層高與畫面高度成正比（0.10→7、0.20→14、0.30→21 px）
     const numLayers = Math.floor(objH / layerPx);
 
@@ -435,7 +441,7 @@ window.selectStep = selectStep; window.markDone = markDone;
 
     // Top and bottom solid layers
     ctx.fillStyle = '#c4b5fd';
-    ctx.fillRect(objX, objY, objW, layerPx - 1);
+    ctx.fillRect(objX, objY + objH - numLayers * layerPx, objW, layerPx - 1);   // 頂層貼著層堆最上面那一層
     ctx.fillRect(objX, objY + objH - layerPx, objW, layerPx - 1);
 
     // Labels

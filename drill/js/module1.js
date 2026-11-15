@@ -369,7 +369,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
   });
 
   /* ② 速度扳機 */
-  let rpm = 0, speedTimer = null, chkAng = 0;
+  let rpm = 0, speedTimer = null, decelTimer = null, chkAng = 0;
   function updateSpeed() {
     const r = rpm / 2000;
     const needle = document.getElementById('speed-needle');
@@ -384,14 +384,17 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
   }
   sec.querySelector('#speed-press')?.addEventListener('click', () => {
     if (speedTimer) return;
-    speedTimer = setInterval(() => { rpm = Math.min(2000, rpm + 120); updateSpeed(); if (rpm >= 2000) clearInterval(speedTimer); }, 50);
+    clearInterval(decelTimer); decelTimer = null;   // 減速途中再按住：從目前轉速往上加，不和減速計時器互相抵消
+    // 到 2000 RPM 封頂後仍每 50ms 更新，夾頭維持全速轉動（直到按「放開扳機」）
+    speedTimer = setInterval(() => { rpm = Math.min(2000, rpm + 120); updateSpeed(); }, 50);
     const n = document.getElementById('speed-note');
     if (n) n.textContent = '扳機扣得越深，轉速越高；到底全速 2000 RPM。';
     if (typeof SoundFX !== 'undefined') SoundFX.pop();
   });
   sec.querySelector('#speed-release')?.addEventListener('click', () => {
     clearInterval(speedTimer); speedTimer = null;
-    const d = setInterval(() => { rpm = Math.max(0, rpm - 160); updateSpeed(); if (rpm <= 0) clearInterval(d); }, 40);
+    clearInterval(decelTimer);   // 連點「放開」不疊加多個減速計時器
+    decelTimer = setInterval(() => { rpm = Math.max(0, rpm - 160); updateSpeed(); if (rpm <= 0) { clearInterval(decelTimer); decelTimer = null; } }, 40);
     const n = document.getElementById('speed-note');
     if (n) n.textContent = '放開扳機後馬達立即減速停轉（無段變速優勢：隨時精準控制）。';
     if (typeof SoundFX !== 'undefined') SoundFX.pop();

@@ -398,7 +398,8 @@ if (typeof SequencePuzzle === 'function') {
   }
 
   let stage = 'idle'; // idle | normal | jamming | wrong | correct
-  let drillY = 68;    // tip Y position (descends toward wood)
+  let drillY = 68;    // 機身（夾頭）基準 Y；鑽頭長 60、尖端在 drillY + 78
+  let lastT = 0;      // 上一幀時間（ms），進刀用時間差計算，不受螢幕更新率影響
   let rotAngle = 0;   // bit rotation
   let kickAngle = 0;  // drill body kickback angle
   let vibX = 0;       // wood vibration offset
@@ -407,6 +408,9 @@ if (typeof SequencePuzzle === 'function') {
 
   const WOOD_Y = 190, WOOD_H = 72;
   const DRILL_CX = W / 2, DRILL_TOP = 40;
+  const BIT_LEN = 60, TIP_OFF = 18 + BIT_LEN;   // 尖端 = drillY + 78
+  const DRILL_Y_MAX = WOOD_Y - 38;               // 尖端最深 40px；夾頭底（drillY+18）仍在木面上方
+  const FEED_PX_PER_S = 30;                      // 約 2.8 秒（卡鑽時間點）走到最深
 
   function spawnChip() {
     chips.push({
@@ -443,8 +447,9 @@ if (typeof SequencePuzzle === 'function') {
     ctx.restore();
 
     /* drill hole (when bit is in wood) */
-    if (stage !== 'idle' && drillY > WOOD_Y - 20) {
-      const hDepth = Math.min(drillY - WOOD_Y + 20, WOOD_H - 4);
+    const tipY = drillY + TIP_OFF;
+    if (stage !== 'idle' && tipY > WOOD_Y) {
+      const hDepth = Math.min(tipY - WOOD_Y, WOOD_H - 4);
       ctx.fillStyle = '#5c3407';
       rr(DRILL_CX - 5, WOOD_Y, 10, hDepth, 2); ctx.fill();
       ctx.fillStyle = '#000';
@@ -483,7 +488,7 @@ if (typeof SequencePuzzle === 'function') {
 
     /* bit */
     ctx.fillStyle = '#4b5563';
-    rr(-3, 18, 6, Math.max(0, Math.min(WOOD_Y - drillY + 20, 60)), 1); ctx.fill();
+    rr(-3, 18, 6, BIT_LEN, 1); ctx.fill();
 
     /* rotation indicator (cross) */
     if (stage === 'normal') {
@@ -523,9 +528,12 @@ if (typeof SequencePuzzle === 'function') {
 
   function tick() {
     if (stage === 'normal') {
+      const now = performance.now();
+      const dt = lastT ? Math.min((now - lastT) / 1000, 0.05) : 0;
+      lastT = now;
       rotAngle += 0.35;
-      if (drillY < WOOD_Y + 20) drillY += 0.6;
-      if (Math.random() < 0.28 && drillY > WOOD_Y - 5) spawnChip();
+      drillY = Math.min(DRILL_Y_MAX, drillY + FEED_PX_PER_S * dt);
+      if (Math.random() < 0.28 && drillY + TIP_OFF > WOOD_Y) spawnChip();
     }
     if (stage === 'jamming') {
       vibX = (Math.random() - .5) * 5;
@@ -550,7 +558,7 @@ if (typeof SequencePuzzle === 'function') {
   document.getElementById('kb-start')?.addEventListener('click', () => {
     document.getElementById('kb-result').innerHTML = '';
     document.getElementById('kb-start-wrap').style.display = 'none';
-    stage = 'normal'; drillY = 68; rotAngle = 0; kickAngle = 0; chips = [];
+    stage = 'normal'; drillY = 68; lastT = 0; rotAngle = 0; kickAngle = 0; chips = [];
     document.getElementById('kb-label').textContent = '🔩 STAGE 1 — 正常鑽孔中…';
     if (animId) cancelAnimationFrame(animId);
     tick();

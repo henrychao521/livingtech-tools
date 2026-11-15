@@ -94,7 +94,7 @@ quizDiv.querySelectorAll('.e-opt').forEach(btn => {
     if (answered === SHUFFLED_QUESTIONS.length) {
       const result = document.getElementById('err-result');
       const passed = correct >= 6;
-      const pct = Math.round(correct / SHUFFLED_QUESTIONS.length * 100);
+      const pct = Math.round(correct / SHUFFLED_QUESTIONS.length * 1000) / 10;  // 每題 12.5 分，保留一位小數
       result.style.cssText = 'margin-top:14px;padding:16px;border-radius:10px;font-weight:600;text-align:center;font-size:15px';
       result.style.background = passed ? '#dcfce7' : '#fef3c7';
       result.style.color = passed ? '#14532d' : '#78350f';

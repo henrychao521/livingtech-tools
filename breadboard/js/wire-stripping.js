@@ -49,7 +49,7 @@
       insColor: '#16A34A',
       insColor2: '#14532d',
       coreR: 7,
-      insR: 13,
+      insR: 15,   // 七股外緣 3×(sR×1.1)+sR≈13.1，外皮半徑要大於它才包得住
       strands: 7,
       lenWindow: [6, 9],   // 麵包板用途：與課文「麵包板 6–9mm」一致
       stripperHole: 22,
@@ -148,11 +148,13 @@
       html += `<rect x="${wireStartX}" y="${cy - lvl.coreR}" width="${wireEndX - wireStartX}" height="2" fill="#fff" opacity=".3"/>`;
     } else {
       const sR = lvl.coreR / 2.3;
+      // 七股包在 #ws-core 裡，斷芯位移與成功發光動畫才作用得到
+      html += `<g id="ws-core">`;
       for (let i = 0; i < lvl.strands; i++) {
-        const offset = (i - (lvl.strands - 1) / 2) * (sR * 1.3);
+        const offset = (i - (lvl.strands - 1) / 2) * (sR * 1.1);
         html += `<rect x="${wireStartX}" y="${cy + offset - sR}" width="${wireEndX - wireStartX}" height="${sR * 2}" rx="${sR}" fill="url(#ws-core-${currentLevel})" opacity=".95"/>`;
       }
-      html += `<g id="ws-core"></g>`;
+      html += `</g>`;
     }
 
     // 外皮（從切口往右）

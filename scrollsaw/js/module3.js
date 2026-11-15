@@ -84,6 +84,12 @@ STEPS.forEach((s, i) => {
   item.addEventListener('click', () => selectStep(i));
   stepListEl.appendChild(item);
 });
+// 重新進頁時同步進度文字與下一關按鈕（原本只在 markDone() 裡更新，看完 9 步再回來仍顯示 0 / 9、按鈕鎖住）
+stepProgressEl.textContent = `已學習 ${seenSteps.size} / ${STEPS.length} 步`;
+if (seenSteps.size === STEPS.length) {
+  document.getElementById('next-btn').style.opacity = 1;
+  document.getElementById('next-btn').style.pointerEvents = 'auto';
+}
 
 function selectStep(i) {
   currentStep = i;
@@ -466,6 +472,8 @@ if (typeof Interactions !== 'undefined') {
     // 2026-10 審查：「內挖切割」是另一套子流程（鑽孔、穿鋸條要在切割前），不屬於一般外輪廓切割的線性順序，排序題不放
     items: STEPS.filter(s => !s.title.startsWith('內挖')).map(s => s.title),
     title: '把一般外輪廓切割的步驟排回正確順序（內挖切割另有流程，不在這題）',
+    // 2026-11-15：「調整速度」（第 2 步）和「調整壓料桿」（第 3 步）都是開機前的設定、互不依賴，兩種先後都算對
+    after: { 3: [1], 4: [2, 3] },
     onComplete: () => {
       try {
         const k = 'scrollsaw_progress_v1';

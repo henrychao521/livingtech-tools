@@ -21,7 +21,7 @@ const STEPS = [
   {
     title: '開草圖（Sketch）',
     icon: '✏️',
-    desc: '點工具列 Sketch 按鈕 → 選好平面 → 進入草圖編輯模式；畫面不會自動轉正，按 N 鍵（View normal to）把平面轉正對著你。',
+    desc: '步驟 3 已選好平面時，點工具列 Sketch 按鈕就直接進入那個平面的草圖編輯模式（也可以先按 Sketch 再點平面，兩種順序都可以）；畫面不會自動轉正，按 N 鍵（View normal to）把平面轉正對著你。',
     tip: '畫面右上會顯示橘色「Sketch」字樣，表示在草圖模式。',
   },
   {
@@ -122,6 +122,8 @@ if (typeof Interactions !== 'undefined') {
     container: '#seq-puzzle',
     items: STEPS.map(s => s.title),
     title: '把打亂的 8 步驟排回正確順序',
+    // 2026-11-15：Onshape 先選平面再按 Sketch、先按 Sketch 再選平面都可以，「選擇基準平面」「開草圖」兩種先後都算對
+    after: { 2: [1], 3: [1], 4: [2, 3] },
     onComplete: () => {
       progress.module3_puzzle = true;
       localStorage.setItem(OS_PROGRESS_KEY, JSON.stringify(progress));

@@ -1,11 +1,11 @@
 // 麵包板平台 模組 3：接線步驟教學
 const STEPS = [
-  { title: '檢查麵包板', anim: 'check', desc: '把麵包板平放，確認沒有金屬屑、孔洞沒被堵塞。確認上下電源軌的標示（紅+ 黑−）。', tip: '新麵包板有時內部金屬條會比較緊，第一次插要用點力但不要彎元件腳。', warn: null },
-  { title: '插入電池盒線', anim: 'battery', desc: '電池盒紅線（+）插上電源軌的紅 + 軌；黑線（−）插下電源軌的黑 − 軌。或都插上半也可以，但要記住自己的習慣。', tip: '養成「紅+黑−」習慣，整個學期都這樣，未來除錯快很多。', warn: '此時不要裝電池！等所有元件接好再裝電池。' },
+  { title: '檢查麵包板', anim: 'check', desc: '把麵包板平放，確認沒有金屬屑、孔洞沒被堵塞。確認上下電源軌的標示（紅線＝+、藍線＝−；有些麵包板的 − 軌是黑線）。', tip: '新麵包板有時內部金屬條會比較緊，第一次插要用點力但不要彎元件腳。', warn: null },
+  { title: '插入電池盒線', anim: 'battery', desc: '電池盒紅線（+）插上電源軌的紅 + 軌；黑線（−）插下電源軌標 − 的軌（多半是藍線）。或都插上半也可以，但要記住自己的習慣。', tip: '養成「紅+黑−」習慣，整個學期都這樣，未來除錯快很多。', warn: '此時不要裝電池！等所有元件接好再裝電池。' },
   { title: '電源軌跨接（選用）', anim: 'rail-bridge', desc: '有些大塊麵包板（常見 830 點）的電源軌中央有斷點（看紅藍線有沒有在中間中斷，不確定就用三用電表量）。如果你的電路用到全長，需要用跳線把斷點兩側連起來。小塊麵包板（400 點）通常不用。', tip: '電源軌左右兩段內部其實是分開的金屬條，沒跨接的話只有半邊有電。', warn: null },
   { title: '插入電阻', anim: 'resistor', desc: '把 220Ω 電阻（紅紅棕）跨接：一腳插上電源軌的紅 + 軌，另一腳插中間區的某一直行（例如 e10）。電阻沒方向性，不用管正反。', tip: '電阻腳太長就先用斜口鉗剪短，但留至少 5mm 才好插。', warn: null },
   { title: '插入 LED', anim: 'led', desc: '把 LED 長腳（陽極）跟電阻另一端接同一直行（例如電阻在 e10，LED 長腳就接 a10 / b10 / c10 / d10 / e10 任一個——同直行內金屬條相連）。短腳（陰極）插另一直行（例如 e13）。', tip: '不確定哪腳長就拿到光下看：LED 內部有兩塊金屬，較大的那塊是負極（陰極）、較小的尖頭是正極（陽極）。', warn: '插反的話 LED 不導通、不會亮；規格書的逆向耐壓通常只有 5V，長時間或高電壓反接可能損壞，所以發現不亮先斷電再檢查方向、翻面重插。' },
-  { title: '把 LED 負極接到地', anim: 'gnd', desc: '用一條跳線：一端插 LED 短腳所在的直行（e13），另一端插下電源軌的黑 − 軌。這樣電流路徑就完整：電池+ → 電阻 → LED → 地。', tip: '使用黑色跳線會讓電路圖更直覺。', warn: null },
+  { title: '把 LED 負極接到地', anim: 'gnd', desc: '用一條跳線：一端插 LED 短腳所在的直行（e13），另一端插下電源軌標 − 的軌（藍線那一條）。這樣電流路徑就完整：電池+ → 電阻 → LED → 地。', tip: '使用黑色跳線會讓電路圖更直覺。', warn: null },
   { title: '裝入電池', anim: 'install-battery', desc: '所有跳線檢查完畢，最後一步才裝入電池。LED 應該立刻亮起。', tip: '裝電池的瞬間如果聞到焦味、看到冒煙，立刻拿掉電池！', warn: '電池負極（平底端）對齊電池盒的彈簧側，正極（凸出端）對齊平片接點；依電池盒內的 + − 標示裝入。' },
   { title: '收電路 / 拆解', anim: 'cleanup', desc: '結束實驗時：先拿掉電池 → 拔下所有跳線（有條理地一條一條） → 拔元件 → 把元件分類收好。', tip: '元件按種類收（電阻一袋、LED 一袋）。下次找元件不會浪費時間。', warn: null },
 ];
@@ -80,9 +80,9 @@ function markDone(i) {
 function renderAnim(type) {
   const baseRect = `<rect x="20" y="40" width="360" height="160" rx="8" fill="#fefce8" stroke="#a89770" stroke-width="2"/>
     <line x1="35" y1="55" x2="365" y2="55" stroke="#dc2626" stroke-width="1.5"/>
-    <line x1="35" y1="68" x2="365" y2="68" stroke="#1a1a1a" stroke-width="1"/>
+    <line x1="35" y1="68" x2="365" y2="68" stroke="#2563eb" stroke-width="1"/>
     <line x1="35" y1="180" x2="365" y2="180" stroke="#dc2626" stroke-width="1.5"/>
-    <line x1="35" y1="192" x2="365" y2="192" stroke="#1a1a1a" stroke-width="1"/>`;
+    <line x1="35" y1="192" x2="365" y2="192" stroke="#2563eb" stroke-width="1"/>`;   // − 軌標示線：市售麵包板多為藍線
   const anims = {
     check: `<svg viewBox="0 0 400 240" style="width:90%">${baseRect}<text x="200" y="125" text-anchor="middle" font-size="40">👀</text><text x="200" y="220" text-anchor="middle" font-size="12" fill="#666" font-family="Noto Sans TC,sans-serif">確認電源軌標示與洞洞通暢</text></svg>`,
     battery: `<svg viewBox="0 0 400 240" style="width:90%">${baseRect}<g transform="translate(60,210)"><rect x="-22" y="-12" width="44" height="24" rx="3" fill="#1f2937"/></g><path d="M 80 204 C 110 200 120 90 100 55" stroke="#dc2626" stroke-width="2" fill="none"/><path d="M 80 216 C 120 218 130 205 130 192" stroke="#1a1a1a" stroke-width="2" fill="none"/><circle cx="100" cy="55" r="3" fill="#dc2626"/><circle cx="130" cy="192" r="3" fill="#1a1a1a"/><text x="200" y="225" text-anchor="middle" font-size="12" fill="#666" font-family="Noto Sans TC,sans-serif">紅線→正電源軌・黑線→負電源軌</text></svg>`,
@@ -107,6 +107,9 @@ if (typeof Interactions !== 'undefined') {
     // 2026-11 審查：「電源軌跨接（選用）」和「插入電池盒線」沒有先後依賴，排序題不列這個選用步驟，免得合理的排法被判錯
     items: STEPS.filter(s => !s.title.includes('選用')).map(s => s.title),
     title: '把打亂的步驟排回正確順序（選用的電源軌跨接不列入）',
+    // 2026-11-15：「插入電池盒線」（第 1 步，還沒裝電池）和插電阻、LED、接地線互不依賴，
+    // 只要在「檢查麵包板」之後、「裝入電池」之前都算對（先接元件、最後才接電源線一樣安全）
+    after: { 1: [0], 2: [0], 5: [1, 4] },
     onComplete: () => {
       try {
         const k = 'breadboard_progress_v1';

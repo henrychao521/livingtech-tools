@@ -282,7 +282,8 @@ function update() {
     if (j.status === 'empty' && j.solderAmount > 0) {
       // 焊接中，未完成
       // 太早送錫（j.early）的點不論停留多久，烙鐵一離開就定型成冷焊（原本停不到 0.3 秒就離開會卡在 empty）
-      if ((j.heatTime > 0.3 || j.early) && !state.contactPad) {
+      // 2026-11-15：判斷「離開這個點」用 contactPad !== j；密集焊墊間一幀就從 A 滑到 B 時，A 也要定型
+      if ((j.heatTime > 0.3 || j.early) && state.contactPad !== j) {
         // 烙鐵離開了，定型：太早送錫＝冷焊（加熱不足）；錫量太少＝缺錫
         if (j.early) j.status = 'cold';
         else if (j.solderAmount < 0.3) j.status = 'insufficient';
@@ -307,10 +308,12 @@ function update() {
     // 連錫跨在這個點和下一個點之間：烙鐵放在兩端任一點加熱都能吸（2026-10 審查）
     const nextJ = state.joints[state.joints.indexOf(j) + 1];
     const onIt = state.contactPad === j || (j.defective === 'bridge' && nextJ && state.contactPad === nextJ);
-    if (j.defective && onIt && state.desoldering && state.contactPad.heatTime > 1.0) {
+    // 已經燒焦（burnt）的點吸錫也救不回來，不洗回 empty（2026-11-15）
+    if (j.defective && j.status !== 'burnt' && onIt && state.desoldering && state.contactPad.heatTime > 1.0) {
       j.defective = null;
       j.status = 'empty';
       j.solderAmount = 0;
+      j.early = false;   // 吸錫前太早送錫的旗標一起清掉，重新加熱送錫才不會仍判冷焊（2026-11-15）
       state.desoldering = false;
       if (desolderBtn) desolderBtn.classList.remove('feeding');
       showToast('已吸除不良焊錫，放開「吸錫」後按住送錫重新焊', 'good');
@@ -376,6 +379,8 @@ function draw() {
 
   // 焊墊（接點）
   state.joints.forEach(j => drawPad(j));
+  // SMD 貼片元件放在焊墊上、焊點之前畫：焊錫包住電極外側，不再被不透明的電極蓋住（2026-11-15）
+  if (state.joints[0]?.smd) drawSmdBodies();
   // 焊點最後才畫：連錫會蓋住相鄰焊墊（2026-10 審查：原本下一個焊墊的銅環畫在連錫上面）
   state.joints.forEach(j => drawJoint(j));
 
@@ -409,24 +414,8 @@ function draw() {
     ctx.font = 'bold 11px Inter, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('測試點 TP', j.x, j.y - 75);   // 2026-10 審查：單一焊點的元件不能標 LED（LED 有兩支腳）
-  } else {
-    // SMD：同一直行上下兩個焊墊之間放一顆貼片元件（兩端金屬電極 + 黑色本體），焊墊露出兩端
-    const byX = {};
-    state.joints.forEach(j => { (byX[j.x] = byX[j.x] || []).push(j); });
-    Object.values(byX).forEach(group => {
-      if (group.length < 2) return;
-      const ys = group.map(j => j.y);
-      const top = Math.min(...ys), bot = Math.max(...ys), x = group[0].x;
-      ctx.fillStyle = '#9ca3af';
-      ctx.fillRect(x - 9, top - 2, 18, bot - top + 4);
-      ctx.fillStyle = '#1f2937';
-      ctx.fillRect(x - 9, top + 6, 18, bot - top - 12);
-      ctx.fillStyle = '#e5e7eb';
-      ctx.font = 'bold 8px Inter, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('SMD', x, (top + bot) / 2 + 3);
-    });
   }
+  // SMD 元件本體改在焊點之前畫（drawSmdBodies）
 
   // 粒子（煙、火花）
   state.particles.forEach(p => {
@@ -544,10 +533,30 @@ function drawPad(j) {
 
 }
 
+// SMD：同一直行上下兩個焊墊之間放一顆貼片元件（兩端金屬電極 + 黑色本體），焊墊露出兩端
+// 在 draw() 裡排在焊墊之後、焊點之前畫（2026-11-15：原本畫在焊點上面，把焊點蓋掉大半）
+function drawSmdBodies() {
+  const byX = {};
+  state.joints.forEach(j => { (byX[j.x] = byX[j.x] || []).push(j); });
+  Object.values(byX).forEach(group => {
+    if (group.length < 2) return;
+    const ys = group.map(j => j.y);
+    const top = Math.min(...ys), bot = Math.max(...ys), x = group[0].x;
+    ctx.fillStyle = '#9ca3af';
+    ctx.fillRect(x - 9, top - 2, 18, bot - top + 4);
+    ctx.fillStyle = '#1f2937';
+    ctx.fillRect(x - 9, top + 6, 18, bot - top - 12);
+    ctx.fillStyle = '#e5e7eb';
+    ctx.font = 'bold 8px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('SMD', x, (top + bot) / 2 + 3);
+  });
+}
+
 function drawJoint(j) {
   if (j.solderAmount === 0 && !j.defective && j.status !== 'burnt') return;   // 沒送錫就燒焦也要畫焦痕（2026-11-15）
 
-  const status = j.defective || j.status;
+  const status = j.status === 'burnt' ? 'burnt' : (j.defective || j.status);   // 不良焊點被烤焦也要畫焦痕，和結算一致
   ctx.save();
   switch (status) {
     case 'soldered': // 完美焊點：飽滿錐形 + 高光

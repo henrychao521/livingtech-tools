@@ -244,7 +244,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
       material: '薄金屬板 · 鋁板 · 薄塑膠（多尺寸一次完成）',
       belt: 'P2–P3（720–1100 RPM）', tip: '錐形多階梯切刃',
       desc: '錐形鑽頭，每個台階對應一個孔徑（如 4/6/8/10/12mm）。在薄板上一支鑽頭就能完成多種孔徑，不需換鑽頭。鑽床固定進刀深度讓每個尺寸精確可控。',
-      note: '階梯鑽只適合薄板（≤5mm），厚板上台階會打滑無法精確定位。進刀到目標台階即停，不要繼續往下。',
+      note: '階梯鑽只適合薄板（≤5mm）：每一階的高度只有幾 mm，板子比一階厚時，這一階還沒鑽穿，上面較大的一階就先切進孔口。進刀到目標台階即停，不要繼續往下。',
       svg: `<rect x="10" y="48" width="80" height="4" rx="1" fill="#0ea5e9"/>
         <polygon points="90,42 106,50 90,58" fill="#0369a1"/>
         <polygon points="106,44 118,50 106,56" fill="#0369a1"/>

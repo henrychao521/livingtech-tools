@@ -7,7 +7,7 @@ const STEPS = [
   { title: '工件就位、用靠板支撐', desc: '把工件放上工作面，後方平貼「靠板」（fence）。靠板預設與砂面垂直，可調到 45° 做斜角修整。小工件（< 5cm）用木夾或推板（push block）固定，不可徒手捏。', tip: '盤式砂磨記得：先空轉觀察旋轉方向，工件只能放在「砂盤向下旋轉」那一側（多數逆時針機型為左半邊；依教室機台實際方向為準）。', warn: '小工件徒手捏是擦傷事故主因。', anim: 'fence' },
   { title: '開機 → 等砂帶穩定 → 接觸工件', desc: '1. 按下 ON 按鈕\n2. 等砂帶/砂盤達到穩定轉速（約 3 秒）\n3. 工件「平」貼工作面、後緣抵靠板\n4. 緩慢推向砂帶 / 砂盤接觸點\n5. 接觸瞬間有輕微振動是正常的', tip: '不要在砂帶轉動前就把工件壓上去——靜止砂帶被工件卡住可能燒馬達。', warn: null, anim: 'start' },
   { title: '均勻施力、持續移動', desc: '砂磨核心原則：「持續移動，分散熱量」。\n• 工件以平穩速度橫向移動，覆蓋整個工件面\n• 施力均勻，不要某一點重壓\n• 每磨 3–5 秒抬起檢查\n• 若聞到焦味或工件變熱，立刻離開砂帶散熱', tip: '一直停在同一點 > 2 秒，木材就會焦黑、塑膠會熔融。', warn: '停留不動會燒焦工件、退火金屬、熔毀塑膠。', anim: 'feed' },
-  { title: '離開砂帶 → 停機 → 清潔', desc: '1. 工件先離開砂帶（不要直接關機，慣性可能扯動工件）\n2. 按 OFF，等砂帶完全停止（約 5–10 秒）\n3. 用毛刷或吸塵器清理機台粉塵\n4. 必要時換下砂帶歸位（高粒度的繼續用、磨損的丟棄）\n5. 清地面、關集塵桶', tip: '剛磨完的工件表面可能很燙（特別是金屬），冷卻 30 秒再徒手摸。', warn: '殘留粉塵是下次塵爆的火種。', anim: 'finish' },
+  { title: '離開砂帶 → 停機 → 清潔', desc: '1. 工件先離開砂帶（不要直接關機，慣性可能扯動工件）\n2. 按 OFF，等砂帶完全停止（約 5–10 秒）\n3. 用毛刷或吸塵器清理機台粉塵\n4. 必要時換下砂帶：還堪用的（沒磨鈍、沒裂痕）歸位繼續用，磨損、嚴重塞屑或破損的丟棄\n5. 清地面、關集塵桶', tip: '剛磨完的工件表面可能很燙（特別是金屬），冷卻 30 秒再徒手摸。', warn: '殘留粉塵是下次塵爆的火種。', anim: 'finish' },
 ];
 
 function renderAnim(type) {
@@ -822,14 +822,22 @@ if (typeof SequencePuzzle === 'function') {
         title: '步驟 1 ／ 選擇砂鼓直徑',
         svg: `<svg viewBox="0 0 380 200" style="width:100%;max-width:380px">
           <rect x="40" y="40" width="300" height="130" rx="6" fill="#f1f5f9"/>
-          <ellipse cx="150" cy="105" rx="30" ry="80" fill="#9ca3af" stroke="#6b7280" stroke-width="2"/>
-          <ellipse cx="150" cy="105" rx="22" ry="72" fill="#6b7280"/>
+          <!-- 砂鼓高 80（y 65–145），比工件內弧開口 96（x=215 處弧線內緣 y 57–153）小 -->
+          <ellipse cx="150" cy="105" rx="24" ry="40" fill="#9ca3af" stroke="#6b7280" stroke-width="2"/>
+          <ellipse cx="150" cy="105" rx="17" ry="33" fill="#6b7280"/>
           <path d="M 200 50 Q 260 50 260 105 Q 260 160 200 160" fill="none" stroke="#a16207" stroke-width="12" stroke-linecap="round"/>
-          <text x="235" y="108" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">工件內弧</text>
-          <line x1="150" y1="25" x2="150" y2="45" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
-          <line x1="200" y1="25" x2="200" y2="48" stroke="#a16207" stroke-width="2" stroke-dasharray="3 2"/>
-          <line x1="150" y1="25" x2="200" y2="25" stroke="#64748b" stroke-width="1.5"/>
-          <text x="175" y="20" text-anchor="middle" font-size="9" fill="#dc2626" font-weight="700">砂鼓 &lt; 工件內弧</text>
+          <!-- 尺寸線：左邊量砂鼓直徑、弧內量工件內弧直徑 -->
+          <line x1="146" y1="65" x2="108" y2="65" stroke="#dc2626" stroke-width="1" stroke-dasharray="3 2"/>
+          <line x1="146" y1="145" x2="108" y2="145" stroke="#dc2626" stroke-width="1" stroke-dasharray="3 2"/>
+          <line x1="112" y1="65" x2="112" y2="145" stroke="#dc2626" stroke-width="1.5"/>
+          <line x1="108" y1="65" x2="116" y2="65" stroke="#dc2626" stroke-width="1.5"/>
+          <line x1="108" y1="145" x2="116" y2="145" stroke="#dc2626" stroke-width="1.5"/>
+          <text x="104" y="109" text-anchor="end" font-size="9" fill="#dc2626" font-weight="700">砂鼓直徑</text>
+          <line x1="215" y1="57" x2="215" y2="153" stroke="#a16207" stroke-width="1.5"/>
+          <line x1="211" y1="57" x2="219" y2="57" stroke="#a16207" stroke-width="1.5"/>
+          <line x1="211" y1="153" x2="219" y2="153" stroke="#a16207" stroke-width="1.5"/>
+          <text x="272" y="109" font-size="9" fill="#a16207" font-weight="700">工件內弧直徑</text>
+          <text x="190" y="28" text-anchor="middle" font-size="9" fill="#dc2626" font-weight="700">砂鼓直徑 &lt; 工件內弧直徑</text>
           <text x="150" y="195" text-anchor="middle" font-size="11" fill="#374151" font-family="Noto Sans TC">砂鼓直徑必須略小於工件內弧直徑</text>
         </svg>`,
         tip: '如果砂鼓太大放不進工件內弧，更換較小尺寸的砂鼓套（sleeve）。砂鼓組通常附多個直徑。',
@@ -839,8 +847,8 @@ if (typeof SequencePuzzle === 'function') {
         title: '步驟 2 ／ 工件弧面接觸砂鼓',
         svg: `<svg viewBox="0 0 380 200" style="width:100%;max-width:380px">
           <rect x="20" y="20" width="340" height="160" rx="6" fill="#f1f5f9"/>
-          <ellipse cx="190" cy="100" rx="28" ry="76" fill="#9ca3af" stroke="#6b7280" stroke-width="2"/>
-          <ellipse cx="190" cy="100" rx="20" ry="68" fill="#6b7280"/>
+          <ellipse cx="190" cy="100" rx="28" ry="44" fill="#9ca3af" stroke="#6b7280" stroke-width="2"/>
+          <ellipse cx="190" cy="100" rx="20" ry="36" fill="#6b7280"/>
           <!-- 工件從右進入 -->
           <path d="M 250 40 Q 320 40 320 100 Q 320 160 250 160" fill="none" stroke="#a16207" stroke-width="14" stroke-linecap="round"/>
           <!-- 箭頭（從右向左） -->
@@ -856,8 +864,8 @@ if (typeof SequencePuzzle === 'function') {
         title: '步驟 3 ／ 持續移動，禁止靜止',
         svg: `<svg viewBox="0 0 380 200" style="width:100%;max-width:380px">
           <rect x="20" y="20" width="340" height="160" rx="6" fill="#fef2f2"/>
-          <ellipse cx="190" cy="100" rx="28" ry="76" fill="#9ca3af" stroke="#6b7280" stroke-width="2"/>
-          <ellipse cx="190" cy="100" rx="20" ry="68" fill="#6b7280"/>
+          <ellipse cx="190" cy="100" rx="28" ry="44" fill="#9ca3af" stroke="#6b7280" stroke-width="2"/>
+          <ellipse cx="190" cy="100" rx="20" ry="36" fill="#6b7280"/>
           <!-- 停止的工件 -->
           <path d="M 240 50 Q 300 50 300 100 Q 300 160 240 160" fill="none" stroke="#a16207" stroke-width="14" stroke-linecap="round"/>
           <!-- X 符號 + 燒焦 -->
@@ -875,8 +883,8 @@ if (typeof SequencePuzzle === 'function') {
         title: '步驟 4 ／ 離開砂鼓再停機',
         svg: `<svg viewBox="0 0 380 200" style="width:100%;max-width:380px">
           <rect x="20" y="20" width="340" height="160" rx="6" fill="#f0fdf4"/>
-          <ellipse cx="150" cy="100" rx="28" ry="76" fill="#9ca3af" stroke="#6b7280" stroke-width="2"/>
-          <ellipse cx="150" cy="100" rx="20" ry="68" fill="#6b7280"/>
+          <ellipse cx="150" cy="100" rx="28" ry="44" fill="#9ca3af" stroke="#6b7280" stroke-width="2"/>
+          <ellipse cx="150" cy="100" rx="20" ry="36" fill="#6b7280"/>
           <!-- 工件已移開 -->
           <path d="M 240 50 Q 300 50 300 100 Q 300 160 240 160" fill="none" stroke="#a16207" stroke-width="14" stroke-linecap="round" opacity=".4"/>
           <!-- 箭頭離開 -->

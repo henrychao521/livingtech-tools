@@ -38,6 +38,25 @@ window.Interactions = (function() {
     const userOrder = shuffled.slice();
     let solved = false;
 
+    // 先後限制（選用，2026-11-15）：opts.after[i]＝第 i 步（items 的原始序號，0 起算）一定要排在哪幾步之後；
+    // 沒寫的步驟＝排在前一步之後。不給 after 就是原本的單一正解；給了之後，互不依賴的步驟怎麼排都算對
+    // （寫法同 App 的「步驟排序 2.0」）。pre[i][j]＝true：第 j 步一定要在第 i 步之前（遞移閉包）
+    const pre = opts.after ? (() => {
+      const n = items.length, own = Object.prototype.hasOwnProperty;
+      const direct = items.map((_, i) => own.call(opts.after, i) ? opts.after[i] : (i > 0 ? [i - 1] : []));
+      return items.map((_, i) => {
+        const row = items.map(() => false), st = direct[i].slice();
+        while (st.length) { const k = st.pop(); if (k < 0 || k >= n || row[k]) continue; row[k] = true; st.push(...direct[k]); }
+        return row;
+      });
+    })() : null;
+    // 每一個排列位置放得對不對：有 after 時＝這一步和其他步驟沒有任何先後衝突；沒有 after 時＝放在原本的位置
+    const placedOk = order => {
+      if (!pre) return order.map((v, i) => v === i);
+      const pos = []; order.forEach((c, p) => { pos[c] = p; });
+      return order.map(c => order.every(o => !(pre[c][o] && pos[o] > pos[c]) && !(pre[o][c] && pos[c] > pos[o])));
+    };
+
     root.innerHTML = `
       <div class="sp-wrapper" style="background:var(--bg-soft);border-radius:14px;padding:18px;border:1px solid var(--border)">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
@@ -121,8 +140,9 @@ window.Interactions = (function() {
     });
 
     root.querySelector('.sp-check').addEventListener('click', () => {
-      const correct = userOrder.every((v, i) => v === i);
-      if (SLQ) { SLQ.answer(sheetKey, userOrder.slice()); if (correct) SLQ.finish(); }
+      const okList = placedOk(userOrder);
+      const correct = okList.every(Boolean);
+      if (SLQ) { SLQ.answer(sheetKey, userOrder.slice(), pre ? { ok: correct } : undefined); if (correct) SLQ.finish(); }
       if (correct) {
         feedbackEl.innerHTML = '<span style="color:var(--success);font-weight:700">✓ 排序正確！</span>';
         listEl.querySelectorAll('.sp-item').forEach(li => {
@@ -135,13 +155,12 @@ window.Interactions = (function() {
           if (onComplete) onComplete();
         }
       } else {
-        const correctCount = userOrder.filter((v, i) => v === i).length;
+        const correctCount = okList.filter(Boolean).length;
         feedbackEl.innerHTML = `<span style="color:var(--danger)">✗ 還有錯誤（${correctCount} / ${items.length} 正確）</span>`;
         if (typeof SoundFX !== 'undefined') SoundFX.error();
         // 高亮對的、標紅錯的
         listEl.querySelectorAll('.sp-item').forEach((li, displayIdx) => {
-          const origIdx = parseInt(li.dataset.orig);
-          if (origIdx === displayIdx) {
+          if (okList[displayIdx]) {
             li.style.background = 'var(--success-light)';
             li.style.borderColor = 'var(--success)';
           } else {

@@ -276,11 +276,15 @@
     });
     s.circles.forEach(ci => { const [x, y] = P(ci.c); g += `<circle cx="${X(x)}" cy="${Y(y)}" r="${f(ci.r * K)}" fill="#ffffff" stroke="${col}" stroke-width="${THICK}"/>`; });
     // 端點（線段的端點畫小點，未封閉的端點畫空心圈）
-    const deg = {};
-    s.lines.filter(l => !l.construction).forEach(l => { deg[l.a] = (deg[l.a] || 0) + 1; deg[l.b] = (deg[l.b] || 0) + 1; });
+    // 端點圈跟著所屬那條線的顏色與位移（重疊線往上錯開 2.2、藍線的端點圈也是藍的）
+    const deg = {}, own = {};
+    s.lines.filter(l => !l.construction).forEach(l => {
+      const o = { c: l.color ? COLORS[l.color] : col, off: l.overlapDraw ? -2.2 : 0 };
+      deg[l.a] = (deg[l.a] || 0) + 1; deg[l.b] = (deg[l.b] || 0) + 1; own[l.a] = o; own[l.b] = o;
+    });
     Object.keys(deg).forEach(n => {
       const [x, y] = P(n);
-      if (deg[n] === 1 && !opts.noDots) g += `<circle cx="${X(x)}" cy="${Y(y)}" r="1.9" fill="#ffffff" stroke="${col}" stroke-width="0.9"/>`;
+      if (deg[n] === 1 && !opts.noDots) g += `<circle cx="${X(x)}" cy="${f(Y(y) + own[n].off)}" r="1.9" fill="#ffffff" stroke="${own[n].c}" stroke-width="0.9"/>`;
     });
     (s.glyphs || []).forEach(gl => { g += glyph(gl.t, X(gl.at[0]) + gl.dx, Y(gl.at[1]) + gl.dy, gl.problem); });
     // 放大圈
@@ -291,10 +295,13 @@
       const T = (x, y) => [mx + (x - ax) * K * z, my - (y - ay) * K * z];
       const d2 = s.pts.D2, dd = s.pts.D;
       let inner = '';
-      const seg = (p, q) => { const [x1, y1] = T(p[0], p[1]), [x2, y2] = T(q[0], q[1]); inner += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${col}" stroke-width="2.2" stroke-linecap="round"/>`; };
-      seg(d2, [d2[0] + 10, d2[1]]); seg(dd, [dd[0], dd[1] - 10]);
+      // 放大圈裡的線段與端點圈用主圖同一條線的顏色（CD 藍、DA 黑）
+      const lineCol = id => { const l = s.lines.find(x => x.id === id); return l && l.color ? COLORS[l.color] : col; };
+      const cdCol = lineCol('CD'), daCol = lineCol('DA');
+      const seg = (p, q, c2) => { const [x1, y1] = T(p[0], p[1]), [x2, y2] = T(q[0], q[1]); inner += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c2}" stroke-width="2.2" stroke-linecap="round"/>`; };
+      seg(d2, [d2[0] + 10, d2[1]], cdCol); seg(dd, [dd[0], dd[1] - 10], daCol);
       const [g1x, g1y] = T(d2[0], d2[1]), [g2x, g2y] = T(dd[0], dd[1]);
-      inner += `<circle cx="${f(g1x)}" cy="${f(g1y)}" r="2" fill="#fff" stroke="${col}"/><circle cx="${f(g2x)}" cy="${f(g2y)}" r="2" fill="#fff" stroke="${col}"/>`;
+      inner += `<circle cx="${f(g1x)}" cy="${f(g1y)}" r="2" fill="#fff" stroke="${cdCol}"/><circle cx="${f(g2x)}" cy="${f(g2y)}" r="2" fill="#fff" stroke="${col}"/>`;
       g += `<defs><clipPath id="mag-${c.id}"><circle cx="${mx}" cy="${my}" r="${R}"/></clipPath></defs>`;
       g += `<circle cx="${mx}" cy="${my}" r="${R}" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/><g clip-path="url(#mag-${c.id})">${inner}</g>`;
       g += tline(X(ax) + 4, Y(ay) - 4, mx - R * 0.72, my + R * 0.7, '#9ca3af');
