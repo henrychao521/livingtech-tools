@@ -59,6 +59,9 @@ function calc() {
   // 過熱：切削速度過高 + 硬材料
   const heatScore = Math.max(0, (vc - ideal[1]) / ideal[1]) * m.hardness;
   const heatLabel = heatScore < 0.3 ? '低' : heatScore < 0.8 ? '中' : '高';
+  // 2026-11-15：面板、畫布訊息列、鑽孔結果用同一套門檻——會過熱燒孔（heatScore ≥ 0.8）的組合一律標「太快」，
+  // 不再出現「切削狀態：可接受」卻燒孔（不鏽鋼 4mm 第 5 段等 4 組）
+  if (heatScore >= 0.8 && cutLabel !== '太慢') cutLabel = '太快';
   return { m, dia, belt, rpm, vc, sfm, ideal, cutLabel, heatScore, heatLabel, bestBelt, recRpm, atMaxSpeed };
 }
 
@@ -199,6 +202,12 @@ function showResult() {
   if (r.heatScore >= 0.8) {
     level = 'bad';
     msg = `❌ 轉速太高造成過熱燒孔。${r.m.name} 應該用第 ${r.bestBelt} 段（${BELT_RPM[r.bestBelt]} RPM）。`;
+  } else if (r.cutLabel === '太快') {
+    // 面板標「太快」（超過理想上限 1.4 倍）但還沒到過熱門檻：結果也判不合格，和面板紅字一致
+    level = 'bad';
+    msg = r.bestBelt === r.belt
+      ? `❌ 轉速太高，切削速度 ${r.vc} m/min 超過理想範圍（${r.ideal[0]}–${r.ideal[1]} m/min）太多。請改用更低一段試試。`
+      : `❌ 轉速太高，切削速度 ${r.vc} m/min 超過理想範圍（${r.ideal[0]}–${r.ideal[1]} m/min）太多。應該調到第 ${r.bestBelt} 段（${BELT_RPM[r.bestBelt]} RPM）。`;
   } else if (r.cutLabel === '太慢') {
     level = 'bad';
     msg = r.bestBelt === r.belt

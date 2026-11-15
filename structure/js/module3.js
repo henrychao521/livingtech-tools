@@ -169,8 +169,8 @@ ${_SVG_NODES_STD}${_SVG_SUP}</svg>`,
 <!-- 中性軸 -->
 <line x1="15" y1="47" x2="345" y2="47" stroke="#94a3b8" stroke-width="1" stroke-dasharray="6,3"/>
 <text x="349" y="50" font-size="8" fill="#94a3b8" font-family="Inter,sans-serif">N.A.</text>
-<!-- 彎矩圖（拋物線） -->
-<path d="M15,80 Q180,93 345,80" stroke="#f59e0b" stroke-width="2" fill="none" stroke-dasharray="4,2"/>
+<!-- 彎矩圖（跨中單一集中荷重 P → 三角形，M = Px/2，跨中最大 PL/4；深度同原本曲線的最低點） -->
+<path d="M15,80 L180,87 L345,80" stroke="#f59e0b" stroke-width="2" fill="none" stroke-dasharray="4,2"/>
 <text x="180" y="95" text-anchor="middle" font-size="8.5" fill="#b45309" font-family="Inter,sans-serif" font-weight="600">彎矩圖（跨中最大）</text>
 <!-- 集中荷重箭頭 -->
 <line x1="180" y1="10" x2="180" y2="24" stroke="#334155" stroke-width="2.5"/>
@@ -755,13 +755,21 @@ document.getElementById('adv-solve-btn').addEventListener('click', () => {
   }
   const pinNode    = bottomNodes[0];
   const rollerNode = bottomNodes[bottomNodes.length - 1];
+  // 2026-11-15：兩個支承之間要達到挑戰的跨度，縮短跨度不算過關
+  const span = rollerNode.x - pinNode.x;
+  if (span < currentChallenge.targetSpan - 0.01) {
+    showToast(`跨度只有 ${+span.toFixed(2)} m，這個挑戰要跨 ${currentChallenge.targetSpan} m：底部最左、最右的支承節點請放在 0 和 ${currentChallenge.targetSpan} m`, 'warn'); return;
+  }
 
   // 荷重：在頂部節點均布；c2 另在每個受載節點加水平側風力
   const windFx = currentChallenge.windFxPerNode || 0;
-  const topNodes = advNodes.filter(n => n.y > 0.5).sort((a,b) => a.x-b.x);
-  const loads = topNodes.length > 0
-    ? topNodes.map(nd => ({ nodeId: nd.id, fx: windFx, fy: -currentChallenge.targetLoad / topNodes.length }))
-    : [{ nodeId: advNodes[Math.floor(advNodes.length/2)].id, fx: windFx, fy: -currentChallenge.targetLoad }];
+  // 2026-11-15：頂部節點＝不在底部（y ≥ 0.1）的節點；原本 y > 0.5 會漏掉 0.25、0.5 m 高的節點（格點 0.25 m）
+  const topNodes = advNodes.filter(n => n.y >= 0.1).sort((a,b) => a.x-b.x);
+  if (topNodes.length === 0) {
+    // 原本退回把全部荷重壓在任意一個節點（可能就是支承）上，桿力全 0、判成不穩定
+    showToast('請在底部上方放至少一個受力節點（荷重平均加在上方節點）', 'warn'); return;
+  }
+  const loads = topNodes.map(nd => ({ nodeId: nd.id, fx: windFx, fy: -currentChallenge.targetLoad / topNodes.length }));
 
   const supports = [
     { nodeId: pinNode.id, fixX: true, fixY: true },

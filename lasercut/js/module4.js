@@ -156,6 +156,10 @@ function update() {
   if (state.mode === 'score' && res.r >= 0.9) {
     v.className = 'verdict bad';
     v.innerHTML = `❌ 你選的是<strong>刻線</strong>，但這組參數已經把板子切斷了（${(res.r * 100).toFixed(0)}%）。刻線要用切割模式的「高速、低功率」，只刻出一條不斷的線。`;
+  } else if (state.mode === 'score' && res.r >= 0.55) {
+    // 2026-11-15：和雕刻模式同一個「接近切斷」門檻（55%）；切割模式這個深度是「切痕很深但沒斷、一折會裂」
+    v.className = 'verdict warn';
+    v.innerHTML = `🟡 你選的是<strong>刻線</strong>，但刻得太深了（${(res.r * 100).toFixed(0)}%），已經接近切斷，一折就會裂。把速度調快或功率調低。`;
   } else if (state.mode === 'score' && res.r >= 0.3) {
     v.className = 'verdict good';
     v.innerHTML = `✅ 刻出一條清楚、但沒有切斷的線（${(res.r * 100).toFixed(0)}%）。這就是刻線要的效果：摺線、分界線、裝飾線都用這種深度。`;

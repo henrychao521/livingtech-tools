@@ -54,7 +54,8 @@ const QUESTS = [
   { id: 'q_eer',  text: '拉動滑桿，把門檻調到 EER 點（FAR 與 FRR 相等、兩條曲線交叉的位置，門檻差 1 以內）',
     hint: '看圖上兩條曲線在哪裡交叉；那一點 FAR 與 FRR 相等', test: (r, m) => state.moved && Math.abs(state.th - findEER(m).th) <= 1.001 },
   { id: 'q_safe', text: '讓 FAR 低於 0.1%（幾乎不會放錯人）',
-    hint: '門檻往右拉，但注意 FRR 會付出什麼代價', test: (r) => r.far < .001 },
+    // 2026-11-15：和 q_eer 一樣要親手拉過滑桿（虹膜在預設門檻 55 時 FAR 就只有 0.0088%，點卡片就過關）
+    hint: '門檻往右拉，但注意 FRR 會付出什麼代價', test: (r) => state.moved && r.far < .001 },
   { id: 'q_cmp',  text: '三種生物特徵都看過一輪，比較它們的 EER',
     hint: '點上方卡片切換', test: () => seenMods.size === 3 },
 ];

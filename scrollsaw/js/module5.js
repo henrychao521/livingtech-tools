@@ -226,7 +226,7 @@ function analyzeTemplate(t) {
 
   const len = pathLength(t.path);
   const sharpAngles = countSharpAngles(t.path);
-  const lenCM = (len / 25).toFixed(1);   // 比例尺：圖樣畫在 60–240 的範圍（180 單位）≈ 7.2 公分 → 25 單位 = 1 公分（2026-10 審查：介面標示此假設）
+  const lenCM = (len / 25).toFixed(1);   // 比例尺：25 單位 = 1 公分（2026-10 審查：介面標示此假設）；內建圖樣寬 184–220 單位 ≈ 7.3–8.8 公分、上傳的 SVG 縮成 180 單位 ≈ 7.2 公分（2026-11-15 實測，介面改寫「約 7–9 公分」）
   // 粗估：假設初學者含轉角平均每分鐘約 10 公分（2026-10 審查：原本每分鐘 1 公分，30 公分的小圖要半小時，偏離常理）；
   // 實際依木材、厚度與機台差很多，介面標示「粗估」並寫出假設
   const timeSec = Math.round(len / 25 / 10 * 60);
@@ -445,7 +445,7 @@ document.getElementById('upload-input').addEventListener('change', e => {
         for (let i = 0; L > 0 && i <= 200; i++) { const q = p.getPointAtLength(L * i / 200); raw.push([q.x, q.y]); }
         host.remove();
         if (raw.length < 3) { showToast('SVG 路徑無法分析，請改用現成圖樣', 'warn'); return; }
-        // 縮放到和現成圖樣相同的 60–240 範圍（長邊 180，等於約 7 公分）
+        // 縮放到 60–240 範圍（長邊 180 單位，約 7.2 公分；內建圖樣寬約 7.3–8.8 公分）
         const xs = raw.map(q => q[0]), ys = raw.map(q => q[1]);
         const minX = Math.min(...xs), minY = Math.min(...ys);
         const k = 180 / Math.max(Math.max(...xs) - minX, Math.max(...ys) - minY, 1e-6);

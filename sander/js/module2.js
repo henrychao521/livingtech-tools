@@ -90,7 +90,7 @@ function resetScenarios() {
   const PPE_WRONG = {
     'sd-glove':    '⚠ 手套被砂帶咬住後會把整隻手扯入滾輪！砂磨機一律不戴任何手套（布、皮、橡膠、防割手套都不行）。',
     'sd-earphone': '⚠ 戴耳機會遮蔽機台異音（皮帶異響、砂帶快斷的聲音），無法即時判斷危險！',
-    'sd-bracelet': '⚠ 金屬手環可能被砂帶掛住或在高速下造成靜電，嚴重者捲入機台。',
+    'sd-bracelet': '⚠ 金屬手環可能被砂帶掛住，嚴重者捲入機台。',
   };
   const PPE_VISUALS = {
     'sd-goggles': () => {

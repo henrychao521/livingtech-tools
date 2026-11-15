@@ -412,6 +412,7 @@ function shuffle(a) {
   Interactions.HotspotHunt({
     container: root,
     imageHTML: pcbSVG,
+    stageMaxWidth: 680,   // 和 SVG 的 max-width 相同：熱點與焊點同一個座標系，寬螢幕置中時也不偏（2026-11-15）
     hotspots,
     instruction: '點出 PCB 上的 4 處焊接錯誤（共 8 個接點；連錫跨 2 個接點算 1 處）',
     onAllFound: () => {

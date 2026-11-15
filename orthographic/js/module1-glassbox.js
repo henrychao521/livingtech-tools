@@ -183,7 +183,7 @@ export function initGlassBox(host) {
     for (const k of Object.keys(VIEWS)) {
       const on = six || ['front', 'top', 'right'].includes(k);
       panels[k].mesh.visible = on;
-      panels[k].mat.opacity = 0.92 * kp;
+      panels[k].mat.opacity = 0.92 * Math.max(kp, 0.2);   // 階段 ①（p<0.12）玻璃盒就淡淡看得到，和字幕「放進透明玻璃盒」一致；投射線仍在階段 ② 才出現
     }
     rayMat.opacity = 0.9 * kp * (1 - seg(p, 0.33, 0.42));
     rays.visible = rayMat.opacity > 0.01;

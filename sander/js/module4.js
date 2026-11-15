@@ -9,7 +9,8 @@ const GRIT_RA = { 60: 15, 80: 10, 120: 6, 180: 3, 240: 1.5, 320: 0.8 };
 const MATERIALS = {
   softwood: { name: '軟木', color: '#fde68a', burnColor: '#451a03', hardness: 1, idealGrit: [80, 180] },
   hardwood: { name: '硬木', color: '#d4a373', burnColor: '#1c0f02', hardness: 1.8, idealGrit: [120, 240] },
-  plastic: { name: '塑膠', color: '#67e8f9', burnColor: '#0c4a6e', hardness: 1.2, idealGrit: [180, 320] },
+  // 2026-11-15：塑膠建議範圍改成和模組 5「塑膠熔融」的預防方法一致（較粗粒度 120–180 短時間磨；太細容易積熱）
+  plastic: { name: '塑膠', color: '#67e8f9', burnColor: '#0c4a6e', hardness: 1.2, idealGrit: [120, 180] },
   aluminum: { name: '鋁', color: '#cbd5e1', burnColor: '#475569', hardness: 2.5, idealGrit: [180, 320] },
 };
 
@@ -51,8 +52,10 @@ function calc() {
   const heatScore = (time / 5) * (1 / (feed / 3)) * m.hardness;
   const heatLabel = heatScore < 0.7 ? '低' : heatScore < 1.3 ? '中' : heatScore < 2.0 ? '高' : '極高';
   // 下一級粒度建議
+  // 2026-11-15：已到這個材料建議範圍的最細一級就不再建議下一級（原本建議了，照做卻被判「太細」）
   let nextGrit = '已是最細';
-  if (gi < GRITS.length - 1) nextGrit = `下一級用 ${GRITS[gi + 1]} 號`;
+  if (grit >= m.idealGrit[1]) nextGrit = `已到${m.name}建議範圍最細的 ${m.idealGrit[1]} 號，不必再換更細的`;
+  else if (gi < GRITS.length - 1) nextGrit = `下一級用 ${GRITS[gi + 1]} 號`;
   return { m, grit, gi, feed, time, ra, remove, heatScore, heatLabel, nextGrit };
 }
 
@@ -238,7 +241,7 @@ function showResult() {
   } else if (r.grit < r.m.idealGrit[0] || r.grit > r.m.idealGrit[1]) {
     // 直接用粒度號數和這個材料的建議範圍比較
     level = 'warn';
-    msg = `⚠ 粒度不在${r.m.name}的建議範圍（${r.m.idealGrit[0]}–${r.m.idealGrit[1]} 號）：${r.grit < r.m.idealGrit[0] ? '太粗、表面留深紋' : '太細、磨削效率低'}。表面 Ra = ${r.ra}μm。`;
+    msg = `⚠ 粒度不在${r.m.name}的建議範圍（${r.m.idealGrit[0]}–${r.m.idealGrit[1]} 號）：${r.grit < r.m.idealGrit[0] ? '太粗、表面留深紋' : (els.mat.value === 'plastic' ? '太細、容易積熱熔融' : '太細、磨削效率低')}。表面 Ra = ${r.ra}μm。`;
   } else if (r.heatScore < 0.7) {
     // 「完美」只給過熱風險「低」（<0.7）；「中」落到下面的「可接受但不理想」
     level = 'good';

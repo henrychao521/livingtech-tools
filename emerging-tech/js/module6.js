@@ -51,7 +51,8 @@ function evaluate() {
     eqParity: Math.abs(a.pass - b.pass) < 0.02,
     usable: a.far < 0.10 && b.far < 0.10,
     // 高門檻端的退化解：有群體過半數的本人被擋下（門檻 91 以上時三個定義會同時成立，但系統已不能用）
-    // 不併入 usable：挑戰三「相同通過率」在誤接受率 < 10% 下，誤拒率最低也要 41%，併入會讓挑戰做不到
+    // 不併入 usable（usable 只看 FAR）；挑戰二、三另外要求 !blocked（2026-11-15：窮舉 0–100 整數門檻，排除 blocked 後
+    // 挑戰二、三仍各有解，例如 A=76、B=52；原本「併入會讓挑戰做不到」的說法不成立）
     blocked: a.frr > 0.50 || b.frr > 0.50,
   };
 }
@@ -174,12 +175,12 @@ const QUESTS = [
   { id: 'q_gap', text: '用相同門檻，做出兩群誤拒率相差 15 個百分點以上的情況',
     hint: '把共用門檻往右調（約 54 以上）——這證明「一視同仁」不等於「結果一樣」',
     test: (r) => r.eqTreat && r.dFrr >= 0.15 },
-  { id: 'q_opp', text: '在系統仍可用（兩群 FAR < 10%）的前提下，讓兩群誤拒率差距小於 2 個百分點',
+  { id: 'q_opp', text: '在系統仍可用（兩群 FAR < 10%，且沒有任何一群過半數本人被擋下）的前提下，讓兩群誤拒率差距小於 2 個百分點',
     hint: '取消「相同門檻」，分別調整。做到之後請看通過率差了多少',
-    test: (r) => r.usable && r.eqOpp },
-  { id: 'q_parity', text: '同樣在系統可用的前提下，改成讓兩群通過率差距小於 2 個百分點',
+    test: (r) => r.usable && !r.blocked && r.eqOpp },
+  { id: 'q_parity', text: '同樣在系統可用（FAR < 10%、沒有一群過半數本人被擋下）的前提下，改成讓兩群通過率差距小於 2 個百分點',
     hint: '做到之後回頭看誤拒率——它會拉得更開',
-    test: (r) => r.usable && r.eqParity },
+    test: (r) => r.usable && !r.blocked && r.eqParity },
   { id: 'q_degen', text: '把門檻降到兩群通過率都超過 90%，看看誤接受率變成多少',
     hint: '兩邊門檻都拉到很低。這會讓數字變好看，但系統還有用嗎？',
     test: (r) => r.a.pass > 0.90 && r.b.pass > 0.90 },

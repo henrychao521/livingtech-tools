@@ -180,7 +180,9 @@ window.Interactions = (function() {
   // 2. 熱點獵殺：給一張圖，學生點出所有「問題位置」
   //    options: { container, image, hotspots: [{x, y, r, label}], targetText, onAllFound }
   // ============================================================
-  function HotspotHunt({ container, imageHTML, hotspots, instruction = '點出圖中所有問題位置', onAllFound, sheetKey = 'hunt' }) {
+  // stageMaxWidth（選用，2026-11-15）：圖有 max-width、比外框窄時，把圖和熱點一起放進同寬的 .hh-stage，
+  // 熱點的 x／y 百分比就和圖用同一個座標系（不受外框 padding、置中留白影響）；不給就照舊疊在 .hh-image 上
+  function HotspotHunt({ container, imageHTML, hotspots, instruction = '點出圖中所有問題位置', onAllFound, sheetKey = 'hunt', stageMaxWidth }) {
     const root = typeof container === 'string' ? document.querySelector(container) : container;
     if (!root) return;
 
@@ -199,13 +201,13 @@ window.Interactions = (function() {
           <span class="hh-progress" style="font-size:13px;color:var(--text-muted)">已找到 0 / ${hotspots.length}</span>
         </div>
         <div class="hh-image" style="position:relative;background:#fff;border-radius:10px;padding:8px;border:1px solid var(--border);overflow:hidden">
-          ${imageHTML}
+          ${stageMaxWidth ? `<div class="hh-stage" style="position:relative;max-width:${stageMaxWidth}px;margin:0 auto">${imageHTML}</div>` : imageHTML}
         </div>
         <div class="hh-feedback" aria-live="polite" style="margin-top:12px;font-size:13px;min-height:32px"></div>
       </div>
     `;
 
-    const imgEl = root.querySelector('.hh-image');
+    const imgEl = root.querySelector(stageMaxWidth ? '.hh-stage' : '.hh-image');
     const progressEl = root.querySelector('.hh-progress');
     const feedbackEl = root.querySelector('.hh-feedback');
 
