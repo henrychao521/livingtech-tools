@@ -166,7 +166,7 @@ if (typeof Interactions !== 'undefined') {
       </g>
       <!-- ② 電阻(上邊,鋸齒) -->
       <g>
-        <rect x="171" y="35" width="58" height="10" fill="#F8FAFC"/>
+        <rect x="171" y="35" width="51" height="10" fill="#F8FAFC"/><!-- 遮罩只蓋到鋸齒終點 x=222（原本 58 寬蓋到 229，導線斷一截，2026-11-15） -->
         <path d="M170 40 l6 -8 l8 16 l8 -16 l8 16 l8 -16 l8 16 l6 -8" fill="none" stroke="#1F2937" stroke-width="2"/>
         <text x="205" y="22" text-anchor="middle" font-size="11" fill="#6B7280">② 220Ω</text>
       </g>

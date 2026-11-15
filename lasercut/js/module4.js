@@ -257,6 +257,9 @@ document.getElementById('modePick').addEventListener('click', e => {
     if (state.v > 60) { state.v = 20; sV.value = 20; }
     sP.max = 100;
   }
+  // 滑桿右端刻度跟著上限改（雕刻 60%、切割／刻線 100%，2026-11-15）
+  const hP = document.getElementById('hP');
+  if (hP) hP.textContent = sP.max + '%';
   document.getElementById('vV').textContent = state.v + ' mm/s';
   document.getElementById('vP').textContent = state.p + ' %';
   if (typeof SoundFX !== 'undefined') SoundFX.pop();

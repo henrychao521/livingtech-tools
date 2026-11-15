@@ -8,7 +8,7 @@ const DATA = {
   gas:     { name: '燃氣發電', icon: '⛽', eff: 55, cost: 2.94, co2: 490, build: 6, share: Math.round(GS.gas), desc: '大潭、通霄等。LNG 從卡達/澳洲海運來台。可快速啟停，調節負載彈性最高。占比約 42%（2024，經濟部能源署）。' },
   nuclear: { name: '核能發電', icon: '☢', eff: 33, cost: 1.41, co2: 12,  build: 35, share: Math.round(GS.nuclear), desc: '2024 年占比約 4%（2024，經濟部能源署）；核三 2 號機已於 2025 年 5 月除役，台灣目前無運轉中核電機組。發電穩定、碳排極低，但核廢料處理是世紀難題。' },
   solar:   { name: '太陽能發電', icon: '☀', eff: 22, cost: 3.94, co2: 45, build: 4, share: Math.round(GS.solar), desc: '裝置量已達 14GW。屋頂型 + 大型地面型。發電量看天氣，需配合儲能系統。' },
-  wind:    { name: '風力發電', icon: '🌬', eff: 35, cost: 4.4, co2: 11, build: 15, share: Math.round(GS.wind), desc: '台灣海峽世界級風場。離岸風電 2024 年起大規模商轉。颱風時要停機。' },
+  wind:    { name: '風力發電', icon: '🌬', eff: 35, cost: 4.4, co2: 11, build: 15, share: Math.round(GS.wind), desc: '台灣海峽世界級風場。第一座離岸風場 2019 年完工，2024 年又有 3 座大型離岸風場完工。颱風時要停機。' },
 };
 
 const PK = 'energy_progress_v1';
