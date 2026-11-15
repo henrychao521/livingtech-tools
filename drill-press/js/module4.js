@@ -195,7 +195,8 @@ function showResult() {
   const r = calc();
   const dur = ((Date.now() - state.startTime) / 1000).toFixed(1);
   let level = 'good', msg = '';
-  if (r.cutLabel === '太快' && r.heatScore > 0.8) {
+  // 與面板「過熱風險：高」同一門檻（heatScore ≥ 0.8）：面板標紅就判過熱，不會再出現「面板高、結果可接受」
+  if (r.heatScore >= 0.8) {
     level = 'bad';
     msg = `❌ 轉速太高造成過熱燒孔。${r.m.name} 應該用第 ${r.bestBelt} 段（${BELT_RPM[r.bestBelt]} RPM）。`;
   } else if (r.cutLabel === '太慢') {

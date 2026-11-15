@@ -114,7 +114,8 @@ function drawScene() {
   ctx.stroke();
   ctx.lineWidth = 1;
   // 砂粒紋理（移動：上段往右、下段往左，整條環帶同向循環）
-  if (state.sanding) state.beltOffset = (state.beltOffset + r.feed) % 14;
+  // 砂帶線速度由馬達決定、固定不變（進料速度只影響工件移動）；用經過時間換算，60／120Hz 螢幕一樣快（約 240 px/s）
+  if (state.sanding) state.beltOffset = (Date.now() * 0.24) % 14;
   ctx.fillStyle = '#451a03';
   for (let x = xL + state.beltOffset; x < xR; x += 14) {
     ctx.beginPath();
@@ -224,18 +225,22 @@ function tickSim() {
 function showResult() {
   const r = calc();
   let level = 'good', msg = '';
+  const HOT = { softwood: '木材表面會燒焦變黑', hardwood: '木材表面會燒焦變黑', plastic: '塑膠會軟化、熔融並黏在砂帶上', aluminum: '鋁會變得很燙、碎屑黏在砂帶上' };
+  // 燒毀時的說法依材料：只有木材是「焦黑」，塑膠是熔融黏帶、鋁是發燙黏屑（與上面 HOT 同義）
+  const BURNT = { softwood: '工件焦黑！', hardwood: '工件焦黑！', plastic: '塑膠工件軟化熔融、黏在砂帶上！', aluminum: '鋁件過燙、碎屑黏在砂帶上！' };
   if (state.burned) {
     level = 'bad';
-    msg = `❌ 工件焦黑！接觸時間太長 / 進料太慢，表面已燒毀無法救。應該${r.feed < 3 ? '加快進料' : '縮短接觸時間'}。`;
-  } else if (r.heatScore > 1.5) {
+    msg = `❌ ${BURNT[els.mat.value] || '工件過熱受損！'}接觸時間太長 / 進料太慢，表面已${els.mat.value === 'softwood' || els.mat.value === 'hardwood' ? '燒毀' : '受損'}無法救。應該${r.feed < 3 ? '加快進料' : '縮短接觸時間'}。`;
+  } else if (r.heatScore >= 1.3) {
+    // 與估算欄「過熱風險：高」（≥1.3）及冒煙門檻一致：畫面冒煙、標紅就判過熱
     level = 'bad';
-    const HOT = { softwood: '木材表面會燒焦變黑', hardwood: '木材表面會燒焦變黑', plastic: '塑膠會軟化、熔融並黏在砂帶上', aluminum: '鋁會變得很燙、碎屑黏在砂帶上' };
     msg = `⚠ 過熱嚴重（本模擬的簡化估算）：實際操作時${HOT[els.mat.value] || '工件會過熱受損'}。降低接觸時間或加快進料。`;
   } else if (r.grit < r.m.idealGrit[0] || r.grit > r.m.idealGrit[1]) {
     // 直接用粒度號數和這個材料的建議範圍比較
     level = 'warn';
     msg = `⚠ 粒度不在${r.m.name}的建議範圍（${r.m.idealGrit[0]}–${r.m.idealGrit[1]} 號）：${r.grit < r.m.idealGrit[0] ? '太粗、表面留深紋' : '太細、磨削效率低'}。表面 Ra = ${r.ra}μm。`;
-  } else if (r.heatScore < 1.0) {
+  } else if (r.heatScore < 0.7) {
+    // 「完美」只給過熱風險「低」（<0.7）；「中」落到下面的「可接受但不理想」
     level = 'good';
     msg = `✓ 砂磨完美！表面 Ra = ${r.ra}μm，過熱風險${r.heatLabel}。建議下一步：${r.nextGrit}。`;
     const prog = loadP();

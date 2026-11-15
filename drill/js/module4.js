@@ -61,10 +61,12 @@ function readParams() {
   const cutLabel = vc < m.vc[0] ? '太慢' : vc <= m.vc[1] ? '理想' : '太快';
   // 過熱：高 RPM × 硬材料 × 大進刀
   const heatScore = (rpm / 2000) * m.hardness * (feed / 3) * (dia / 8);
-  const heatLabel = heatScore < 0.8 ? '低' : heatScore < 1.5 ? '中' : heatScore < 2.5 ? '高' : '極高';
+  // 面板標籤與 showResult() 同一組門檻（>1.2 有點熱→警告、>2 過熱燒孔→失敗；冒煙也從 1.2 起），面板與結果不會互相矛盾
+  const heatLabel = heatScore > 2 ? '高' : heatScore > 1.2 ? '中' : '低';
   // 偏鑽：重進刀 + 大直徑為主；起鑽轉速太快鑽頭容易打滑，轉速越高風險越高
   const biasScore = (0.5 + 0.5 * rpm / 2000) * (feed / 5) * (dia / 13);
-  const biasLabel = biasScore < 0.15 ? '低' : biasScore < 0.4 ? '中' : '高';
+  // 同上：與 showResult() 的 >0.3 略偏（警告）、>0.5 嚴重偏鑽（失敗）一致
+  const biasLabel = biasScore > 0.5 ? '高' : biasScore > 0.3 ? '中' : '低';
   // 離合器：扭力環不在鑽孔模式 時，段位低於這個材料與直徑所需的扭力就會跳脫
   const clutchNeed = Math.min(20, Math.ceil(m.hardness * dia / 1.5));
   const clutchSlip = torque > 0 && torque < clutchNeed;
@@ -119,7 +121,7 @@ function drawScene() {
   // 已鑽的孔
   if (state.holeDepth > 0) {
     ctx.fillStyle = '#000';
-    const holeR = p.dia * 1.5;
+    const holeR = p.dia * 0.7;   // = 鑽頭畫寬 bitW 的一半：孔徑＝鑽頭直徑
     ctx.beginPath();
     ctx.ellipse(W/2, wood.y + 8, holeR, holeR * 0.4, 0, 0, Math.PI * 2);
     ctx.fill();
@@ -134,15 +136,21 @@ function drawScene() {
   ctx.fillStyle = '#9ca3af';
   ctx.fillRect(W/2 - bitW/2, state.bitY, bitW, drillTipY - state.bitY - 8);
   // 螺旋紋
+  // 右旋麻花鑽直立時溝槽呈「/」（左下往右上）；正轉時紋路往柄端（上）移動＝把切屑往上排出
   if (state.drilling) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(W/2 - bitW/2, state.bitY, bitW, drillTipY - 8 - state.bitY);
+    ctx.clip();
     ctx.strokeStyle = 'rgba(0,0,0,.4)';
-    for (let i = state.bitY; i < drillTipY - 8; i += 6) {
-      const offset = (Date.now() / 30) % 12 - 6;
+    const offset = (Date.now() / 30) % 6;
+    for (let i = state.bitY; i < drillTipY - 8 + 6; i += 6) {
       ctx.beginPath();
-      ctx.moveTo(W/2 - bitW/2, i + offset);
-      ctx.lineTo(W/2 + bitW/2, i + offset + 6);
+      ctx.moveTo(W/2 - bitW/2, i + 6 - offset);
+      ctx.lineTo(W/2 + bitW/2, i - offset);
       ctx.stroke();
     }
+    ctx.restore();
   }
   // 鑽頭尖
   ctx.fillStyle = '#4b5563';

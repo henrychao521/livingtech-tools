@@ -16,7 +16,7 @@ const PARTS = {
     name: '中間區（橫列 a–e、f–j）',
     role: 'TIE POINTS GRID',
     desc: '麵包板中央的元件區，分成上半（a-e）與下半（f-j）。<strong>同一直行 5 個洞（如 a1-b1-c1-d1-e1）內部金屬條相連</strong>，但 a1-a2 不相連（不同直行）。',
-    fact: '元件腳插「同一數字、不同字母」就是相連；插不同數字就是分開。理解這點是麵包板的核心。'
+    fact: '在同一半區（同在 a–e 或同在 f–j）裡，元件腳插「同一數字、不同字母」就是相連；插不同數字，或跨過中央溝槽（如 a1 與 f1），就是分開。理解這點是麵包板的核心。'
   },
   gap: {
     name: '中央溝槽（Gap）',
@@ -232,7 +232,7 @@ document.querySelectorAll('.part-chip').forEach(c => {
     ctx.fillStyle = 'rgba(255,80,80,.1)';
     ctx.fillRect(4, RAIL_P_Y - 10, CANVAS_W - 8, 26);
     ctx.fillStyle = 'rgba(80,80,255,.07)';
-    ctx.fillRect(4, RAIL_N_Y + 6, CANVAS_W - 8, 10);
+    ctx.fillRect(4, RAIL_N_Y - 6, CANVAS_W - 8, 10);   // 蓋住上方負電源軌孔（圓心 y=40、孔 35–45），與下方 BRAIL_N_Y - 6 同寫法
     ctx.fillStyle = 'rgba(80,80,255,.07)';
     ctx.fillRect(4, BRAIL_N_Y - 6, CANVAS_W - 8, 10);
     ctx.fillStyle = 'rgba(255,80,80,.1)';

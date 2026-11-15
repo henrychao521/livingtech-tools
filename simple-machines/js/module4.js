@@ -310,7 +310,7 @@ document.querySelectorAll('.machine-tab').forEach(t => t.addEventListener('click
   const el = $(`s-${id}`);
   if (el) el.addEventListener('input', () => {
     if (id === 'load') $('v-load').textContent = el.value + ' kgw';
-    if (id === 'pivot') $('v-pivot').textContent = el.value < 40 ? `左側 ${el.value}%` : el.value > 60 ? `右側 ${el.value}%` : '中央';
+    if (id === 'pivot') $('v-pivot').textContent = +el.value < 50 ? `左側 ${el.value}%` : +el.value > 50 ? `右側 ${el.value}%` : '中央';
     if (id === 'pload') $('v-pload').textContent = el.value + ' kgw';
     if (id === 'rope') $('v-rope').textContent = el.value + ' 段';
     if (id === 'iload') $('v-iload').textContent = el.value + ' kgw';

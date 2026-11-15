@@ -130,10 +130,13 @@ function initState(levelId) {
     pathOffset: [40, 40],
   };
   const bb = state.pathBBox;
+  // 路徑有負座標時（L3 S 形曲線 y 到 −60）把位移加大，整條線都留在木板內、四周留 40px；
+  // 其他關卡 minX、minY ≥ 0，位移維持 [40, 40] 不變
+  state.pathOffset = [40 - Math.min(0, bb.minX), 40 - Math.min(0, bb.minY)];
   state.boardW = Math.max(280, bb.w + 80);
   state.boardH = Math.max(160, bb.h + 80);
-  state.boardX = BLADE_X - lvl.path[0][0] - 40;
-  state.boardY = BLADE_Y - lvl.path[0][1] - 40;
+  state.boardX = BLADE_X - lvl.path[0][0] - state.pathOffset[0];
+  state.boardY = BLADE_Y - lvl.path[0][1] - state.pathOffset[1];
 
   particles.length = 0;
   draw();

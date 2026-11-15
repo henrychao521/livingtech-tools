@@ -99,10 +99,9 @@ function draw() {
   ctx.fillStyle = '#fef2f2';
   ctx.font = 'bold 11px Inter';
   ctx.textAlign = 'center';
-  // 熱床溫度依噴頭溫度推斷使用的材料（Prusa Knowledge Base 建議值）
-  // PLA (180–215°C) → 60°C, PETG (220–240°C) → 85°C, ABS (245°C 以上) → 100°C
-  // 滑桿步進 5°C；PETG 常用 240°C（見模組 3），所以 245°C 以上才視為 ABS
-  const bedTemp = params.temp >= 245 ? 100 : params.temp > 220 ? 85 : params.temp >= 180 ? 60 : 25;
+  // 本模擬固定以 PLA 計算（重量用 PLA 密度、適溫 190–220°C 以外扣品質分），熱床也固定 PLA 的 60°C；
+  // 原本依噴頭溫度改成 PETG 85°C／ABS 100°C，會和右側「PLA 溫度過高」同時出現、互相矛盾
+  const bedTemp = params.temp >= 180 ? 60 : 25;
   ctx.fillText(`HEATED BED ${bedTemp}°C`, W / 2, bedY + 22);
 
   // 模型輪廓 + 切片層
@@ -204,6 +203,15 @@ function drawModel() {
 
   // 填充紋理（內部）
   if (visibleLayers > 5 && params.infill > 0 && params.infill < 100) {
+    // 只畫在已印出的外殼輪廓內（用上面記錄的每層左右邊界裁切），斜線不會穿出模型
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(outline[0][0], baseY);
+    outline.forEach(([l, , y]) => ctx.lineTo(l, y));
+    for (let k = outline.length - 1; k >= 0; k--) ctx.lineTo(outline[k][1], outline[k][2]);
+    ctx.lineTo(outline[0][1], baseY);
+    ctx.closePath();
+    ctx.clip();
     ctx.strokeStyle = `rgba(255,255,255,${params.infill / 200})`;
     ctx.lineWidth = .5;
     const step = Math.max(8, 30 - params.infill / 4);
@@ -220,6 +228,7 @@ function drawModel() {
       ctx.lineTo(x - visibleH, baseY - visibleH);
       ctx.stroke();
     }
+    ctx.restore();
   }
 
   // 正在列印的層（高亮）

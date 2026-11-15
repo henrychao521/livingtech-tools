@@ -381,10 +381,10 @@ if ('IntersectionObserver' in window) {
       'corner-warp': `<svg viewBox="0 0 200 180" style="width:80%;max-width:240px">
         <rect x="20" y="155" width="160" height="6" fill="#7f1d1d"/>
         <!-- 翹角 -->
-        <path d="M 40 150 Q 50 60 80 60 L 150 60 L 150 155 Z" fill="#8b5cf6" stroke="#5b21b6" stroke-width="1.5"/>
+        <path d="M 40 138 Q 50 60 80 60 L 150 60 L 150 155 L 80 155 Z" fill="#8b5cf6" stroke="#5b21b6" stroke-width="1.5"/>
         <polygon points="80,60 150,60 130,40 80,40" fill="#a78bfa" stroke="#5b21b6"/>
-        <!-- 翹起的縫隙 -->
-        <path d="M 20 155 L 40 150 L 40 155 Z" fill="rgba(254,243,199,.7)" stroke="#dc2626" stroke-width="1" stroke-dasharray="2 1"/>
+        <!-- 翹起的縫隙：左下角底面（40,138）→ 貼床點（80,155）與熱床面 y=155 之間 -->
+        <path d="M 40 138 L 40 155 L 80 155 Z" fill="rgba(254,243,199,.7)" stroke="#dc2626" stroke-width="1" stroke-dasharray="2 1"/>
         <text x="100" y="178" text-anchor="middle" font-size="10" fill="#dc2626" font-weight="700">邊角翹起</text>
       </svg>`,
 

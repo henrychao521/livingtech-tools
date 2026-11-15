@@ -171,7 +171,9 @@ function handleDrop(zone) {
   } else if (correct) {
     if (typeof SoundFX !== 'undefined') SoundFX.warn();
     { const el = dragged; el.classList.add('wrong-shake'); setTimeout(() => el.classList.remove('wrong-shake'), 400); }
-    showFeedback(`位置不對，請放到「${zone.dataset.label}」對應的部位`, 'error');
+    // 提示這件配備「該放的」部位，不是剛剛放錯的那一區
+    const right = document.querySelector(`.dropzone[data-accept="${id}"]`);
+    showFeedback(`位置不對，請放到「${right ? right.dataset.label : '正確'}」對應的部位`, 'error');
   } else {
     dressupErrors++;
     if (typeof SoundFX !== 'undefined') SoundFX.error();

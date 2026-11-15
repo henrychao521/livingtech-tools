@@ -54,10 +54,13 @@ function buildFrames(src, kind) {
     for (let i = 1; i < a.length; i++) {
       const key = a[i]; let j = i - 1;
       record(a, [i], cmp, swp, `取出 ${key} 準備插入`, i);
+      // 畫面用：a 在後移時只覆寫（a[j+1] = a[j]），待插入的 key 會從陣列消失、出現重複值；
+      // 顯示時把 key 放回目前的「空位」（j+1），比較的兩個數、往後移的數都看得到（計數不變）
+      const withKey = () => { const v = [...a]; v[j + 1] = key; return v; };
       while (j >= 0) {
         cmp++;
-        record(a, [j, j + 1], cmp, swp, `比較 ${a[j]} 和 ${key}`, i);
-        if (a[j] > key) { a[j + 1] = a[j]; swp++; j--; record(a, [j + 1], cmp, swp, `${a[j + 1]} 往後移`, i); }
+        record(withKey(), [j, j + 1], cmp, swp, `比較 ${a[j]} 和 ${key}`, i);
+        if (a[j] > key) { const moved = a[j]; a[j + 1] = a[j]; swp++; j--; record(withKey(), [j + 2], cmp, swp, `${moved} 往後移`, i); }
         else break;
       }
       a[j + 1] = key;

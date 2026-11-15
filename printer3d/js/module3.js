@@ -250,10 +250,11 @@ function renderAnim(type) {
         <line x1="0" y1="50" x2="60" y2="50" stroke="#5b21b6" stroke-width=".5" opacity=".5"/>
       </g>
       <!-- 鏟刀 -->
-      <g transform="translate(80,135) rotate(-15)">
-        <rect x="0" y="0" width="70" height="6" fill="#9ca3af" stroke="#475569"/>
-        <rect x="65" y="-3" width="30" height="12" fill="#1f2937"/>
-        <text x="80" y="6" text-anchor="middle" font-size="8" fill="#fff">鏟刀</text>
+      <!-- 刀片尖端（局部原點）貼在熱床面、插進船底左下角（約 172,139）；握柄在左上方抬高 -->
+      <g transform="translate(172,139) rotate(15)">
+        <rect x="-70" y="-6" width="70" height="6" fill="#9ca3af" stroke="#475569"/>
+        <rect x="-100" y="-9" width="32" height="12" fill="#1f2937"/>
+        <text x="-84" y="0" text-anchor="middle" font-size="8" fill="#fff">鏟刀</text>
       </g>
       <!-- 撬起箭頭 -->
       <path d="M 200 140 Q 180 110 200 90" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3 2" fill="none" marker-end="url(#arr-rm)"/>

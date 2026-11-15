@@ -19,7 +19,7 @@
       coreR: 5,
       insR: 12,
       strands: 1,
-      lenWindow: [5, 9],
+      lenWindow: [6, 9],   // 麵包板用途：與課文「麵包板 6–9mm」一致
       stripperHole: 22,
       cutterPressureWindow: [38, 70],
       hint: '建議：剝線鉗 → 對到 22 AWG 孔／兩鉗 → 壓力中等（約 40–70 區段），多次輕咬',
@@ -35,7 +35,7 @@
       coreR: 8,
       insR: 17,
       strands: 1,
-      lenWindow: [5, 9],
+      lenWindow: [6, 9],   // 麵包板用途：與課文「麵包板 6–9mm」一致
       stripperHole: 18,
       cutterPressureWindow: [48, 80],
       hint: '建議：剝線鉗 → 對到 18 AWG 孔／兩鉗 → 外皮較厚，壓力需略提高',
@@ -51,7 +51,7 @@
       coreR: 7,
       insR: 13,
       strands: 7,
-      lenWindow: [5, 9],
+      lenWindow: [6, 9],   // 麵包板用途：與課文「麵包板 6–9mm」一致
       stripperHole: 22,
       cutterPressureWindow: [35, 65],
       hint: '建議：剝線鉗 → 對到 22 AWG 孔／兩鉗 → 多芯線易斷股，壓力寧偏輕',
@@ -59,7 +59,7 @@
   ];
 
   const GAUGE_HOLES = [24, 22, 20, 18];
-  // 滑桿起始值刻意落在三關合格範圍外（長度 [5,9]、壓力窗下限 ≥35），學生必須依線徑自己調整
+  // 滑桿起始值刻意落在三關合格範圍外（長度 [6,9]、壓力窗下限 ≥35），學生必須依線徑自己調整
   const START_LEN_MM = 3;
   const START_PRESSURE = 15;
 
@@ -299,7 +299,8 @@
     else if (lenMm > lvl.lenWindow[1]) checks.length = 'fail-long';
     else checks.length = 'pass';
 
-    const ok = Object.values(checks).every(v => v === 'pass' || v === 'warn-strand');
+    // 多芯斷股風險也不算合格：同頁課文「課堂上一律以沒有斷股為準」「刻痕、斷股→整段剪掉重來」
+    const ok = Object.values(checks).every(v => v === 'pass');
     return { ok, checks, lenMm, maxP, minP };
   }
 
@@ -307,7 +308,7 @@
     const labels = {
       nick: {
         'pass': { icon: '✓', text: '銅芯無刻痕（IPC 合格）', cls: 'ok' },
-        'warn-strand': { icon: '⚠', text: '刀口壓得太深，銅芯可能已有輕微刻痕（多芯線容易斷股），建議剪掉重剝', cls: 'warn' },
+        'warn-strand': { icon: '✗', text: '刀口壓得太深，多芯線可能已斷股或有刻痕（不合格，剪掉重剝）', cls: 'bad' },
         'fail-nick': { icon: '✗', text: '銅芯有刻痕（不合格，剪掉重剝）', cls: 'bad' },
         'fail-severe': { icon: '✗', text: '銅芯被切斷', cls: 'bad' },
       },
@@ -549,6 +550,7 @@
     let status = 'done';
     if (p > pMax + 15 || p < pMin - 10) status = 'bad';
     else if (p > pMax || p < pMin) status = 'warn';
+    else if (lvl.strands > 1 && p > pMax - 5) status = 'warn';   // 多芯線：接近上限就有斷股風險（與 evaluateCutter 同門檻）
     const dot = document.querySelector(`.ws-nibble-dot[data-idx="${nibbles.length - 1}"]`);
     if (dot) {
       dot.classList.add(status);

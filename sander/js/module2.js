@@ -197,7 +197,9 @@ function resetScenarios() {
     } else if (correct) {
       if (typeof SoundFX !== 'undefined') SoundFX.warn();
       { const el = dragged; el.classList.add('wrong-shake'); setTimeout(() => el.classList.remove('wrong-shake'), 400); }
-      showPpeFeedback(`位置不對，請拖到「${zone.dataset.label}」區域`, 'error');
+      // 提示這個護具「該放的」區域，不是剛剛放錯的那一區
+      const target = [...zones].find(z => z.dataset.accept === id);
+      showPpeFeedback(`位置不對，請拖到「${target ? target.dataset.label : '對應的部位'}」區域`, 'error');
     } else {
       if (typeof SoundFX !== 'undefined') SoundFX.error();
       { const el = dragged; el.classList.add('wrong-shake'); setTimeout(() => el.classList.remove('wrong-shake'), 400); }

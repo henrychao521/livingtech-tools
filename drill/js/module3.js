@@ -73,9 +73,9 @@ function renderAnim(type) {
         <!-- 旋轉箭頭 -->
         <path d="M -20 -40 Q 5 -55 25 -40" stroke="#22c55e" stroke-width="2.5" fill="none" stroke-linecap="round" marker-end="url(#arrowg)"/>
         <defs><marker id="arrowg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#22c55e"/></marker></defs>
-        <text x="-7" y="-50" text-anchor="middle" font-size="9" fill="#22c55e" font-weight="700">轉緊到「咔咔」</text>
+        <text x="-7" y="-50" text-anchor="middle" font-size="9" fill="#22c55e" font-weight="700">轉到最緊</text>
       </g>
-      <text x="200" y="195" text-anchor="middle" font-size="11" fill="#444" font-family="Noto Sans TC">必須聽到棘輪聲才算鎖到最緊</text>
+      <text x="200" y="195" text-anchor="middle" font-size="11" fill="#444" font-family="Noto Sans TC">有棘輪的轉到聽見「咔咔咔」、沒有棘輪的轉到轉不動</text>
     </svg>`,
     torque: `<svg viewBox="0 0 400 220" style="width:90%;max-width:380px">
       <g transform="translate(200,110)">

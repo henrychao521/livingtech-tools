@@ -361,10 +361,15 @@ function renderAnim(type) {
         </rect>
         <!-- 木板（移動中）-->
         <g>
-          <rect width="120" height="60" fill="#d4a574">
-            <animate attributeName="x" values="60;220;60" dur="4s" repeatCount="indefinite"/>
-            <animate attributeName="y" values="100;100;100" dur="4s" repeatCount="indefinite"/>
-          </rect>
+          <!-- 木板只往前送（單向，播完瞬間回到起點重播，不畫成倒拉）；切割軌跡跟著木板走，
+               只畫在已經通過鋸條（x=200）的那一段：木板局部座標 max(60, 200−位移) 到右緣 180 -->
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="0 0;160 0" dur="4s" repeatCount="indefinite"/>
+            <rect x="60" y="100" width="120" height="60" fill="#d4a574"/>
+            <line x1="180" y1="130" x2="180" y2="130" stroke="#222" stroke-width="2" stroke-dasharray="3 2">
+              <animate attributeName="x1" values="180;180;60;60" keyTimes="0;0.125;0.875;1" dur="4s" repeatCount="indefinite"/>
+            </line>
+          </g>
           <!-- 木屑（飛散）-->
           <g>
             <circle cx="200" cy="160" r="2" fill="#FFB066">
@@ -377,8 +382,6 @@ function renderAnim(type) {
             </circle>
           </g>
         </g>
-        <!-- 切割軌跡 -->
-        <line x1="60" y1="130" x2="200" y2="130" stroke="#222" stroke-width="2" stroke-dasharray="3 2"/>
         <!-- 速度提示 -->
         <text x="200" y="225" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-size="12" fill="#444">輕推慢送，讓鋸條自己切</text>
         <!-- 速度標 -->

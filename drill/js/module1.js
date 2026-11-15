@@ -341,7 +341,8 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
   if (nav2) nav2.parentNode.insertBefore(sec, nav2);
 
   /* ① 扭力環 */
-  const TORQ_D = { '1': 0, '5': 10, '10': 22, '15': 34, '🔩': 46 };
+  // 螺絲頭底緣原在 y=51、木板表面 y=64：位移 13 剛好貼齊板面（到位），各檔不超過貼齊；鑽孔檔不鎖螺絲，螺絲隱藏
+  const TORQ_D = { '1': 0, '5': 5, '10': 9, '15': 13, '🔩': 0 };
   const TORQ_N = {
     '1':  '扭力 1：石膏板 / 薄板——離合器立即跳脫，防螺絲穿頭崩牙。',
     '5':  '扭力 5：薄夾板——中等扭力鎖入，一般薄板螺絲適用。',
@@ -356,7 +357,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
       const t = btn.dataset.t;
       const d = TORQ_D[t] ?? 0;
       const screw = document.getElementById('torq-screw');
-      if (screw) screw.setAttribute('transform', `translate(0,${d})`);
+      if (screw) { screw.setAttribute('transform', `translate(0,${d})`); screw.setAttribute('display', t === '🔩' ? 'none' : 'inline'); }
       const clutch = document.getElementById('torq-clutch');
       if (clutch) clutch.setAttribute('display', t === '🔩' ? 'none' : 'inline');
       const lock = document.getElementById('torq-lock');

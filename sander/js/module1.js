@@ -81,9 +81,9 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
       svgGrains: `<polygon points="20,30 28,10 36,30" fill="#334155"/><polygon points="50,28 58,8 66,28" fill="#1e293b"/><polygon points="78,32 86,12 94,32" fill="#334155"/><polygon points="106,26 114,6 122,26" fill="#1e293b"/>`,
     },
     {
-      id: 'zirconia', name: '氧化鋯鋁', en: 'Zirconia Alumina (ZrO₂–Al₂O₃)', color: '#b45309', hv: 2200,
+      id: 'zirconia', name: '氧化鋯鋁', en: 'Zirconia Alumina (ZrO₂–Al₂O₃)', color: '#b45309', hv: null, hvText: '略低於氧化鋁',   // 2026-11-15：原標 2200 HV（高於氧化鋁）不對；查不到可靠的同單位數字，只寫相對關係
       grit: '36–120', materials: '鋼鐵 · 不鏽鋼 · 重工業去料', tag: '💪 最耐用',
-      note: '氧化鋯與氧化鋁的複合磨料，特點是「自銳性」——磨粒破碎時自動產生新的鋒利切削面，壽命比純氧化鋁長 3–5 倍。',
+      note: '氧化鋯與氧化鋁的複合磨料，特點是「自銳性」——磨粒破碎時自動產生新的鋒利切削面，壽命比純氧化鋁長 3–5 倍。它的韌性較高、硬度略低於氧化鋁——耐用是靠韌性與自銳性，不是比較硬。',
       warn: '價格較高，粗粒號為主（36–120），精細表面加工效果不及氧化鋁。',
       svgGrains: `<rect x="12" y="15" width="18" height="18" rx="2" fill="#d97706" transform="rotate(15 21 24)"/><rect x="44" y="12" width="20" height="20" rx="2" fill="#b45309" transform="rotate(-10 54 22)"/><rect x="76" y="16" width="17" height="17" rx="2" fill="#d97706" transform="rotate(25 84 24)"/><rect x="106" y="13" width="19" height="19" rx="2" fill="#b45309" transform="rotate(-5 115 22)"/>`,
     },
@@ -115,7 +115,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
         <tbody>
           <tr><td style="padding:7px 10px;border:1px solid #e2e8f0"><strong style="color:#6b7280">氧化鋁</strong></td><td style="padding:7px 10px;border:1px solid #e2e8f0;text-align:center">2000</td><td style="padding:7px 10px;border:1px solid #e2e8f0;text-align:center">60–320</td><td style="padding:7px 10px;border:1px solid #e2e8f0">木材、金屬、塑膠</td><td style="padding:7px 10px;border:1px solid #e2e8f0;color:#dc2626">不鏽鋼效率低</td></tr>
           <tr style="background:#f8fafc"><td style="padding:7px 10px;border:1px solid #e2e8f0"><strong style="color:#1e293b">碳化矽</strong></td><td style="padding:7px 10px;border:1px solid #e2e8f0;text-align:center">2500</td><td style="padding:7px 10px;border:1px solid #e2e8f0;text-align:center">80–400</td><td style="padding:7px 10px;border:1px solid #e2e8f0">玻璃、陶瓷、石材</td><td style="padding:7px 10px;border:1px solid #e2e8f0;color:#dc2626">禁磨鐵金屬</td></tr>
-          <tr><td style="padding:7px 10px;border:1px solid #e2e8f0"><strong style="color:#b45309">氧化鋯鋁</strong></td><td style="padding:7px 10px;border:1px solid #e2e8f0;text-align:center">2200</td><td style="padding:7px 10px;border:1px solid #e2e8f0;text-align:center">36–120</td><td style="padding:7px 10px;border:1px solid #e2e8f0">鋼鐵、不鏽鋼</td><td style="padding:7px 10px;border:1px solid #e2e8f0;color:#dc2626">精細加工不適合</td></tr>
+          <tr><td style="padding:7px 10px;border:1px solid #e2e8f0"><strong style="color:#b45309">氧化鋯鋁</strong></td><td style="padding:7px 10px;border:1px solid #e2e8f0;text-align:center">略低於氧化鋁</td><td style="padding:7px 10px;border:1px solid #e2e8f0;text-align:center">36–120</td><td style="padding:7px 10px;border:1px solid #e2e8f0">鋼鐵、不鏽鋼</td><td style="padding:7px 10px;border:1px solid #e2e8f0;color:#dc2626">精細加工不適合</td></tr>
           <tr style="background:#f8fafc"><td style="padding:7px 10px;border:1px solid #e2e8f0"><strong style="color:#9f1239">石榴石</strong></td><td style="padding:7px 10px;border:1px solid #e2e8f0;text-align:center">1200</td><td style="padding:7px 10px;border:1px solid #e2e8f0;text-align:center">80–220</td><td style="padding:7px 10px;border:1px solid #e2e8f0">木材精修</td><td style="padding:7px 10px;border:1px solid #e2e8f0;color:#dc2626">禁磨任何金屬</td></tr>
         </tbody>
       </table>
@@ -153,10 +153,10 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
           </svg>
           <div style="margin-top:8px">
             <div style="font-size:12px;color:#64748b;margin-bottom:4px">硬度 HV</div>
-            <div style="height:8px;background:#e2e8f0;border-radius:4px;width:140px">
+            ${a.hv ? `<div style="height:8px;background:#e2e8f0;border-radius:4px;width:140px">
               <div style="height:8px;background:${a.color};border-radius:4px;width:${Math.round(a.hv/2500*140)}px"></div>
-            </div>
-            <div style="font-size:12px;color:${a.color};font-weight:700;margin-top:2px">${a.hv.toLocaleString()} HV</div>
+            </div>` : ''}
+            <div style="font-size:12px;color:${a.color};font-weight:700;margin-top:2px">${a.hv ? a.hv.toLocaleString() + ' HV' : a.hvText}</div>
           </div>
         </div>
         <div style="flex:1;min-width:200px">
