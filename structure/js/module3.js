@@ -588,7 +588,8 @@ advCanvas.addEventListener('pointerdown', e => {
     // 避免重疊節點
     const existing = findNodeNear(px, py);
     if (!existing) {
-      advNodes.push({ id: `N${nodeIdCounter++}`, x: snapped.x, y: snapped.y });
+      // x 和拖曳一樣限制在 0～挑戰跨度內（2026-11-15 三輪檢查：點擊放節點原本沒限制）
+      advNodes.push({ id: `N${nodeIdCounter++}`, x: Math.max(0, Math.min(currentChallenge.targetSpan, snapped.x)), y: snapped.y });
       if (typeof SoundFX !== 'undefined') SoundFX.pop();
       advResult = null;
       updateAdvStats();
