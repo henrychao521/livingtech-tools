@@ -7,7 +7,7 @@ const STEPS = [
   { title: '標位置、固定工件', desc: '用鉛筆在鑽孔位置畫「十字」。金屬鑽孔可用中心衝（center punch）敲一個小凹點，防止偏鑽。工件必須用 C 型夾或桌上虎鉗固定在工作台上，下方墊廢板防止鑽穿桌面。', tip: '雙手鑽孔時，工件絕對不能用手或膝蓋壓——一定要夾。', warn: '工件不固定是最常見的傷害來源。', anim: 'mark' },
   { title: '起鑽：點壓 + 慢速', desc: '雙手握姿勢就位（主手扳機、輔助手托電池底座；有側把手就用側把手，手遠離夾頭）。鑽頭垂直對準鉛筆十字、輕扣扳機，以約 10–20% 的轉速慢速起鑽，讓鑽頭咬入材料。咬入後再逐漸加深扣扳機加速。', tip: '鑽頭必須與工件「90°垂直」——歪斜會偏鑽或斷頭。', warn: null, anim: 'start' },
   { title: '鑽孔：穩定進刀、定時退屑', desc: '保持垂直、穩定進刀（不要太用力推，讓鑽頭自己切）。每鑽 5–10mm 退鑽一次清理鐵屑（pecking）。深孔或硬材料更頻繁退屑。聽到「轉速突然下降」就是進刀太猛。', tip: '木材鑽出來是「捲花」狀，金屬是「螺旋狀屑」，磚石是「粉末」——順利時的訊號。', warn: '進刀過快會折斷鑽頭、燒馬達。', anim: 'drill' },
-  { title: '退鑽 ＆ 收工', desc: '鑽穿後維持正轉、低速垂直抽出，離開工件再放開扳機（反轉只在卡鑽時使用）。檢查孔徑是否符合需求，必要時用大一號鑽頭擴孔或用銼刀修毛邊。最後：拆電池 → 拆鑽頭 → 鑽頭歸位 → 清理工作台。', tip: '鑽完馬上把鑽頭從夾頭取下，避免下次別人誤觸扳機。', warn: '剛鑽完的鑽頭和工件可能很燙，會造成燙傷（OSHA 鑽床訓練講稿：some work pieces may be very hot after drilling）；先等它冷卻，或用鉗子取下，不要直接徒手摸。', anim: 'finish' },
+  { title: '退鑽 ＆ 收工', desc: '鑽穿後維持正轉、低速垂直抽出，離開工件再放開扳機（反轉只在卡鑽時使用）。檢查孔徑是否符合需求，必要時用大一號鑽頭擴孔或用銼刀修毛邊。最後：拆電池 → 拆鑽頭 → 鑽頭歸位 → 清理工作台。', tip: '收工前把鑽頭從夾頭取下（先拆電池、等鑽頭不燙再拆），避免下次別人誤觸扳機。', warn: '剛鑽完的鑽頭和工件可能很燙，會造成燙傷（OSHA 鑽床訓練講稿：some work pieces may be very hot after drilling）；先等它冷卻，或用鉗子取下，不要直接徒手摸。', anim: 'finish' },
 ];
 
 function renderAnim(type) {
@@ -105,12 +105,15 @@ function renderAnim(type) {
       <line x1="200" y1="105" x2="200" y2="125" stroke="#dc2626" stroke-width="2"/>
       <!-- 墊廢板（工件下方，鑽穿時保護桌面、減少背面撕裂） -->
       <rect x="50" y="150" width="300" height="8" fill="#d6a76c"/>
-      <!-- C 型夾：夾桿在工件左緣外，上顎壓工件頂面、下顎頂住廢板底面（2026-11-15 修正：原本夾桿穿過工件、下顎懸空） -->
+      <!-- 工作台（2026-11-15 三輪檢查：文字說固定在工作台上，原圖沒有工作台）：左緣和工件、廢板切齊，C 型夾從台邊夾 -->
+      <rect x="50" y="158" width="320" height="10" fill="#78716c"/>
+      <text x="355" y="166" text-anchor="middle" font-size="8" fill="#fff" font-family="Noto Sans TC">工作台</text>
+      <!-- C 型夾：夾桿在工件與工作台左緣外，上顎壓工件頂面、下顎頂住工作台底面，把工件＋廢板一起固定在台上 -->
       <g transform="translate(44,90)">
-        <rect x="0" y="0" width="6" height="80" fill="#475569"/>
+        <rect x="0" y="0" width="6" height="88" fill="#475569"/>
         <rect x="0" y="0" width="26" height="10" fill="#475569"/>
-        <rect x="0" y="68" width="26" height="10" fill="#475569"/>
-        <circle cx="18" cy="74" r="6" fill="#1e293b"/>
+        <rect x="0" y="78" width="26" height="10" fill="#475569"/>
+        <circle cx="18" cy="83" r="5" fill="#1e293b"/>
       </g>
       <text x="200" y="185" text-anchor="middle" font-size="11" fill="#444" font-family="Noto Sans TC">畫十字、夾緊工件、墊廢板</text>
     </svg>`,
@@ -238,7 +241,7 @@ stepProgressEl.textContent = `已學習 ${seenSteps.size} / ${STEPS.length} 步`
   const SCREWS = [
     { id: 'small', name: 'M3 / 細螺絲', mod: -1 },
     { id: 'mid',   name: 'M4–M5 / 標準', mod: 0 },
-    { id: 'large', name: 'M6+ / 粗牙', mod: 2 },
+    { id: 'large', name: 'M6+ / 粗螺絲', mod: 2 },
   ];
 
   let selMat = null, selScrew = null;

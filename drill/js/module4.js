@@ -313,7 +313,10 @@ function showResult() {
     if (p.heatScore > 1.2) issues.push('有點熱');
     if (p.biasScore > 0.3) issues.push('略偏');
     if (p.match !== 'OK') issues.push('鑽頭非最佳');
-    if (p.cutLabel !== '理想') issues.push(`轉速${p.cutLabel}`);
+    // 2026-11-15 三輪檢查：小直徑鑽頭在滑桿最高轉速仍到不了理想切削速度，是物理限制，不再叫學生「轉速太慢」（同鑽床模組 4）
+    const atMaxRpm = p.rpm >= (parseInt(els.rpm.max) || 2000);
+    if (p.cutLabel === '太慢' && atMaxRpm) issues.push(`已是最高轉速，${p.dia} mm 小鑽頭的切削速度到不了理想範圍是正常的`);
+    else if (p.cutLabel !== '理想') issues.push(`轉速${p.cutLabel}`);
     msg = `⚠ 可接受但不理想：${issues.join('、')}。耗時 ${dur} 秒。`;
   } else {
     level = 'good';

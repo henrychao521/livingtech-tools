@@ -26,8 +26,8 @@ function renderAnim(type) {
         <rect x="40" y="80" width="50" height="50" fill="#a16207"/><text x="65" y="148" text-anchor="middle">60</text><text x="65" y="162" text-anchor="middle" fill="#666" font-size="9">粗磨</text>
         <rect x="105" y="80" width="50" height="50" fill="#92400e"/><text x="130" y="148" text-anchor="middle">120</text><text x="130" y="162" text-anchor="middle" fill="#666" font-size="9">中磨</text>
         <rect x="170" y="80" width="50" height="50" fill="#78350f"/><text x="195" y="148" text-anchor="middle">180</text><text x="195" y="162" text-anchor="middle" fill="#666" font-size="9">細磨</text>
-        <rect x="235" y="80" width="50" height="50" fill="#451a03"/><text x="260" y="148" text-anchor="middle">240</text><text x="260" y="162" text-anchor="middle" fill="#666" font-size="9">精修</text>
-        <rect x="300" y="80" width="50" height="50" fill="#1c0f02"/><text x="325" y="148" text-anchor="middle">320</text><text x="325" y="162" text-anchor="middle" fill="#666" font-size="9">拋光</text>
+        <rect x="235" y="80" width="50" height="50" fill="#451a03"/><text x="260" y="148" text-anchor="middle">240</text><text x="260" y="162" text-anchor="middle" fill="#666" font-size="9">細磨</text>
+        <rect x="300" y="80" width="50" height="50" fill="#1c0f02"/><text x="325" y="148" text-anchor="middle">320</text><text x="325" y="162" text-anchor="middle" fill="#666" font-size="9">精修拋光</text>
       </g>
       <text x="200" y="200" text-anchor="middle" font-size="11" fill="#444">循序漸進，不能跳級</text>
     </svg>`,

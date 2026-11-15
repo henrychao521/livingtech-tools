@@ -185,7 +185,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
     {
       id: 'belt', name: '帶式砂磨機', en: 'Belt Sander', color: '#7C3AED',
       photo: { url: '../assets/img/belt-sander.jpg', credit: 'CC0 · Arp，Wikimedia Commons', link: 'https://commons.wikimedia.org/wiki/File:Bandslijpmachine_hobbykwaliteit_(Westfalia).jpg' },
-      desc: '使用環形砂帶套在前後兩個滾輪上，砂帶持續單向移動。去料速度最快，適合大面積平面磨削、去漆、整平。',
+      desc: '使用環形砂帶套在前後兩個滾輪上，砂帶持續單向移動。適合大面積平面磨削、去漆、整平。',
       specs: '砂帶規格：桌上型常見 100×915mm（4×36 吋）或 150×1220mm（6×48 吋）；線速度：每分鐘數百公尺（原廠標示多在 400–650 m/min，依機型而異，見下方延伸補充）',
       safety: [
         { c:'#dc2626', t:'砂帶內側有箭頭方向印記，必須對齊滾輪旋轉方向安裝——裝反時搭接接縫容易在運轉中被掀起、撕裂，砂帶很快就壞，甚至斷裂。' },
@@ -306,7 +306,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
       </table>
     </div>
     <ul style="font-size:13.5px;color:#374151;line-height:1.8;margin:12px 0 0;padding-left:20px">
-      <li><strong>看得出的差異：</strong>桌上型的砂帶線速度大多落在每分鐘 400–650 公尺；砂帶越寬、砂盤越大的機型，馬達通常也越大（1/3 → 3/4 馬力）。砂盤越大，轉速反而越低，因為外緣的線速度已經很快。</li>
+      <li><strong>看得出的差異：</strong>桌上型的砂帶線速度大多落在每分鐘 400–650 公尺；砂帶越寬、砂盤越大的機型，馬達通常也越大（1/3 → 3/4 馬力）。砂盤越大，轉速通常越低（表中也有例外，例如力山 BD69 砂盤比 BD46A 大、轉速卻較高），因為盤越大、同轉速下外緣的線速度越快。</li>
       <li><strong>單位換算：</strong>美國原廠常用 ft/min（SFPM，每分鐘英尺），乘以 0.3048 就是 m/min；1 馬力（HP）約 746 W。美規機台有時只標電流（A），要換算成瓦數才能和其他機型比較，不能直接看數字大小。</li>
       <li><strong>尺寸寫法：</strong>「4×36 吋」指砂帶寬 4 吋、周長 36 吋，買砂帶時兩個數字都要對。WEN 的速度是「無負載」數值，壓上工件後會變慢。</li>
     </ul>`;

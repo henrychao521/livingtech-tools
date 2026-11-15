@@ -209,7 +209,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
     {
       id: 'wood', name: '木工三尖鑽頭（Brad Point）', color: '#a16207',
       material: '木材 · 合板 · MDF',
-      belt: 'P4–P5（1700–2400 RPM）', tip: '中心定位尖 + 螺旋刃',
+      belt: '依材料：軟木 P4–P5、硬木／合板 P3–P4、MDF P3–P5（見速查表）', tip: '中心定位尖 + 螺旋刃',
       desc: '前端有銳利的中心定位尖，確保不偏鑽；外緣切刃先劃破木纖維，螺旋槽快速排出木屑。木材鑽孔首選，孔邊緣整潔。',
       note: '木工鑽頭遇金屬會立刻崩刃——材料混用前務必確認鑽頭種類。',
       svg: `<rect x="10" y="44" width="140" height="12" rx="2" fill="#d97706"/>
