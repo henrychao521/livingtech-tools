@@ -175,7 +175,7 @@ const QUESTS = [
   { id: 'q_play', text: '播放一次聲音', hint: '記得先把裝置音量調小', test: () => played },
   { id: 'q_oct',  text: '找到高八度：把頻率調成 880 Hz，確認音名同樣是 A', hint: '可直接按「↑ 高八度」',
     test: () => Math.abs(state.f - 880) <= 5 },
-  { id: 'q_tim',  text: '四種音色都看過波形', hint: '點右邊四張卡片', test: () => seenTimbres.size === 4 },
+  { id: 'q_tim',  text: '四種音色都看過波形', hint: '點「泛音配方（決定音色）」的四張卡片', test: () => seenTimbres.size === 4 },
   { id: 'q_amp',  text: '證明「振幅只改響度、不改音高」：把振幅調到很小與最大，觀察波的疏密沒變',
     hint: '把振幅拉到很小（例如 10%）再拉到 100%', test: () => ampMin && ampMax },
 ];

@@ -5,7 +5,7 @@ function saveP(p) { localStorage.setItem(PK, JSON.stringify(p)); }
 
 const OPS = [
   { id: 'cut', ico: '✂️', name: '切割 Cut', col: '#DC2626', sw: '#DC2626',
-    what: '雷射沿著線走，能量足以<strong>穿透整塊板材</strong>，把件切下來。',
+    what: '雷射沿著線走，能量足以<strong>穿透整塊板材</strong>，把工件切下來。',
     param: '慢速 × 高功率（3 mm 合板約 20 mm/s、65%）',
     use: '外框、內部挖空、卡榫孔。',
     note: '線條必須是<strong>向量路徑</strong>；點陣圖無法切割。' },

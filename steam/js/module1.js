@@ -90,7 +90,7 @@ function renderParity() {
   document.getElementById('pbits').innerHTML = pbits.map((b, i) =>
     `<div class="bit"><div class="bit-box ${b ? 'on' : ''}" data-p="${i}"
       style="${b !== ORIGINAL[i] ? 'border-color:#ef4444;box-shadow:0 0 12px rgba(239,68,68,.6)' : ''}">${b}</div>
-     <div class="bit-w" style="color:${b !== ORIGINAL[i] ? '#ef4444' : '#64748b'}">${b !== ORIGINAL[i] ? '翻轉!' : 'bit' + i}</div></div>`).join('');
+     <div class="bit-w" style="color:${b !== ORIGINAL[i] ? '#ef4444' : '#64748b'}">${b !== ORIGINAL[i] ? '翻轉!' : 'bit' + (7 - i)}</div></div>`).join('');
   document.getElementById('pbit').textContent = SENT_PARITY;
 
   const now = parityOf(pbits);

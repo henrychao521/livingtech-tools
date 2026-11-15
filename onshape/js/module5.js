@@ -38,7 +38,11 @@ const quizDiv = document.getElementById('err-quiz');
 const shuffle = arr => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
 order.forEach((qi, n) => {
   const Q = SHUFFLED_QUESTIONS[qi], i = qi;
-  const opts = shuffle(ERRORS.filter(o => o.id !== Q.id)).slice(0, 3);
+  // 2026-11-15 三輪檢查：gap／overlap／overshoot 的錯誤版草圖都有藍線（藍＝未完全定義），
+  // 「限制條件不足」放進這三題也說得通、會變成兩個答案，所以這三題和 under 題互相不當干擾選項
+  const BLUE_SET = ['gap', 'overlap', 'overshoot'];
+  const conflict = o => (BLUE_SET.includes(Q.id) && o.id === 'under') || (Q.id === 'under' && BLUE_SET.includes(o.id));
+  const opts = shuffle(ERRORS.filter(o => o.id !== Q.id && !conflict(o))).slice(0, 3);
   opts.push(ERRORS.find(o => o.id === Q.id));
   shuffle(opts);
 

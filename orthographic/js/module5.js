@@ -312,12 +312,16 @@ function drawSilhouette(cv, grid2d, color = '#6366F1', diffMask = null) {
   }
 }
 
-// 計算兩個 silhouette 的匹配度 0~1
+// 計算兩個 silhouette 的匹配度 0~1：有方塊的格子「交集 ÷ 聯集」
+// （2026-11-15 三輪檢查：原本逐格相同的比例連空格也算分，一塊都沒放就顯示 59%）
 function calcMatch(a, b) {
   const n = a.length;
-  let same = 0, total = n * n;
-  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (a[r][c] === b[r][c]) same++;
-  return same / total;
+  let inter = 0, union = 0;
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    if (a[r][c] && b[r][c]) inter++;
+    if (a[r][c] || b[r][c]) union++;
+  }
+  return union === 0 ? 1 : inter / union;
 }
 
 // 計算差異 mask（標出 a 比 b 多的格子，紅色顯示）

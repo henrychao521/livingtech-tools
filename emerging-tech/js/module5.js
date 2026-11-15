@@ -28,7 +28,8 @@ const DATA_MODES = [
     risk: 5, note: '這是風險最高的設計，通常需要「個別、明確、可撤回」的同意。' },
 ];
 
-const state = { act: 'rest', fit: 55, pos: 70, tattoo: false, cold: false, dataMode: null };
+// 2026-11-15 三輪檢查：起始配戴條件改成偏鬆、腕骨附近（原本 55／70 已接近最佳，一點「跑步」誤差就只有 8 bpm、挑戰 2 自動過關）
+const state = { act: 'rest', fit: 30, pos: 40, tattoo: false, cold: false, dataMode: null };
 
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 const progEl = document.getElementById('prog'), nextBtn = document.getElementById('next-btn');
@@ -102,7 +103,7 @@ const QUESTS = [
     test: (r) => r.err >= 20 },
   { id: 'q_good', text: '在「跑步」狀態下，把誤差壓到 10 bpm 以內', hint: '鬆緊調到適中、往手臂上方戴、排除刺青與冰冷',
     test: (r) => state.act === 'run' && r.err <= 10 },
-  { id: 'q_data', text: '三種資料流向設計都看過，並理解其取捨', hint: '點選下方三張卡片',
+  { id: 'q_data', text: '三種資料流向設計都看過，並理解其取捨', hint: '點選「資料要放在哪裡？」的三張卡片',
     test: () => seenModes.size === 3 },
 ];
 const done = new Set(loadP().module5_quests || []);

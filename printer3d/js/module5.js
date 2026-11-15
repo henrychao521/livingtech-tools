@@ -440,7 +440,7 @@ if ('IntersectionObserver' in window) {
       cube: 'elephant-foot',
       question: '校正立方體底部寬出來像「象腳」，要調什麼？',
       options: [
-        { text: '熱床溫度太高 → 降低 5–10°C', correct: true, explain: '正解！底層遇熱床高溫 PLA 軟化擠扁。把熱床降到 55–60°C（PLA）即可。也可以提高 Z 軸首層高度。' },
+        { text: '熱床溫度太高 → 降低 5–10°C', correct: true, explain: '底層遇熱床高溫 PLA 軟化擠扁。把熱床降到 55–60°C（PLA）即可。也可以提高 Z 軸首層高度。' },
         { text: '提高列印速度', correct: false },
         { text: '加大層高', correct: false },
         { text: '換新噴嘴', correct: false },
@@ -450,7 +450,7 @@ if ('IntersectionObserver' in window) {
       cube: 'corner-warp',
       question: '立方體邊角從熱床翹起，主要原因？',
       options: [
-        { text: '熱床溫度不足 + 沒附著輔助', correct: true, explain: '正解！PLA 熱床 60°C、ABS 100°C；可加 Brim（邊緣）增加底面、塗一層膠水、或關閉外殼風扇。' },
+        { text: '熱床溫度不足 + 沒附著輔助', correct: true, explain: 'PLA 熱床 60°C、ABS 100°C；可加 Brim（邊緣）增加底面、塗一層膠水、或關閉外殼風扇。' },
         { text: '層高太薄', correct: false },
         { text: '速度太慢', correct: false },
         { text: '線材受潮', correct: false },
@@ -460,7 +460,7 @@ if ('IntersectionObserver' in window) {
       cube: 'stringing',
       question: '立方體側面有許多細絲毛刺，要調什麼？',
       options: [
-        { text: '增加回抽距離（retraction）+ 降低噴頭溫度 5°C', correct: true, explain: '正解！回抽不足 + 溫度太高造成「牽絲」。Bowden 系統建議回抽約 4–7mm，直接擠出（Direct）約 0.5–2mm。也檢查線材是否受潮。' },
+        { text: '增加回抽距離（retraction）+ 降低噴頭溫度 5°C', correct: true, explain: '回抽不足 + 溫度太高造成「牽絲」。Bowden 系統建議回抽約 4–7mm，直接擠出（Direct）約 0.5–2mm。也檢查線材是否受潮。' },
         { text: '提高熱床溫度', correct: false },
         { text: '換大噴嘴', correct: false },
         { text: '增加層高', correct: false },
@@ -470,7 +470,7 @@ if ('IntersectionObserver' in window) {
       cube: 'gappy-top',
       question: '立方體頂層有孔洞、縫隙（頂層沒封好），要怎麼解？',
       options: [
-        { text: '增加頂層數（top layers）至 4–5 層 + 提高 infill 密度到 20%+', correct: true, explain: '正解！頂層太少（< 3）或填充太稀（< 15%）支撐不住表面。也可開啟 ironing（熨平）功能讓表面更平滑。' },
+        { text: '增加頂層數（top layers）至 4–5 層 + 提高 infill 密度到 20%+', correct: true, explain: '頂層太少（< 3）或填充太稀（< 15%）支撐不住表面。也可開啟 ironing（熨平）功能讓表面更平滑。' },
         { text: '降低列印速度', correct: false },
         { text: '降低熱床溫度', correct: false },
         { text: '增加回抽距離（retraction）', correct: false },
@@ -480,7 +480,7 @@ if ('IntersectionObserver' in window) {
       cube: 'small-cube',
       question: '列印出來是 19.6mm 而非 20mm（小 2%），要怎麼校正？',
       options: [
-        { text: '先檢查皮帶張力與齒輪，再用切片軟體做尺寸補償', correct: true, explain: '正解！2% 的尺寸誤差，常見原因是皮帶太鬆、齒輪螺絲打滑，或是線材冷卻收縮、擠出線寬造成的偏差，所以先排除機構問題，再到切片軟體做尺寸補償。注意：X/Y 軸的 steps/mm（馬達每走 1mm 要幾步）是由機構算出來的，例如 1.8° 馬達、16 微步、GT2 皮帶（節距 2mm）配 20 齒齒輪：200×16÷(2×20)＝80。只要零件沒換，就不應該依一次量測去改韌體數值。' },
+        { text: '先檢查皮帶張力與齒輪，再用切片軟體做尺寸補償', correct: true, explain: '2% 的尺寸誤差，常見原因是皮帶太鬆、齒輪螺絲打滑，或是線材冷卻收縮、擠出線寬造成的偏差，所以先排除機構問題，再到切片軟體做尺寸補償。注意：X/Y 軸的 steps/mm（馬達每走 1mm 要幾步）是由機構算出來的，例如 1.8° 馬達、16 微步、GT2 皮帶（節距 2mm）配 20 齒齒輪：200×16÷(2×20)＝80。只要零件沒換，就不應該依一次量測去改韌體數值。' },
         { text: '提高列印溫度', correct: false },
         { text: '增加 wall 層數', correct: false },
         { text: '改韌體的 steps/mm，把 80 改成 81.6', correct: false },

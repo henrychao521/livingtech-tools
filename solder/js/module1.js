@@ -35,7 +35,7 @@ const PARTS = {
     photo: '../assets/livingtech-photos/iron-stand.jpeg',
     name: '烙鐵架（Stand）',
     role: '安全擺放',
-    desc: '金屬底座 + 螺旋彈簧，讓加熱中的烙鐵有安全停放處。烙鐵離手必須立刻放架上，**絕對不可以**直接放桌面或紙上。',
+    desc: '金屬底座 + 螺旋彈簧，讓加熱中的烙鐵有安全停放處。烙鐵離手必須立刻放架上，<strong>絕對不可以</strong>直接放桌面或紙上。',
     fact: '直接放桌面是焊接最常見的火災與燙傷成因之一（依 Illinois DRS、MIT EHS 等安全教材）。'
   },
   sponge: {
@@ -242,7 +242,7 @@ document.querySelectorAll('.part-chip').forEach(c => {
         { name: '有鉛錫（Sn63Pb37）', badge:'🟡', color:'#d97706',
           mp:'183°C', temp:'315–343°C', skill:'⭐ 新手首選',
           pro:'熔點低、流動性佳、焊點光亮、好學習',
-          con:'含鉛（對人體有毒，學後洗手）',
+          con:'含鉛（對人體有毒，焊後洗手）',
           note:'課堂常用這一種。焊完務必洗手，不要用手摸口鼻，焊接區不飲食。' },
         { name: '無鉛錫（SAC305）', badge:'🟢', color:'#16a34a',
           mp:'約 217–221°C', temp:'371–400°C', skill:'⭐⭐ 進階',

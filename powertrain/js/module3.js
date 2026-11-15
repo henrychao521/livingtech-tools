@@ -41,4 +41,6 @@ function selectStep(i) {
 window.selectStep = selectStep;
 selectStep(0);
 stepProgressEl.textContent = `已學習 ${seenSteps.size} / ${STEPS.length} 步`;
+// 2026-11-15 三輪檢查：重新進入本頁時，依已存進度還原「下一關」（原本只在新看到第 8 步的當下解鎖）
+if (seenSteps.size === STEPS.length || loadP().module3) { nextBtn.style.opacity = 1; nextBtn.style.pointerEvents = 'auto'; }
 if (typeof SequencePuzzle === 'function') SequencePuzzle({ mountId: 'seq-puzzle', items: STEPS.map((s, i) => ({ id: i, label: `${i + 1}. ${s.title}` })), onPass: () => { const p = loadP(); p.module3_puzzle = true; saveP(p); showToast('🧩 排序通過！', 'good'); } });

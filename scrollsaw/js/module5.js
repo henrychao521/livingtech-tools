@@ -387,7 +387,7 @@ function pathLength(pts) {
   return len;
 }
 
-// 找出轉角超過 60° 的頂點。封閉圖樣（首尾同一點）的起點也要檢查：用「最後一段」和「第一段」算轉角；
+// 找出轉角超過 50° 的頂點（2026-11-15 三輪檢查：原本 60°，齒輪齒根 57°、四芒星內凹 58° 的內角都沒標到，和「齒根尖角鑽釋放孔」的提示相反）。封閉圖樣（首尾同一點）的起點也要檢查：用「最後一段」和「第一段」算轉角；
 // 連續重複的點（零長度線段）跳過，改用前後第一個不重合的點算方向
 function findSharpAngleIndices(pts) {
   const result = [];
@@ -407,7 +407,7 @@ function findSharpAngleIndices(pts) {
     const a2 = Math.atan2(y3 - y2, x3 - x2);
     let diff = Math.abs(a2 - a1);
     if (diff > Math.PI) diff = Math.PI * 2 - diff;
-    if (diff > Math.PI / 3) result.push(i);
+    if (diff > 5 * Math.PI / 18) result.push(i);
   }
   return result;
 }

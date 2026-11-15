@@ -105,13 +105,15 @@ function update() {
   // 2026-10 審查：建議要看目前選了什麼，不能固定一句（已選合作爬或射擊機構時原本仍建議升級成同一項）
   const ORDER_END = ['park', 'climb', 'harmony'];
   const nextEnd = ORDER_END[ORDER_END.indexOf(CONFIG.end) + 1];
-  const endTip = nextEnd
-    ? `可考慮把 endgame 升級為${ENDS[nextEnd].name}（+${ENDS[nextEnd].score - e.score} 分）。`
-    : 'endgame 已是最高的合作爬，下一步可強化自動期或提高機構可靠度。';
   const up = bestUpgrade(CONFIG);
   const upTip = up
     ? `建議：照這個計分模型，目前只改一項時加分最多的是把${up.label}（約 +${up.gain.toFixed(1)} 分）；實際還要一併考量設計難度與可靠度。`
     : '建議：這個計分模型裡已經沒有單獨改一項就能加分的選擇，下一步先提高可靠度。';
+  // 2026-11-15 三輪檢查：已選合作爬時原本固定建議「強化自動期或提高可靠度」，但已選多任務自動程式時沒有可強化的選項，
+  // 可靠度也不是可調項目；改用和下面同一套「只改一項加分最多」的實算建議
+  const endTip = nextEnd
+    ? `可考慮把 endgame 升級為${ENDS[nextEnd].name}（+${ENDS[nextEnd].score - e.score} 分）。`
+    : 'endgame 已是最高的合作爬。' + (up ? upTip : '');
   let rec = '';
   let recClass = '';
   if (totalScore >= 55) {
@@ -124,7 +126,9 @@ function update() {
     rec = '⚠️ <strong>基本配置！</strong>能比賽但難拿名次。' + upTip;
     recClass = 'warn';
   } else {
-    rec = '❌ <strong>太基礎了！</strong>這套配置在大部分賽季可能僅能 mobility + park。至少升級一個項目。' + upTip;
+    // 2026-11-15 三輪檢查：只有真的選「走出起點＋Park」才說「僅能 mobility + park」，選了爬桿或得分型自動程式時不這樣講
+    const onlyBasic = CONFIG.auto === 'basic' && CONFIG.end === 'park';
+    rec = '❌ <strong>太基礎了！</strong>' + (onlyBasic ? '這套配置在大部分賽季可能僅能 mobility + park。' : '這套配置總分偏低。') + '至少升級一個項目。' + upTip;
     recClass = 'bad';
   }
   // 額外提醒

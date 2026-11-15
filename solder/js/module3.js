@@ -74,6 +74,8 @@ function saveSolderProgress(p) {
 
 const savedProg = loadSolderProgress();
 if (savedProg.module3_seen) savedProg.module3_seen.forEach(i => seenSteps.add(i));
+// 2026-11-15 三輪檢查：重新進頁時進度文字也依已存進度顯示（原本只在 markDone 更新，停在 HTML 預設 0 / 8）
+stepProgressEl.textContent = `已學習 ${seenSteps.size} / 8 步`;
 // 已完成過本模組：重新整理或回頭複習時，下一關維持解鎖
 if (savedProg.module3) {
   document.getElementById('next-btn').style.opacity = 1;

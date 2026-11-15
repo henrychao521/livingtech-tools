@@ -78,7 +78,8 @@ function draw(res) {
   }
 
   // 焦黑程度（依超出量）
-  const over = Math.max(0, res.r - 1.2);
+  // 焦黑從「切透但焦黑」的門檻 1.45 才開始畫（2026-11-15 三輪檢查：原本 1.2，判定還說「邊緣乾淨」時圖上已經焦黑）
+  const over = Math.max(0, res.r - 1.45);
   if (over > 0) {
     const spread = Math.min(46, over * 34);
     const g = ctx.createLinearGradient(cutX - spread, 0, cutX + spread, 0);

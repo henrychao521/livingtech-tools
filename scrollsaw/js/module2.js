@@ -1,6 +1,7 @@
 // 模組 2：安全規範闖關
 let dressupScore = 0;
 let dressupErrors = 0;
+let dressupDone = false;   // 2026-11-15 三輪檢查：零失誤過關、情境題出現後，不再計失誤或顯示「要重做」
 let scenarioScore = 0;
 
 // 配備放上後在角色身上顯示的視覺元素
@@ -154,6 +155,7 @@ zones.forEach(zone => {
 
 function handleDrop(zone) {
   if (!dragged) return;
+  if (dressupDone) { dragged = null; return; }
   if (dragged.classList.contains('placed')) { dragged = null; return; }  // 2026-09-26 審查：避免重複加分
   const accept = zone.dataset.accept;
   const id = dragged.dataset.id;
@@ -237,6 +239,7 @@ function checkDressupComplete() {
         `<div class="feedback error">服儀檢查過程中拖了 ${dressupErrors} 次危險配備（手套、手機、飾品都不是安全配備）。這一關要零失誤才算通過，請重做一次。<br><button type="button" class="btn btn-primary" style="margin-top:12px" onclick="location.reload()">重做服儀檢查</button></div>`;
       return;
     }
+    dressupDone = true;
     if (typeof SoundFX !== 'undefined') SoundFX.unlock();
     document.getElementById('dressup-feedback').innerHTML =
       `<div class="feedback success">🎉 服儀檢查完成！${dressupErrors > 0 ? `（過程中錯誤 ${dressupErrors} 次，注意這些是常見的危險裝備）` : '一次到位，太棒了'}</div>`;

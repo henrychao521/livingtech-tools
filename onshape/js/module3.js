@@ -161,7 +161,7 @@ function playMasterDemo() {
     .add({ targets: '#m3-axes', opacity: [0, 0.8], duration: 400 })
     .add({ duration: 400 })
     .add({ targets: label, opacity: [1, 1], duration: 100,
-      begin: () => { label.textContent = '② Part Studio + 3 大平面'; num.textContent = 'Step 2-3 / 8'; } })
+      begin: () => { label.textContent = '② Part Studio + 3 大平面'; num.textContent = 'Step 2 / 8'; } })
     .add({ targets: '#m3-plane-top', opacity: [0, 0.7], duration: 400 })
     .add({ targets: '#m3-plane-front', opacity: [0, 0.6], duration: 400 }, '-=200')
     .add({ targets: '#m3-plane-right', opacity: [0, 0.6], duration: 400 }, '-=200')

@@ -136,14 +136,14 @@ const CONCEPTS = [
     visual: `<svg viewBox="0 0 290 110" width="100%" style="background:#F1F5F9;border-radius:6px;display:block">
       <line x1="20" y1="18" x2="130" y2="18" stroke="#1E1B4B" stroke-width="2.4"/>
       <text x="140" y="22" font-size="10" fill="#1E1B4B" font-weight="700">粗實線　0.5mm　可見輪廓</text>
-      <line x1="20" y1="42" x2="130" y2="42" stroke="#1E1B4B" stroke-width="1.2" stroke-dasharray="7 3"/>
+      <line x1="20" y1="42" x2="130" y2="42" stroke="#1E1B4B" stroke-width="1.7" stroke-dasharray="7 3"/>
       <text x="140" y="46" font-size="10" fill="#1E1B4B" font-weight="700">虛線（中）0.35mm　不可見</text>
-      <line x1="20" y1="66" x2="130" y2="66" stroke="#1E1B4B" stroke-width="1" stroke-dasharray="14 2 2 2"/>
+      <line x1="20" y1="66" x2="130" y2="66" stroke="#1E1B4B" stroke-width="0.85" stroke-dasharray="14 2 2 2"/>
       <text x="140" y="70" font-size="10" fill="#1E1B4B" font-weight="700">中心線（細）0.18mm　對稱軸</text>
       <g>
-        <line x1="20" y1="90" x2="100" y2="90" stroke="#1E1B4B" stroke-width="0.7"/>
-        <line x1="20" y1="87" x2="20" y2="93" stroke="#1E1B4B" stroke-width="0.7"/>
-        <line x1="100" y1="87" x2="100" y2="93" stroke="#1E1B4B" stroke-width="0.7"/>
+        <line x1="20" y1="90" x2="100" y2="90" stroke="#1E1B4B" stroke-width="0.85"/>
+        <line x1="20" y1="87" x2="20" y2="93" stroke="#1E1B4B" stroke-width="0.85"/>
+        <line x1="100" y1="87" x2="100" y2="93" stroke="#1E1B4B" stroke-width="0.85"/>
         <!-- 兩端實心箭頭 -->
         <polygon points="20,90 27,87.5 27,92.5" fill="#1E1B4B"/>
         <polygon points="100,90 93,87.5 93,92.5" fill="#1E1B4B"/>
@@ -185,7 +185,7 @@ const CONCEPTS = [
   },
   {
     name: '剖視圖（補充）', icon: '🔪',
-    desc: '物體內部複雜時，「假想切開」展示內部結構。\n在相鄰視圖用粗鏈線標出剖切位置（如 A-A，箭頭指觀看方向），切到的材料用 45° 剖面線表示。',
+    desc: '物體內部複雜時，「假想切開」展示內部結構。\n在相鄰視圖用割面線（細鏈線，兩端與轉角處加粗）標出剖切位置（如 A-A，箭頭指觀看方向），切到的材料用 45° 剖面線表示。',
     detail: '常見剖視圖：全剖、半剖、局部剖。塑膠模具、引擎內部都用剖視。',
     visual: `<svg viewBox="0 0 240 168" width="100%" style="background:#F1F5F9;border-radius:6px;display:block" role="img" aria-label="剖視圖示意：俯視圖上的 A-A 剖切線，外觀正視圖用虛線，A-A 剖視圖把切到的材料畫上 45 度剖面線">
       <defs>
@@ -196,11 +196,13 @@ const CONCEPTS = [
           <path d="M0,0 L6,3 L0,6 Z" fill="#DC2626"/>
         </marker>
       </defs>
-      <!-- 左上：俯視圖。方塊中央有一個上下貫穿的圓孔（Ø36）。粗鏈線 A-A＝剖切平面，箭頭指向觀看方向（往後看）-->
+      <!-- 左上：俯視圖。方塊中央有一個上下貫穿的圓孔（Ø36）。割面線 A-A＝剖切平面（細鏈線、兩端加粗，CNS 3），箭頭指向觀看方向（往後看）-->
       <g transform="translate(20,8)">
         <rect x="0" y="0" width="80" height="44" fill="#E0E7FF" stroke="#1E1B4B" stroke-width="1.4"/>
         <circle cx="40" cy="22" r="18" fill="#F1F5F9" stroke="#1E1B4B" stroke-width="1.4"/>
-        <line x1="-10" y1="22" x2="90" y2="22" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="8 2 2 2"/>
+        <line x1="-10" y1="22" x2="90" y2="22" stroke="#DC2626" stroke-width="0.5" stroke-dasharray="8 2 2 2"/>
+        <line x1="-10" y1="22" x2="-2" y2="22" stroke="#DC2626" stroke-width="1.4"/>
+        <line x1="82" y1="22" x2="90" y2="22" stroke="#DC2626" stroke-width="1.4"/>
         <line x1="-6" y1="22" x2="-6" y2="12" stroke="#DC2626" stroke-width="1.2" marker-end="url(#cutArrow)"/>
         <line x1="86" y1="22" x2="86" y2="12" stroke="#DC2626" stroke-width="1.2" marker-end="url(#cutArrow)"/>
         <text x="-17" y="10" font-size="9" fill="#DC2626" font-weight="700">A</text>
