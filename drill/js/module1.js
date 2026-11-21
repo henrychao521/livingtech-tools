@@ -90,7 +90,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
     {
       id: 'wood', name: '木工螺旋', color: '#a16207',
       material: '木材 · 夾板 · MDF',
-      rpm: '中低速（800–1500 RPM，大直徑再放慢）', tip: '中心尖（定位針）',
+      rpm: '中速（800–1500 RPM，大直徑再放慢）', tip: '中心尖（定位針）',
       desc: '最前端有細長定位尖，起鑽零偏移。螺旋刀翼設計，快速切削木纖維並把木屑往外排。深孔木材鑽孔首選。鑽金屬會馬上崩刃。',
       photo: { url: '../assets/photos/group-of-drill-bits.webp', caption: '各式鑽頭組合：左側螺旋型即為木工用鑽頭', page: 'https://commons.wikimedia.org/wiki/File:Group_of_drill_bits.jpg', license: 'CC BY-SA 3.0 · Mo7amedsalim / Wikimedia Commons' },
       svg: `<rect x="10" y="44" width="130" height="12" rx="2" fill="#a16207"/>

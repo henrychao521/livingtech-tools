@@ -88,11 +88,16 @@ function renderAnim(type) {
     </svg>`,
     height: `<svg viewBox="0 0 400 220" style="width:90%;max-width:380px">
       <rect x="190" y="20" width="20" height="180" fill="#9ca3af"/>
-      <rect x="120" y="80" width="160" height="20" fill="#14532D"/>
-      <path d="M 280 90 L 300 90 L 295 75 M 280 90 L 300 90 L 295 105" stroke="#22c55e" stroke-width="2" fill="none"/>
-      <text x="310" y="93" font-size="11" fill="#22c55e" font-weight="700">調高度</text>
+      <!-- 2026-11-21 三輪檢查：原本工作台頂面 y=80 正好頂到鑽尖、也沒有工件；工作台下移到 y=110，台上放工件（頂面 y=100），鑽尖 y=80 和工件留 20 px 間隙標「1–2cm」 -->
+      <rect x="120" y="110" width="160" height="20" fill="#14532D"/>
+      <rect x="150" y="100" width="100" height="10" fill="#a16207"/>
+      <path d="M 280 120 L 300 120 L 295 105 M 280 120 L 300 120 L 295 135" stroke="#22c55e" stroke-width="2" fill="none"/>
+      <text x="310" y="123" font-size="11" fill="#22c55e" font-weight="700">調高度</text>
       <rect x="170" y="50" width="60" height="20" fill="#6b7280"/>
       <polygon points="195,70 205,70 200,80" fill="#374151"/>
+      <line x1="204" y1="80" x2="222" y2="80" stroke="#0891b2" stroke-width="1"/>
+      <line x1="218" y1="80" x2="218" y2="100" stroke="#0891b2" stroke-width="1.5"/>
+      <text x="224" y="94" font-size="10" fill="#0891b2" font-weight="700">1–2cm</text>
       <text x="200" y="205" text-anchor="middle" font-size="11" fill="#444">鑽頭尖距工件約 1–2cm，留足主軸行程</text>
     </svg>`,
     drill: `<svg viewBox="0 0 400 220" style="width:90%;max-width:380px">

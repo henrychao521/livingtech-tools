@@ -205,7 +205,7 @@ function makeEmptyGrid() {
 function buildRound3() {
   const root = document.getElementById('round-3');
   root.innerHTML = `
-    <p style="font-size:13.5px;color:#475569;margin-bottom:14px">這是這個模組最 game 的關卡！在 3×3×3 網格內，<strong>左鍵</strong>點空格加方塊、<strong>右鍵</strong>移除方塊，目標是讓三個視圖完全符合右下角的「目標」。比對 100% 才過關。</p>
+    <p style="font-size:13.5px;color:#475569;margin-bottom:14px">這是這個模組最 game 的關卡！在 3×3×3 網格內，<strong>點空格</strong>加方塊；要移除先按「<strong>➖ 刪方塊</strong>」再點方塊（電腦也可直接按右鍵），按「➕ 加方塊」切回來繼續加。目標是讓正視、右側視、俯視都和旁邊綠色的「目標」完全相同。比對 100% 才過關。</p>
     <div id="r3-content"></div>
   `;
   const content = document.getElementById('r3-content');

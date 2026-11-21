@@ -54,7 +54,9 @@ function calc() {
   // 下一級粒度建議
   // 2026-11-15：已到這個材料建議範圍的最細一級就不再建議下一級（原本建議了，照做卻被判「太細」）
   let nextGrit = '已是最細';
-  if (grit >= m.idealGrit[1]) nextGrit = `已到${m.name}建議範圍最細的 ${m.idealGrit[1]} 號，不必再換更細的`;
+  // 2026-11-21 三輪檢查：已經超過建議上限（例如軟木用 240／320 號）時不再說「已到最細的 180 號」，改建議換回上限，和下方「太細」判定一致
+  if (grit > m.idealGrit[1]) nextGrit = `已超過${m.name}建議範圍（最細 ${m.idealGrit[1]} 號），換回 ${m.idealGrit[1]} 號即可`;
+  else if (grit === m.idealGrit[1]) nextGrit = `已到${m.name}建議範圍最細的 ${m.idealGrit[1]} 號，不必再換更細的`;
   else if (gi < GRITS.length - 1) nextGrit = `下一級用 ${GRITS[gi + 1]} 號`;
   return { m, grit, gi, feed, time, ra, remove, heatScore, heatLabel, nextGrit };
 }

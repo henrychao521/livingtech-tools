@@ -291,6 +291,12 @@ STEPS.forEach((s, i) => {
   item.addEventListener('click', () => selectStep(i));
   stepListEl.appendChild(item);
 });
+// 2026-11-21 三輪檢查：重新進頁時依已存進度還原「已學習 n / 8 步」與下一關按鈕（原本要再按一次「下一步」才更新，畫面 8 步打勾卻寫 0 / 8）
+stepProgressEl.textContent = `已學習 ${seenSteps.size} / 8 步`;
+if (seenSteps.size === STEPS.length) {
+  document.getElementById('next-btn').style.opacity = 1;
+  document.getElementById('next-btn').style.pointerEvents = 'auto';
+}
 
 function selectStep(i) {
   if (typeof SoundFX !== 'undefined') SoundFX.click();
@@ -374,7 +380,7 @@ window.selectStep = selectStep; window.markDone = markDone;
   const infSlider = document.getElementById('inf-slider');
 
   const LH_MAP = { 1: { mm: '0.10', label: '精緻', factor: 1.8 }, 2: { mm: '0.20', label: '標準', factor: 1.0 }, 3: { mm: '0.30', label: '快速', factor: 0.65 } };
-  const INF_MAP = { 1: { pct: '20', label: '一般（省料）', factor: 1.0, pattern: 'grid' }, 2: { pct: '50', label: '結構件', factor: 1.4, pattern: 'dense' }, 3: { pct: '80', label: '高強度', factor: 1.9, pattern: 'solid' } };
+  const INF_MAP = { 1: { pct: '20', label: '一般（省料）', factor: 1.0, pattern: 'grid' }, 2: { pct: '50', label: '結構件', factor: 1.4, pattern: 'dense' }, 3: { pct: '80', label: '高強度', factor: 1.9, pattern: 'dense2' } };   // 80% 原本畫成整片實心，和 100% 分不出來；改成 4 px 間距的密格線（仍留空隙）
 
   function drawSlice() {
     const lh = LH_MAP[lhSlider.value];
@@ -405,16 +411,16 @@ window.selectStep = selectStep; window.markDone = markDone;
       if (inf.pattern === 'solid') {
         ctx.fillStyle = '#7c3aed';
         ctx.fillRect(innerX, y, innerW, h);
-      } else if (inf.pattern === 'dense') {
+      } else if (inf.pattern === 'dense' || inf.pattern === 'dense2') {
         ctx.fillStyle = '#1e293b';
         ctx.fillRect(innerX, y, innerW, h);
-        const spacing = 8;
+        const spacing = inf.pattern === 'dense2' ? 4 : 8;
         ctx.strokeStyle = '#7c3aed';
         ctx.lineWidth = 1.5;
         for (let x = innerX; x < innerX + innerW; x += spacing) {
           ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + h); ctx.stroke();
         }
-        if (i % 2 === 0) {
+        if (inf.pattern === 'dense2' || i % 2 === 0) {
           ctx.beginPath(); ctx.moveTo(innerX, y + h / 2); ctx.lineTo(innerX + innerW, y + h / 2); ctx.stroke();
         }
       } else {

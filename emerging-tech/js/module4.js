@@ -77,7 +77,7 @@ const QUESTS = [
     test: (r) => r.savePct >= 30 },
   { id: 'q_comfort', text: '省下 30% 以上，且舒適度違規為 0', hint: '別在有人又熱的時段關掉空調',
     test: (r) => r.savePct >= 30 && r.discomfort === 0 },
-  { id: 'q_lean', text: '只用 2 個感測器就省下 25% 以上', hint: '想想哪兩個 CP 值最高',
+  { id: 'q_lean', text: '最多只用 2 個感測器就省下 25% 以上', hint: '想想哪兩個 CP 值最高',
     test: (r) => state.sensors.size <= 2 && r.savePct >= 25 },
 ];
 const done = new Set(loadP().module4_quests || []);

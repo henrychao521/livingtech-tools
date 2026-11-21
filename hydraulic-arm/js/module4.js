@@ -89,7 +89,7 @@ function specText() {
   const M = arm.master, S = arm.slave;
   const ratio = S.area / M.area;
   return `主動 ${M.ml} ml（內徑約 ${M.id} mm）→ 從動 ${S.ml} ml（內徑約 ${S.id} mm）：主動端推 1 mm，從動端伸出 ${(1 / ratio).toFixed(2)} mm` +
-    (M.area * M.stroke < S.area * S.stroke - 1 ? `；主動針筒的水只夠從動端走 ${(M.area * M.stroke / S.area).toFixed(0)} / ${S.stroke.toFixed(0)} mm，有些動作做不到（例如基座轉不到左邊的目標）——主動針筒容量要不小於從動針筒` : '') +
+    (M.area * M.stroke < S.area * S.stroke - 1 ? `；主動針筒的水${arm.air ? '扣掉推、拉換向的空推後' : ''}只夠從動端走 ${(arm.reach / S.area).toFixed(0)} / ${S.stroke.toFixed(0)} mm，有些動作做不到（例如基座轉不到左邊的目標）——主動針筒容量要不小於從動針筒` : '') +
     (arm.air ? '；管內有 1.5 ml 空氣（簡化：只模擬換方向時的空推，沒有模擬受力時的回彈）' : '') +
     (arm.air && M.area * M.stroke >= S.area * S.stroke - 1 && arm.reach < S.area * S.stroke - 1
       ? `；推、拉各有一段空推，${M.ml} ml 主動針筒剩下的行程只夠從動端走 ${(arm.reach / S.area).toFixed(0)} / ${S.stroke.toFixed(0)} mm，基座轉不到左邊的目標——把空氣排乾淨，或換容量更大的主動針筒` : '');

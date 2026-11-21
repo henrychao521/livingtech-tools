@@ -60,11 +60,13 @@ function readParams() {
   const vc = Math.PI * dia * rpm / 1000;
   const cutLabel = vc < m.vc[0] ? '太慢' : vc <= m.vc[1] ? '理想' : '太快';
   // 過熱：高 RPM × 硬材料 × 大進刀
-  const heatScore = (rpm / 2000) * m.hardness * (feed / 3) * (dia / 8);
+  // 2026-11-21 三輪檢查：先四捨五入到 1e-6 再比門檻，避免 1.2000000000000002 這類浮點誤差把剛好等於門檻的組合判成「中」
+  // （滑桿 rpm 每格 50、直徑每格 0.5，分數最小間隔約 2.6e-4，四捨五入到 1e-6 不會改變其他組合）
+  const heatScore = Math.round((rpm / 2000) * m.hardness * (feed / 3) * (dia / 8) * 1e6) / 1e6;
   // 面板標籤與 showResult() 同一組門檻（>1.2 有點熱→警告、>2 過熱燒孔→失敗；冒煙也從 1.2 起），面板與結果不會互相矛盾
   const heatLabel = heatScore > 2 ? '高' : heatScore > 1.2 ? '中' : '低';
   // 偏鑽：重進刀 + 大直徑為主；起鑽轉速太快鑽頭容易打滑，轉速越高風險越高
-  const biasScore = (0.5 + 0.5 * rpm / 2000) * (feed / 5) * (dia / 13);
+  const biasScore = Math.round((0.5 + 0.5 * rpm / 2000) * (feed / 5) * (dia / 13) * 1e6) / 1e6;   // 同上，避免 0.30000000000000004
   // 同上：與 showResult() 的 >0.3 略偏（警告）、>0.5 嚴重偏鑽（失敗）一致
   const biasLabel = biasScore > 0.5 ? '高' : biasScore > 0.3 ? '中' : '低';
   // 離合器：扭力環不在鑽孔模式 時，段位低於這個材料與直徑所需的扭力就會跳脫

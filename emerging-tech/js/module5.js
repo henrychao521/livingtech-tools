@@ -64,7 +64,8 @@ function render(r) {
   const W = cv.width, H = cv.height;
   ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 0, W, H);
   const midE = 90, midP = 215;
-  const noise = r.act.motion * (1 + Math.abs(state.fit - 55) / 55);
+  // 2026-11-21 三輪檢查：波形雜訊和 compute() 的動作假影項（motionTerm）同比例，鬆緊 0.9、位置 0.5；原本只含鬆緊，調位置時誤差會變、波形卻不變
+  const noise = r.act.motion * (1 + Math.abs(state.fit - 55) / 55 * 0.9 + (100 - state.pos) / 100 * 0.5);
 
   // ECG 基準（乾淨）
   ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2; ctx.beginPath();
