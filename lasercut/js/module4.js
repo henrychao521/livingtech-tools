@@ -183,7 +183,7 @@ const QUESTS = [
   { id: 'q_under', text: '做出「切痕很深但沒斷」的失敗狀態', hint: '把速度調快一點，或功率降一點',
     test: (r) => state.mode === 'cut' && r.level === 'partial' },
   { id: 'q_burn',  text: '做出「切透但邊緣焦黑」', hint: '速度調得很慢，或功率拉滿',
-    test: (r) => state.mode === 'cut' && r.level === 'burn' || r.level === 'fire' },
+    test: (r) => state.mode === 'cut' && (r.level === 'burn' || r.level === 'fire') },
   { id: 'q_thick', text: '挑戰厚板：把 5 mm 的密集板（MDF）也乾淨切透', hint: '密集板比合板密，同樣厚度要更多能量',
     test: (r) => state.mode === 'cut' && state.mat === 'mdf' && state.t === 5 && r.level === 'clean' },
 ];
