@@ -190,16 +190,18 @@ git fetch origin claude/busy-albattani-c870wt && git checkout claude/busy-albatt
 - 結構模組 2 護具標籤 ①② 與拖放框略重疊（純版面）。三視圖模組 1 剖視圖「粗鏈線」可改為 CNS 3「兩端粗中間細」並調圖。
 - models/tool-glb/bridge.py docstring「豎桿受壓」對下承式第一節間端豎桿（受拉吊桿）不精確（註解層級）。
 
-### B. 需查證（我這邊無法離線核實）
-- 電烙鐵模組 1／3：「指示燈閃爍＝加熱中、恆亮＝到溫」，頁面引 HAKKO FX-888D 說明書，但 FX-888D 的 HEATER 燈是加熱中恆亮、到溫後閃爍，與頁面相反；請依課堂機型說明書確認。
-- 電烙鐵模組 3：拆焊 RoHS 提醒「約 360°C」與同頁引 Kester 無鉛 371–400°C 不一致。模組 2「本關依據」職安設施規則 §287、§292、鉛中毒預防規則 §2、§37、§44 條號請對 law.moj.gov.tw。
-- Onshape 模組 5「Profile inspector 會標出沒有封閉的迴圈」功能名稱不確定存在（可改「擠出時選不到區域」）；模組 3 步驟 4 tip「畫面右上顯示橘色 Sketch 字樣」與本輪新畫面「草圖對話框在左上」不一致。
-- FRC：2026 REBUILT 自動 20 s／操控 2:20／終局 30 s 與「Game Manual 6.4 節」章節號；模組 6「WPILib 2027 測試版新增 Commands v3」。
-- 手工具：模組 1 起子風險句引「WorkSafe Tasmania 工場安全指引」出處名稱；「活動扳手鉗口與柄夾 15°」各廠牌有 15° 與 22.5°；photo-credits.js 26 筆 Commons 作者／授權；模組 3 頁面「實拍照片補上後會自動換成照片」實際需把檔名加進 AVAILABLE 集合。
-- 三視圖模組 2「製圖上的『斜視圖』另指傾斜面的輔助視圖」用語出處；淡江大橋「2026 年通車」日期。
-- 活動扳手／bridge／printer3d 等 build123d 腳本只做靜態幾何核對，未能重建 glb。
+### B. 需查證 → 已於 2026-12-14 上網查證，結果如下
+- ✅ 已改：電烙鐵指示燈。HAKKO FX-888D 說明書「When the display stabilizes, the LED heater lamp will begin to flash」、FX-888DX 圖例「恆亮＝Heating up、閃爍＝Set temperature reached」，頁面原本寫反；模組 1／3 與步驟動畫已改為「恆亮＝加熱中、閃爍＝到溫」。
+- ✅ 已改：電烙鐵模組 3 拆焊「約 360°C」改引 Kester 44 TDS 無鉛 371–400°C（360°C 只有 HAKKO「熔點＋50＋100」經驗式，非拆焊規格）。
+- ✅ 已改：FRC 模組 6「WPILib 2027 測試版新增 Commands v3」→ Commands v3 自 2027 Alpha 5（2026-04）加入，官方尚無 2027 Beta。
+- ✅ 已改：Onshape 模組 3 步驟 4 tip「右上橘色 Sketch 字樣」官方文件無此說法；改為工具列切換、Sketch N 對話框保持開啟、淡藍色草圖平面邊框（Colors 頁 #90cef1「Sketch plane line and text」）。
+- ✅ 已改：淡江大橋 2026-05-12 通車，官方用語「世界最長跨距的單塔不對稱斜張橋」；活動扳手 15° 為常見值、Bahco 86/87／Sealey 等為 22.5°。
+- ✔ 無誤：FRC 2026 REBUILT 自動 20 s／操控 2:20／END GAME 30 s，Game Manual 6.4 Table 6-2。
+- ✔ 無誤：電烙鐵模組 2 引《職業安全衛生設施規則》§287（防護眼鏡、防護衣）、§292 第 1 款（通風）、《鉛中毒預防規則》§2 第 2 項第 10 款（通風不充分場所之鉛合金軟焊）、§37（洗手漱口設備）、§44（禁止飲食吸菸）條文相符。
+- ✔ 無誤：Onshape「Profile inspector（輪廓檢查器）」確實存在（Sketch dialog → Show sketch diagnostic tools），模組 5 說法可保留。過度定義依官方文件是「有問題的圖元與衝突限制」變紅，但因同時求解常整張變紅，模組 5 over 案例整張塗紅可接受。
+- ✔ 無誤：手工具模組 1 引「WorkSafe Tasmania — Workshop safety」確有「Don't hold a small part in your hand while working on it with a screwdriver — put it into a vice」（該站擋自動抓取，引句來自搜尋索引；CCOHS Screwdrivers 頁有同樣規定可作備援出處）。
+- 仍待本機：手工具 photo-credits.js 26 筆 Commons 作者／授權、模組 3「補上照片會自動換」實際需加進 AVAILABLE 集合；三視圖模組 2「斜視圖」用語出處；build123d 腳本未能重建 glb。
 
-### C. 題庫指紋需確認
-- hand-tools 模組 4 任務 3 選項與正解（鋼鋸／金工剪）、模組 5 鋼鋸框情境正解 repair→replace 在 77f8553 改過，請確認 89ebe53 的對帳有涵蓋。
-- 若指紋含 explain／題幹：energy 模組 2「光電轉換效應」解說、sander／scrollsaw 模組 2 解說、onshape／printer3d 模組 5 題幹本輪有改。
-- 鑽床模組 5 題幹「只用夾頭鑰匙轉了一個齒輪孔」解說已改稱「鑰匙孔」，題幹未同步（屬題庫文字，改了要重算）。
+### C. 題庫指紋 → 已確認不需重算
+- 2026-12-14 以倉庫 tools/sheets/build_items.py 重新從全站抓題庫：434 題逐題代號、題幹、選項、正解、指紋與 assets/sheet-items.json 完全相同，只有登記順序一題不同（三視圖模組 5 因 three.js 載入時序）；hand-tools 模組 4／5 改過的正解已涵蓋。`--check` 回報「不同」僅因順序，可忽略。
+- 鑽床模組 5 題幹「只用夾頭鑰匙轉了一個齒輪孔」與解說「鑰匙孔」不一致仍未動（改了要重算）。
