@@ -83,7 +83,8 @@ function alignNotes() {
   const [tx, ty, tw, th] = box.top, [fx_, fy_, fw, fh] = box.front, [rx, ry, rw, rh] = box.right;
   const t = (x, y, s, anchor = 'middle') => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor}" font-size="12" font-weight="800" fill="${C.now}" ${FONT}>${s}</text>`;
   const L2 = (x1, y1, x2, y2) => `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${C.now}" stroke-width="1.6" stroke-dasharray="4 3"/>`;
-  return L2(fx_, ty, fx_, fy_ + fh) + L2(fx_ + fw, ty, fx_ + fw, fy_ + fh) + t(fx_ + fw / 2, ty + th + 12, '↕ 長對正') +
+  // 「長對正」字樣放在俯視與正視之間的空隙、正視欄右側（避免壓到「俯視圖」標籤）
+  return L2(fx_, ty, fx_, fy_ + fh) + L2(fx_ + fw, ty, fx_ + fw, fy_ + fh) + t(fx_ + fw + 6, ty + th + (fy_ - ty - th) / 2 + 4, '↕ 長對正', 'start') +
     L2(fx_, fy_, rx + rw, fy_) + L2(fx_, fy_ + fh, rx + rw, fy_ + fh) + t(rx + rw + 4, fy_ + fh / 2 + 4, '高平齊', 'start') +
     t(rx + rw / 2, ty + th / 2, '寬相等', 'middle');
 }

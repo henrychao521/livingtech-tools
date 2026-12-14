@@ -97,11 +97,12 @@
 - **來源**：https://commons.wikimedia.org/wiki/File:Dekupiersaege_scroll_saw.jpg
 - **下載日期**：2026-05-10
 
-### 9. Drillpress.jpg ｜ 落地式立式鑽床（鑽床模組 1 機型卡片，直接引用 Commons 縮圖網址）
+### 9. Drillpress.jpg ｜ 落地式立式鑽床（鑽床模組 1 機型卡片，drillpress.webp）
 - **作者**：LHOON（英文維基百科帳號）
 - **授權**：CC BY-SA 2.5（[條款連結](https://creativecommons.org/licenses/by-sa/2.5/)）
 - **來源**：https://commons.wikimedia.org/wiki/File:Drillpress.jpg
 - **核對日期**：2026-10-28（以 Commons API 查作者與授權；卡片原本缺作者，已補上）
+- **位置**：/drill-press/assets/photos/drillpress.webp（縮成寬 660 以內 WebP；原本直接連 Commons 縮圖網址，App 離線看不到）
 
 ---
 

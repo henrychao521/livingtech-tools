@@ -28,8 +28,8 @@ function rebuild() {
   const ml = parseInt($('sel-master').value, 10);
   const air = $('chk-air').checked ? 1500 : 0; // 1.5 ml 空氣
   arm = H.createArm({ masterMl: ml, air });
-  // 起始姿勢：基座朝正前方、大臂 30°、小臂下彎 95°、夾爪全開
-  const init = [H.extForAngle(0, 0), H.extForAngle(1, 30), H.extForAngle(2, 95), 0];
+  // 起始姿勢：基座朝正前方、大臂 30°、小臂下彎 85°、夾爪全開（下彎 95° 時下爪尖會低於桌面，一開始就出現「撞到桌面」警告）
+  const init = [H.extForAngle(0, 0), H.extForAngle(1, 30), H.extForAngle(2, 85), 0];
   init.forEach((xs, i) => arm.place(i, xs));
   bottle = { yaw: START.yaw, r: START.r, z: 0 };
   held = false; openAround = false;
@@ -232,11 +232,11 @@ function draw() {
   });
   // 從動針筒（三角形連桿）
   const xs = arm.axes.map(a => a.xs);
-  // 肩：前一節銷釘在肩關節正下方 75 mm，後一節在大臂上 95 mm
+  // 肩：前一節銷釘在肩關節正下方 a=75 mm，後一節在大臂上 b=100 mm（數值見 ha-model.js JOINTS）
   cylinder(P2({ r: S.r, z: S.z - H.JOINTS[1].a }), P2(addv(S, uA, H.JOINTS[1].b)), H.JOINTS[1], xs[1], AXIS_UI[1].color);
-  // 肘：前一節在大臂上離肘 80 mm，後一節在小臂上 60 mm
+  // 肘：前一節在大臂上離肘 a=100 mm，後一節在小臂上 b=65 mm
   cylinder(P2(addv(E, uA, -H.JOINTS[2].a)), P2(addv(E, uF, H.JOINTS[2].b)), H.JOINTS[2], xs[2], AXIS_UI[2].color);
-  // 夾爪：前一節在小臂上離鉸鏈 70 mm，後一節是上爪的槓桿（40 mm，與爪一體）
+  // 夾爪：前一節在小臂上離鉸鏈 a=120 mm，後一節是上爪的槓桿（b=45 mm，與爪一體）
   const phiG = H.phiFromLength(H.JOINTS[3], H.JOINTS[3].L0 + xs[3]);
   const lever = rot({ r: -uF.r, z: -uF.z }, -phiG);
   cylinder(P2(addv(Wr, uF, -H.JOINTS[3].a)), P2(addv(addv(Wr, n, H.JAW.halfGap), lever, H.JOINTS[3].b)), H.JOINTS[3], xs[3], AXIS_UI[3].color);

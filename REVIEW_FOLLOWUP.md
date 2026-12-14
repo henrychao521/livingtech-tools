@@ -123,7 +123,7 @@ git fetch origin claude/busy-albattani-c870wt && git checkout claude/busy-albatt
 **步驟 2：重新輸出 STL 與 PNG**
 執行 `bash scripts/build_models.sh`，把輸出貼給我。若有 ERROR，打開對應 .scad 修到能算繪為止（錯誤多半是語法或變數名稱，不要改變幾何意圖）。`models/orthographic/wedge.stl` 已手動重建，只重出 PNG 即可。
 
-**步驤 3：逐張檢視 -iso.png**
+**步驟 3：逐張檢視 -iso.png**
 用 Read 工具看 `REVIEW_FOLLOWUP.md` ② A 表格列出的每一張 `-iso.png`，對照同名 .scad 開頭的註解與 `models/README.md` 的模型清單，確認幾何合理：
 - drill 是槍型（水平機身、向下握把、前端夾頭鑽頭）；drill-press 鑽頭露在立柱前方、位於工作台正上方
 - scrollsaw 鋸片露在台面上、有壓料腳；sander 砂盤直立、砂帶為環帶
@@ -158,3 +158,50 @@ git fetch origin claude/busy-albattani-c870wt && git checkout claude/busy-albatt
 ② E「建議另開工作」的項目這次不要做，等我另外指示。
 
 ---結束---
+
+---
+
+# 第二輪複審（針對 main 上第二輪修正之後的 54 個 commit）
+
+全站 155 頁 Playwright 載入：0 JS 錯誤、0 console 錯誤、0 本站 404；全部 JS `node --check` 通過；倉庫內 10 支單元測試與 jsdom 情境測試全部通過；85 頁「相關課文動畫」的 data-page 與影片表一一對應。
+
+## ① 已修正（7 個 commit）
+
+| 範圍 | 修正 |
+|---|---|
+| FRC／機電 | 2026 REBUILT 時長補「全場 2 分 40 秒」避免與句首 2 分 30 秒矛盾；超音波盲區任務提示改「拉到 1 cm」與程式 d<2 判定一致；紅外線反射式側視圖箭頭對準光電晶體、標籤移出箭頭路徑 |
+| LICENSE_IMAGES | Drillpress 條目改為本站 drillpress.webp 並補「位置」 |
+| 手電鑽／鑽床 | 首頁扭力環 ⊕ 改鑽頭圖示（與模組 1／3 一致）；鑽床部件圖馬達／皮帶熱點跟著共軸後的皮帶輪移位；HSS 鑽鋁照片補 CC BY-SA 作者署名；鑽頭組合照片圖說更正（照片全為麻花鑽，無木工鑽） |
+| 液壓手臂／砂磨機 | 模組 4 起始小臂下彎 95°→85°，不再一載入就「夾爪撞到桌面」；圖 1「針筒 ×8」標籤置中不被步驟號遮住；針筒銷釘註解對齊 ha-model.js 常數；砂磨機首頁 8 大部件清單改與 PARTS 一致 |
+| 雷切／3D 列印 | 模組 4「切透但焦黑」挑戰條件 `cut && burn \|\| fire` 補括號（刻線模式不再誤判達成）；試切卡註腳拆兩行不再被裁；鐵氟龍導管標籤顏色加深 |
+| 麵包板／電烙鐵 | 模組 3 八張步驟動畫 svg 加 max-height，不再上下裁掉電池盒與圖說；pointer-offset.js 註解更正 |
+| 三視圖 | 步驟 6「長對正」字樣移出俯視圖標籤；肋板角架描述改與幾何一致（四處同步，幾何未變） |
+
+## ② 發現但未改（需你決定或在本機查證）
+
+### A. 設計判斷
+- 鑽床模組 3：步驟 5「先拉手柄讓鑽尖對準」在步驟 6「調工作台高度」之前，工作台太低時鑽尖搆不到；建議對調或步驟 5 補「工作台先大致調到鑽尖離工件 1–2 cm」。
+- 手電鑽模組 1：木工鑽頭卡片用的 Group_of_drill_bits 照片本身沒有木工鑽（已改圖說）；若要正確示意需另找 brad point 照片存本站並補 LICENSE_IMAGES。
+- 麵包板電源軌排列：模組 1 改成鏡像（下軌 −內 +外），但模組 3／4／5 的圖都是同向（紅上黑下）；各圖內部一致，全站要不要統一請決定。
+- 電烙鐵 tip-shapes.js：B／I 型「端視」畫在側視正下方，第三角法應在右側（I 型以現比例右側放不下，需改版面）。
+- STEAM 模組 3（聲音）與模組 4（透鏡）的「相關課文動畫」互列對方影片；檔案由 ltb-video 產生器輸出、註明勿手改，請在產生器端調整。
+- Onshape 模組 5 over 案例整張草圖連孔圓都塗紅（Onshape 只標衝突圖元；tests 依 color 判定需連動）；construction 案例中線兩端 T 接點畫成「開口端點」白圈。Onshape 模組 10 仍有 3 個 YouTube iframe，模組 3／5 已改外連卡片。
+- 液壓手臂模組 3 圖 5「力臂 d」標的是沿大臂距離（嚴格應為垂直距離 ≈0.95 d）；模組 4 側視大臂抬到上限時夾爪會伸進右上俯視小圖範圍。
+- 結構模組 2 護具標籤 ①② 與拖放框略重疊（純版面）。三視圖模組 1 剖視圖「粗鏈線」可改為 CNS 3「兩端粗中間細」並調圖。
+- models/tool-glb/bridge.py docstring「豎桿受壓」對下承式第一節間端豎桿（受拉吊桿）不精確（註解層級）。
+
+### B. 需查證 → 已於 2026-12-14 上網查證，結果如下
+- ✅ 已改：電烙鐵指示燈。HAKKO FX-888D 說明書「When the display stabilizes, the LED heater lamp will begin to flash」、FX-888DX 圖例「恆亮＝Heating up、閃爍＝Set temperature reached」，頁面原本寫反；模組 1／3 與步驟動畫已改為「恆亮＝加熱中、閃爍＝到溫」。
+- ✅ 已改：電烙鐵模組 3 拆焊「約 360°C」改引 Kester 44 TDS 無鉛 371–400°C（360°C 只有 HAKKO「熔點＋50＋100」經驗式，非拆焊規格）。
+- ✅ 已改：FRC 模組 6「WPILib 2027 測試版新增 Commands v3」→ Commands v3 自 2027 Alpha 5（2026-04）加入，官方尚無 2027 Beta。
+- ✅ 已改：Onshape 模組 3 步驟 4 tip「右上橘色 Sketch 字樣」官方文件無此說法；改為工具列切換、Sketch N 對話框保持開啟、淡藍色草圖平面邊框（Colors 頁 #90cef1「Sketch plane line and text」）。
+- ✅ 已改：淡江大橋 2026-05-12 通車，官方用語「世界最長跨距的單塔不對稱斜張橋」；活動扳手 15° 為常見值、Bahco 86/87／Sealey 等為 22.5°。
+- ✔ 無誤：FRC 2026 REBUILT 自動 20 s／操控 2:20／END GAME 30 s，Game Manual 6.4 Table 6-2。
+- ✔ 無誤：電烙鐵模組 2 引《職業安全衛生設施規則》§287（防護眼鏡、防護衣）、§292 第 1 款（通風）、《鉛中毒預防規則》§2 第 2 項第 10 款（通風不充分場所之鉛合金軟焊）、§37（洗手漱口設備）、§44（禁止飲食吸菸）條文相符。
+- ✔ 無誤：Onshape「Profile inspector（輪廓檢查器）」確實存在（Sketch dialog → Show sketch diagnostic tools），模組 5 說法可保留。過度定義依官方文件是「有問題的圖元與衝突限制」變紅，但因同時求解常整張變紅，模組 5 over 案例整張塗紅可接受。
+- ✔ 無誤：手工具模組 1 引「WorkSafe Tasmania — Workshop safety」確有「Don't hold a small part in your hand while working on it with a screwdriver — put it into a vice」（該站擋自動抓取，引句來自搜尋索引；CCOHS Screwdrivers 頁有同樣規定可作備援出處）。
+- 仍待本機：手工具 photo-credits.js 26 筆 Commons 作者／授權、模組 3「補上照片會自動換」實際需加進 AVAILABLE 集合；三視圖模組 2「斜視圖」用語出處；build123d 腳本未能重建 glb。
+
+### C. 題庫指紋 → 已確認不需重算
+- 2026-12-14 以倉庫 tools/sheets/build_items.py 重新從全站抓題庫：434 題逐題代號、題幹、選項、正解、指紋與 assets/sheet-items.json 完全相同，只有登記順序一題不同（三視圖模組 5 因 three.js 載入時序）；hand-tools 模組 4／5 改過的正解已涵蓋。`--check` 回報「不同」僅因順序，可忽略。
+- 鑽床模組 5 題幹「只用夾頭鑰匙轉了一個齒輪孔」與解說「鑰匙孔」不一致仍未動（改了要重算）。
