@@ -3,7 +3,7 @@ const STEPS = [
   {
     title: '開機加熱',
     anim: 'heat',
-    desc: '插上電源、設定溫度，按下開關。焊錫廠商 Kester 的技術資料寫：烙鐵頭溫度含鉛錫最常用 315–343°C、無鉛錫 371–400°C<sup>[K]</sup>。指示燈閃爍代表加熱中，恆亮代表已達設定溫度可以開始焊接。',
+    desc: '插上電源、設定溫度，按下開關。焊錫廠商 Kester 的技術資料寫：烙鐵頭溫度含鉛錫最常用 315–343°C、無鉛錫 371–400°C<sup>[K]</sup>。HAKKO FX-888D 說明書：加熱指示燈恆亮代表加熱中，開始閃爍代表已達設定溫度可以開始焊接<sup>[H1]</sup>（其他廠牌可能相反，以自己機器的說明書為準）。',
     tip: '等待預熱的時間可以準備海綿、檢查電路板。',
     warn: null,
   },
@@ -92,7 +92,7 @@ STEPS.forEach((s, i) => {
 
 const M3_SOURCES = `<details class="m3-src"><summary>出處</summary><ul>
   <li>[K] Kester，〈44 Flux-Cored Wire〉技術資料（Process Considerations）。</li>
-  <li>[H1] 白光 HAKKO，FX-888D 使用說明書（Setup the iron holder、CAUTION）。</li>
+  <li>[H1] 白光 HAKKO，FX-888D 使用說明書（Setup the iron holder、Operation「When the display stabilizes, the LED heater lamp will begin to flash」、CAUTION；FX-888DX 說明書圖例：恆亮＝Heating up、閃爍＝Set temperature reached）。</li>
   <li>[H2] 白光 HAKKO UK，烙鐵頭產品頁 Point soldering 說明（烙鐵頭同時接觸焊墊與通孔，再送錫形成平滑焊角）。</li>
   <li>[H3] 白光 HAKKO，980 型烙鐵資料頁（Do NOT leave the iron in contact with the joint any longer than necessary）。</li>
 </ul></details>`;
@@ -336,7 +336,7 @@ if (typeof Interactions !== 'undefined') {
       </div>
     </div>
     <div style="margin-top:12px;padding:10px 14px;background:#fff7ed;border-left:3px solid #f97316;border-radius:6px;font-size:13px;color:#9a3412;line-height:1.7">
-      <strong>⚠ RoHS 無鉛焊錫提醒：</strong>無鉛焊錫（RoHS，例如老師示範用的 SAC305）熔點比含鉛錫（Sn63Pb37）高，拆焊時需要略高的溫度（約 360°C）與更久的加熱時間，別以為「加熱兩秒還沒熔」是工具壞了。
+      <strong>⚠ RoHS 無鉛焊錫提醒：</strong>無鉛焊錫（RoHS，例如老師示範用的 SAC305）熔點比含鉛錫（Sn63Pb37）高，拆焊時需要略高的溫度（Kester 建議無鉛烙鐵頭 371–400°C）與更久的加熱時間，別以為「加熱兩秒還沒熔」是工具壞了。
     </div>
     <div style="margin-top:10px;padding:10px 14px;background:#f0fdf4;border-left:3px solid #22c55e;border-radius:6px;font-size:13px;color:#15803d;line-height:1.7">
       <strong>💡 拆完之後：</strong>孔位清乾淨、銅環沒受損，就可以照前面八個步驟重新焊一次。拆焊不是失敗，是每個焊接高手都會的「後悔藥」。
