@@ -124,7 +124,7 @@
 }
 .os-acct .os-acct-tag {
   position: absolute; top: -10px; right: 12px;
-  background: var(--primary); color: #fff;
+  background: #006B8C; color: #fff;
   padding: 2px 10px; border-radius: 99px;
   font-size: 11px; font-weight: 700;
 }
@@ -204,7 +204,7 @@
 .os-steps-nav button { min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; }
 .os-steps-dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
 .os-steps-dots button { width: 28px; min-height: 28px; padding: 0; border-radius: 50%; font-size: 12px; }
-.os-steps-dots button.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+.os-steps-dots button.on { background: #006B8C; color: #fff; border-color: var(--primary); }
 .os-err-grid.paired { grid-template-columns: 1fr; }
 @media (min-width: 900px) { .os-err-grid.paired { grid-template-columns: repeat(2, 1fr); } }
 .os-step .os-step-shot { margin: 16px 0 8px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #fff; }

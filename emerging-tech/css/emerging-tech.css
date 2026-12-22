@@ -58,5 +58,5 @@
 
 /* 資料流程圖 */
 .flow { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center; margin:16px 0; }
-.flow-node { background:#fff; border:2px solid var(--primary); color:var(--primary-dark); border-radius:10px; padding:10px 14px; font-weight:700; font-size:13px; }
+.flow-node { background:#fff; border:2px solid var(--primary); color:#0E7490; border-radius:10px; padding:10px 14px; font-weight:700; font-size:13px; }
 .flow-arrow { color:var(--primary); font-weight:900; font-size:18px; }
