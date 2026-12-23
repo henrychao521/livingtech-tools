@@ -75,6 +75,7 @@ def main():
         d = R[b] / "ltb-3d"; shutil.rmtree(d, ignore_errors=True); shutil.copytree(W / "ltb-3d", d, ignore=shutil.ignore_patterns("models", "SPEC.md", *(["GLTFLoader.js", "DRACOLoader.js", "BufferGeometryUtils.js", "draco"] if b == "livingtech-b" else [])))
         (d / "models").mkdir(); [shutil.copyfile(W / f"ltb-3d/models/{k}.js", d / f"models/{k}.js") for k in sorted(use[b])]; print(b, sorted(use[b]))
 def auto(s, p, root):
+    if "ltb-3d/auto.js" in s: return s      # 版號交給 bump_asset_versions.py／stamp.py
     rel = "../" * (len(p.relative_to(root).parts) - 1); tag = f'<script type="module" src="{rel}ltb-3d/auto.js?v={AUTO}"></script>'
     s = re.sub(r'<script type="module" src="[^"]*ltb-3d/auto\.js[^"]*"></script>\n?', "", s); return s.replace("</body>", tag + "\n</body>", 1)
 main()
