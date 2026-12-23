@@ -43,15 +43,31 @@ for s in (1, -1):
     lines.append(("rail_red", Pos(0, s * (y_rail[1] + 2.0), H + 0.02) * Box(152, 0.7, 0.06)))
     lines.append(("rail_blue", Pos(0, s * (y_rail[0] - 2.0), H + 0.02) * Box(152, 0.7, 0.06)))
 m.add(body, "white_plastic", "body")
-m.add(dark, "hole_dark", "dark")
+m.add(dark, "hole_dark", "dark", part="body")
 red = Compound([g for c, g in lines if c == "rail_red"]); blue = Compound([g for c, g in lines if c == "rail_blue"])
-m.add(red, "rail_red", "red"); m.add(blue, "rail_blue", "blue")
+m.add(red, "rail_red", "red", part="marks"); m.add(blue, "rail_blue", "blue", part="marks")
 
-# ---- 拆解圖：沿厚度方向拉開（孔底深色層往下、電源排標線依序往上）
-m.part("body", "絕緣本體", "用塑膠做成，讓各排插孔彼此絕緣不短路。中間的溝槽用來跨接積體電路晶片。")
-m.part("dark", "孔底深色層", "墊在插孔底部，襯托出每個插孔的位置，方便辨認並對準插入電子零件。", (0, 0, -20))
-m.part("blue", "電源負極標線", "標示兩側電源排的負極整排，接線時方便快速對照，避免把正負極接反。", (0, 0, 16))
-m.part("red", "電源正極標線", "標示兩側電源排的正極整排，方便把電源統一送到電路各處，減少接錯的機會。", (0, 0, 32))
+# ---- 內部金屬夾片（拆開才看得到）：IC 區每一直排 5 孔共用一片、電源排整排共用一片。夾片外形為示意
+Z0, Z1, T = 1.0, 6.4, 0.35
+def clip(cx, cy, lx, ly):
+    """一段 U 形夾片：底板＋兩片立壁（沿長邊）。"""
+    lng = ly > lx
+    base = Pos(cx, cy, Z0) * Box(lx, ly, T, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    w = [Pos(cx + (s * (lx - T) / 2 if lng else 0), cy + (0 if lng else s * (ly - T) / 2), Z0 + T) * Box(T if lng else lx, ly if lng else T, Z1 - Z0 - T, align=(Align.CENTER, Align.CENTER, Align.MIN)) for s in (1, -1)]
+    return base + w[0] + w[1]
+yc = sum(ys_main[5:]) / 5
+terminals = [clip(x, s * yc, 1.7, 4 * P + 1.9) for x in xs for s in (1, -1)]
+rail_len = max(rail_x) - min(rail_x) + 2.4
+m.add(Compound(terminals), "brass", "terminals")
+m.add(Compound([clip(0, s * y_rail[1], rail_len, 1.7) for s in (1, -1)]), "copper", "rail_pos")
+m.add(Compound([clip(0, s * y_rail[0], rail_len, 1.7) for s in (1, -1)]), "steel", "rail_neg")
+
+# ---- 拆解圖：夾片留在原位，本體與標線往上掀
+m.part("body", "塑膠本體", "絕緣的外殼，讓不同排的金屬夾片互不相碰。中間的溝槽把上下兩半隔開，用來跨接晶片。", (0, 0, 42))
+m.part("terminals", "直排夾片", "每一片夾住同一直排的五個孔，所以這五孔互通；隔壁直排和溝槽另一邊都不通。")
+m.part("rail_pos", "正極排夾片", "沿長邊的一整條，讓紅線旁整排的孔互通。有些板子會在中間斷開，用前先量測。")
+m.part("rail_neg", "負極排夾片", "藍線旁整排的孔也互通，用來接地。左右兩側的電源排彼此不相通，要自己跨接。")
+m.part("marks", "電源標線", "印在板面的紅線和藍線，提醒哪一排接正極、哪一排接負極。", (0, 0, 58))
 
 m.dim("length", L, "Arrow 型錄：BusBoard BB830 165.1 × 54.6 × 8.5 mm")
 m.dim("width", W, "同上")

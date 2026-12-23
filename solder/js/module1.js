@@ -340,7 +340,7 @@ document.querySelectorAll('.part-chip').forEach(c => {
   const HOTSPOTS = [];
 
   // 確認 GLB 檔案是否已上傳
-  const glbPath = '../../solder/assets/3d/iron.glb?v=4';
+  const glbPath = '../../solder/assets/3d/iron.glb?v=6';
   const hasAsset = true; // ← iron.glb 由 models/tool-glb/iron.py 產生（2026-11 重建）
 
   const sec = document.createElement('section');

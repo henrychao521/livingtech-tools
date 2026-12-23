@@ -7,7 +7,7 @@
 import re, sys, shutil, html
 from pathlib import Path
 W = Path(__file__).resolve().parents[2]; SRC = W.parent; R = {"livingtech": W, "pc13110": SRC / "wt-pc13110", "livingtech-b": SRC / "livingtech-b"}
-AUTO = "3"; GLBV = "4"
+AUTO = "3"; GLBV = "6"
 GLB = {  # 模型名 → 各網站的檔案
  **{k: [f"livingtech/energy/assets/models/{k}.glb"] for k in ("fossil", "nuclear", "solar", "wind", "hydro")},
  **{k: [f"livingtech/powertrain/assets/models/{k}.glb"] for k in ("ice", "motor", "fuelcell", "hydraulic")},
