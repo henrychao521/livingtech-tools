@@ -47,6 +47,12 @@ m.add(dark, "hole_dark", "dark")
 red = Compound([g for c, g in lines if c == "rail_red"]); blue = Compound([g for c, g in lines if c == "rail_blue"])
 m.add(red, "rail_red", "red"); m.add(blue, "rail_blue", "blue")
 
+# ---- 拆解圖：沿厚度方向拉開（孔底深色層往下、電源排標線依序往上）
+m.part("body", "絕緣本體", "用塑膠做成，讓各排插孔彼此絕緣不短路。中間的溝槽用來跨接積體電路晶片。")
+m.part("dark", "孔底深色層", "墊在插孔底部，襯托出每個插孔的位置，方便辨認並對準插入電子零件。", (0, 0, -20))
+m.part("blue", "電源負極標線", "標示兩側電源排的負極整排，接線時方便快速對照，避免把正負極接反。", (0, 0, 16))
+m.part("red", "電源正極標線", "標示兩側電源排的正極整排，方便把電源統一送到電路各處，減少接錯的機會。", (0, 0, 32))
+
 m.dim("length", L, "Arrow 型錄：BusBoard BB830 165.1 × 54.6 × 8.5 mm")
 m.dim("width", W, "同上")
 m.dim("height", H, "同上")

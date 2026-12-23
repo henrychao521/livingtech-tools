@@ -71,15 +71,26 @@ door = Pos(0, 2.0 * M - TOWER_R0 + 0.02 * M, 2.2 * M) * Box(0.9 * M, 0.3 * M, 2.
 # 基礎：塔底法蘭＋混凝土基座（露出地面部分）
 base = Pos(0, 2.0 * M, 0) * Cylinder(4.0 * M, 1.0 * M, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
-m.add(Compound(blades), "white_plastic", "blades")
+for k, b in enumerate(blades):
+    m.add(b, "white_plastic", f"blade_{k + 1}", part="blades")
 m.add(spinner + nose, "white_plastic", "spinner")
 m.add(nac, "white_plastic", "nacelle")
 m.add(cooler, "gray_plastic", "cooler")
 m.add(anemo, "dark_steel", "anemometer")
-m.add(tower, "white_plastic", "tower")
+m.add(tower, "white_plastic", "tower", part="tower")
 m.add(yaw, "gray_plastic", "yaw")
-m.add(door, "gray_plastic", "door")
+m.add(door, "gray_plastic", "door", part="tower")
 m.add(base, "concrete", "foundation")
+
+# ---- 拆解圖：塔架與機艙沿 +Z 向上拉開，葉片與輪轂罩沿迎風面（-Y）拉開
+m.part("foundation", "基礎", "固定在地面，用來穩穩撐住整座風力機，防止強風吹倒。")
+m.part("tower", "塔架", "把機艙和葉片架高，高處的風較強且穩定。底部的門讓維修人員進出。", ex=(0, 0, 10 * M))
+m.part("yaw", "偏航軸承", "裝在塔架頂端，讓整個機艙可以左右轉動，隨時對準風吹來的方向。", ex=(0, 0, 20 * M))
+m.part("nacelle", "機艙", "保護裡面的發電機與機械設備，擋住風雨，也固定葉片的轉軸。", ex=(0, 0, 30 * M))
+m.part("blades", "葉片", "形狀像飛機機翼，風吹過時產生升力帶動旋轉，把風能轉成機械能。", ex=(0, -22 * M, 30 * M))
+m.part("spinner", "輪轂罩", "包住三支葉片的連接處，圓滑外形讓風順暢流過，也能保護內部擋風雨。", ex=(0, -40 * M, 30 * M))
+m.part("cooler", "冷卻器", "機艙裡的發電機運轉會發熱，靠它把熱散到外面空氣中，避免過熱。", ex=(0, 0, 40 * M))
+m.part("anemometer", "風速計", "裝在機艙頂端，用來量測風有多強，幫助風力機決定何時啟動或停機。", ex=(0, 0, 46 * M))
 
 m.dim("hub_height", HUB_H, "Vestas V90-2.0 MW 輪轂高度 80 m（型錄可選 80／95／105 m）")
 m.dim("rotor_diameter", 2 * R_ROTOR, "V90 轉子直徑 90 m")

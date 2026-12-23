@@ -12,8 +12,6 @@ m = Model("microbit", tol=0.02)
 L, W, T = 51.6, 42.0, 1.6
 C = (Align.CENTER, Align.CENTER, Align.MIN)
 CT = (Align.CENTER, Align.CENTER, Align.MAX)
-parts = {k: [] for k in ("black_plastic", "brass", "red_plastic", "ic_black", "steel", "rubber",
-                         "white_plastic", "silver_label")}
 
 # 板子：上方兩角圓角 R3，下方（金手指端）兩角小圓角 R0.8
 pcb = Box(L, W, T, align=C)
@@ -28,7 +26,6 @@ HY = -W / 2 + 6.5
 HX = [(i - 2) * 11.0 for i in range(5)]
 for x in HX:
     pcb -= Pos(x, HY, 0) * Cylinder(HOLE_R, 10)
-parts["black_plastic"].append(pcb)
 
 gold = []
 for z, al in ((T, C), (0, CT)):
@@ -42,25 +39,28 @@ for z, al in ((T, C), (0, CT)):
         gold.append(ring)
         # 大孔下方接到板緣的寬金手指
         gold.append(Pos(x, -W / 2 + (HY + W / 2) / 2, z) * Box(4.6, HY + W / 2, 0.05, align=al))
+edge_gold = []
 for gp in gold:
     for x in HX:
         gp = gp - Pos(x, HY, -1) * Cylinder(HOLE_R, 10, align=C)
-    parts["brass"].append(gp)
+    edge_gold.append(gp)
 for x in HX:  # 孔壁鍍金
     tube = Pos(x, HY, 0) * Cylinder(HOLE_R, T, align=C) - Pos(x, HY, -1) * Cylinder(HOLE_R - 0.15, T + 2, align=C)
-    parts["brass"].append(tube)
+    edge_gold.append(tube)
 
 # ---- 正面（+Z）----
 # 5 × 5 LED 矩陣，間距 4.4 mm，中心在 y = +2.5
 LP, LY = 4.4, 2.5
+leds = []
 for i in range(5):
     for j in range(5):
-        parts["red_plastic"].append(Pos((i - 2) * LP, LY + (j - 2) * LP, T) * Box(0.9, 1.7, 0.6, align=C))
+        leds.append(Pos((i - 2) * LP, LY + (j - 2) * LP, T) * Box(0.9, 1.7, 0.6, align=C))
 # A（左）、B（右）按鍵：6 × 6 輕觸開關（金屬框）＋黑色圓帽
+btn_base, btn_cap = [], []
 for s in (-1, 1):
     bx = s * 19.0
-    parts["steel"].append(Pos(bx, LY, T) * Box(6.0, 6.0, 1.5, align=C))
-    parts["rubber"].append(Pos(bx, LY, T + 1.5) * Cylinder(1.8, 1.4, align=C))
+    btn_base.append(Pos(bx, LY, T) * Box(6.0, 6.0, 1.5, align=C))
+    btn_cap.append(Pos(bx, LY, T + 1.5) * Cylinder(1.8, 1.4, align=C))
 # 觸控標誌：金色跑道形外框＋兩個圓點（V2 新增，可觸控）
 LGY = 15.5
 outer = Pos(0, LGY, T) * extrude(SlotCenterToCenter(4.0, 5.2), amount=0.06)
@@ -68,9 +68,8 @@ inner = Pos(0, LGY, T - 0.01) * extrude(SlotCenterToCenter(4.0, 3.4), amount=0.1
 logo = outer - inner
 logo += Pos(-2.0, LGY, T) * Cylinder(0.85, 0.06, align=C)
 logo += Pos(2.0, LGY, T) * Cylinder(0.85, 0.06, align=C)
-parts["brass"].append(logo)
 # 麥克風指示 LED（標誌右側）
-parts["red_plastic"].append(Pos(6.5, LGY, T) * Box(0.8, 1.6, 0.5, align=C))
+mic_led = Pos(6.5, LGY, T) * Box(0.8, 1.6, 0.5, align=C)
 
 # ---- 背面（-Z）----
 def back_box(x, y, sx, sy, h, rot=0):
@@ -80,25 +79,22 @@ def back_box(x, y, sx, sy, h, rot=0):
 usb = back_box(-0.6, W / 2 - 2.5 + 0.8, 7.5, 5.0, 2.6)
 usb = safe_fillet(usb, usb.edges().filter_by(Axis.Y), 0.8)
 usb -= Pos(-0.6, W / 2 + 0.8, -1.3) * Box(6.0, 3.0, 1.6)
-parts["steel"].append(usb)
 # 重置／電源鍵
-parts["steel"].append(back_box(-9.3, W / 2 - 3.6, 6.0, 6.0, 1.5))
-parts["rubber"].append(Pos(-9.3, W / 2 - 3.6, -1.5) * Cylinder(1.8, 1.0, align=CT))
+reset_base = back_box(-9.3, W / 2 - 3.6, 6.0, 6.0, 1.5)
+reset_cap = Pos(-9.3, W / 2 - 3.6, -1.5) * Cylinder(1.8, 1.0, align=CT)
 # JST-PH 2 腳電池座（米白色）
 jst = back_box(-18.6, W / 2 - 3.0, 6.0, 4.6, 5.0)
 jst -= Pos(-18.6, W / 2 - 3.0, -5.0) * Box(4.6, 3.4, 4.0)
-parts["white_plastic"].append(jst)
 # nRF52833 處理器（7 × 7，斜 45°）、nRF52820 介面晶片（5 × 5）、加速度計＋磁力計（3 × 3）
-parts["ic_black"].append(back_box(14.3, 4.8, 7.0, 7.0, 0.85, 45))
-parts["ic_black"].append(back_box(-14.9, 4.1, 5.0, 5.0, 0.85, 45))
-parts["ic_black"].append(back_box(13.5, -7.5, 3.0, 3.0, 0.9))
+mcu = back_box(14.3, 4.8, 7.0, 7.0, 0.85, 45)
+iface_ic = back_box(-14.9, 4.1, 5.0, 5.0, 0.85, 45)
+imu = back_box(13.5, -7.5, 3.0, 3.0, 0.9)
 # 喇叭（9 × 9，斜 45°）
-parts["rubber"].append(back_box(0.0, 1.2, 9.0, 9.0, 2.6, 45))
+speaker = back_box(0.0, 1.2, 9.0, 9.0, 2.6, 45)
 # 石英振盪器（金屬殼）
-for x, y in ((-6.0, 12.5), (21.5, -1.0), (-17.5, -6.5)):
-    parts["silver_label"].append(back_box(x, y, 3.2, 2.5, 0.8, 45))
+crystals = [back_box(x, y, 3.2, 2.5, 0.8, 45) for x, y in ((-6.0, 12.5), (21.5, -1.0), (-17.5, -6.5))]
 # QR 標籤
-parts["white_plastic"].append(back_box(11.6, 18.0, 5.5, 5.5, 0.08))
+qr_label = back_box(11.6, 18.0, 5.5, 5.5, 0.08)
 # 背面 PCB 天線（金色蛇形銅箔，右上角）
 ant = []
 for k in range(4):
@@ -106,11 +102,39 @@ for k in range(4):
     ant.append(Pos(x, 14.0, 0) * Box(0.6, 6.0, 0.05, align=CT))
     if k < 3:
         ant.append(Pos(x + 1.2, 14.0 + (2.7 if k % 2 == 0 else -2.7), 0) * Box(3.0, 0.6, 0.05, align=CT))
-parts["brass"].append(Compound(ant))
 
-for mat, shapes in parts.items():
-    if shapes:
-        m.add(Compound(shapes), mat, mat)
+m.add(pcb, "black_plastic", "pcb_board", part="pcb")
+m.add(Compound(edge_gold), "brass", "edge_connector", part="pcb")
+m.add(Compound(crystals), "silver_label", "crystals", part="pcb")
+m.add(qr_label, "white_plastic", "qr_label", part="pcb")
+m.add(Compound(ant), "brass", "pcb_antenna", part="pcb")
+m.add(Compound(leds), "red_plastic", "led_matrix", part="leds")
+m.add(Compound(btn_base), "steel", "buttons_base", part="buttons")
+m.add(Compound(btn_cap), "rubber", "buttons_cap", part="buttons")
+m.add(logo, "brass", "touch_logo", part="touch")
+m.add(mic_led, "red_plastic", "mic_led", part="mic_led")
+m.add(mcu, "ic_black", "mcu_chip", part="mcu")
+m.add(iface_ic, "ic_black", "interface_chip", part="iface_ic")
+m.add(imu, "ic_black", "motion_sensor", part="imu")
+m.add(speaker, "rubber", "speaker", part="speaker")
+m.add(usb, "steel", "usb_port", part="usb")
+m.add(reset_base, "steel", "reset_base", part="reset")
+m.add(reset_cap, "rubber", "reset_cap", part="reset")
+m.add(jst, "white_plastic", "battery_socket", part="battery")
+
+# ---- 拆解圖：正面元件往 +Z、背面元件往 -Z 分層垂直拉開 ----
+m.part("pcb", "電路板", "裝載並連接所有零件，下緣的金手指和大圓孔用來接線或插入擴充座。")
+m.part("leds", "顯示燈陣列", "二十五顆紅色小燈排成方陣，用來顯示文字、數字和簡單圖案。", (0, 0, 18))
+m.part("buttons", "左右按鍵", "板子正面的兩顆按鍵，按下時能傳送訊號，常用來切換功能或操作遊戲。", (0, 0, 32))
+m.part("touch", "觸控標誌", "正面上方的金色感應區，手指輕觸就能當作額外的按鈕使用。", (0, 0, 18))
+m.part("mic_led", "麥克風指示燈", "麥克風正在收音時會亮起，提醒使用者目前正在偵測聲音。", (0, 0, 18))
+m.part("mcu", "主處理器", "整塊板子的大腦，負責執行程式、控制燈光和感測器，並處理無線通訊。", (0, 0, -18))
+m.part("iface_ic", "介面晶片", "負責幫電腦和主處理器傳遞資料，讓寫好的程式能順利燒錄進板子。", (0, 0, -18))
+m.part("imu", "動作感測器", "偵測板子的傾斜、搖晃和移動方向，也能像指北針一樣分辨方位。", (0, 0, -18))
+m.part("speaker", "喇叭", "直接播放音樂和提示音，不用另外接線就能讓作品發出聲音。", (0, 0, -32))
+m.part("usb", "電腦連接埠", "用來插上連接線和電腦相連，除了傳送程式，也能同時供電。", (0, 0, -32))
+m.part("reset", "重置鍵", "按一下就能重新啟動程式，長按則可以切換開關電源。", (0, 0, -32))
+m.part("battery", "電池插座", "拔掉電腦連接線後，可以從這裡接上電池盒，讓板子獨立運作。", (0, 0, -32))
 
 m.dim("board_width", L, "tech.microbit.org/hardware：micro:bit V2 外形 51.60 mm × 42.00 mm")
 m.dim("board_height", W, "同上")

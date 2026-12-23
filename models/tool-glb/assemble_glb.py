@@ -77,6 +77,7 @@ def get_mat(key):
     mats[key] = m
     return m
 
+BY_PART = bool(man.get("info"))      # 拆解圖版：每個 label 一個節點，不依材質合併
 by_mat = {}
 for p in man["parts"]:
     bpy.ops.wm.stl_import(filepath=p["stl"], global_scale=0.001)
@@ -90,7 +91,7 @@ for p in man["parts"]:
     bmesh.ops.dissolve_degenerate(bm, dist=5e-5, edges=bm.edges)
     bm.to_mesh(ob.data); bm.free()
     ob.data.materials.clear(); ob.data.materials.append(get_mat(p["mat"]))
-    by_mat.setdefault(p["mat"], []).append(ob)
+    by_mat.setdefault(p["label"] if BY_PART else p["mat"], []).append(ob)
 
 final = []
 for key, obs in by_mat.items():
@@ -113,4 +114,20 @@ bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", use_selection=False
                           export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=7,
                           export_draco_position_quantization=16, export_draco_normal_quantization=10,
                           export_draco_texcoord_quantization=10, export_texcoords=False)
+
+if BY_PART:      # 零件名稱、說明、拆開位移寫進 glb 的 asset.extras（檢視器讀這裡，不必另帶一個 json）
+    import struct
+    b = open(out, "rb").read()
+    n = struct.unpack("<I", b[12:16])[0]
+    j = json.loads(b[20:20 + n]); rest = b[20 + n:]
+    nodes = {}
+    for p in man["parts"]:
+        nodes.setdefault(p["part"], []).append(f"{man['name']}_{p['label']}")
+    have = {x.get("name") for x in j["nodes"]}
+    lost = [x for v in nodes.values() for x in v if x not in have]
+    assert not lost, f"glb 缺節點 {lost}"
+    j["asset"]["extras"] = {"ltbParts": [{**i, "nodes": nodes[i["key"]]} for i in man["info"]], "bbox": man["bbox_mm"]}
+    t = json.dumps(j, ensure_ascii=False, separators=(",", ":")).encode()
+    t += b" " * (-len(t) % 4)
+    open(out, "wb").write(struct.pack("<4sII", b"glTF", 2, 20 + len(t) + len(rest)) + struct.pack("<I4s", len(t), b"JSON") + t + rest)
 print("GLB", out, os.path.getsize(out))

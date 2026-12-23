@@ -193,7 +193,7 @@ dialog.grade-modal-overlay::backdrop { background: transparent; overflow: hidden
 /* Material selector */
 .material-select-row { display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
 .material-select-row label { font-size:13px; font-weight:600; color:var(--text-soft); min-width:70px; }
-.material-select-row select {
+.material-select-row select { max-width:100%; min-width:0;
   padding:6px 10px; border-radius:8px; border:1.5px solid var(--border);
   font-size:13px; background:#fff; color:var(--text); font-family:var(--font);
 }

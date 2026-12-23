@@ -38,6 +38,11 @@ m.add(handle, "red_handle", "handle")
 m.add(ferrule, "black_plastic", "ferrule")
 m.add(shank + tip, "chrome", "shank")
 
+# ---- 拆解圖：沿長軸方向（+X）依組裝順序拉開
+m.part("handle", "握把", "用來握住並轉動起子，表面的防滑溝能增加摩擦力，避免手打滑。")
+m.part("ferrule", "前端護套", "包覆在握把與刀桿交接處，保護握把前端不易磨損或開裂。", ex=(45, 0, 0))
+m.part("shank", "刀桿與刀頭", "將握把的扭力傳到螺絲，前端的十字刀頭可卡進螺絲十字槽並帶動旋轉。", ex=(115, 0, 0))
+
 bb = Compound([handle, shank, tip]).bounding_box()
 m.dim("overall_length", bb.size.X, "RS 0170599：全長 205 mm")
 m.dim("blade_length", ALL - HANDLE, "RS 0170599：刀桿 100 mm（PH2）")

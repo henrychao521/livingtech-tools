@@ -148,7 +148,7 @@ function _renderResourcesBlock(toolId) {
     <li style="margin-bottom:14px;display:flex;gap:12px;align-items:flex-start">
       <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"
          style="flex:0 0 132px;display:block;border-radius:8px;overflow:hidden;background:#0f172a">
-        <img src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy"
+        <img src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"
              style="width:132px;height:74px;object-fit:cover;display:block">
       </a>
       <div style="flex:1;min-width:0">

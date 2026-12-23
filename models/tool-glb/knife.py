@@ -62,9 +62,18 @@ for k in range(1, NSEG):
 m.add(body, "yellow_plastic", "body")
 m.add(cap, "black_plastic", "cap")
 m.add(slider, "black_plastic", "slider")
-m.add(rail + rail_side + rail_side2 + nose, "steel", "rail")
-m.add(blade, "blade", "blade")
-m.add(lines, "dark_steel", "score")
+m.add(rail + rail_side + rail_side2, "steel", "rail")
+m.add(nose, "steel", "nose")
+m.add(blade, "blade", "blade", part="blade")
+m.add(lines, "dark_steel", "score", part="blade")
+
+# ---- 拆解圖：刀身為基準，導軌與滑鈕往上抬，刀鼻與刀片往 +X 拉出，尾蓋往 -X 拉開
+m.part("body", "刀身", "手握的塑膠外殼，保護裡面的刀片，也固定滑鈕、導軌和尾蓋。")
+m.part("rail", "金屬導軌", "沿著刀身頂端與兩側的金屬槽，用來引導滑鈕前後移動並補強刀身。", (0, 0, 32))
+m.part("slider", "推刀滑鈕", "用大拇指推動它，可以控制刀片伸出或收進刀身裡，表面有防滑紋路。", (0, 0, 52))
+m.part("nose", "金屬刀鼻", "包覆在刀身前端的金屬護套，夾穩刀片出口，避免切割時晃動或撐裂塑膠。", (40, 0, 0))
+m.part("blade", "折刃刀片", "刀刃用來切割物品，變鈍後可以沿著斜向折線折斷，露出全新的刀尖。", (155, 0, 0))
+m.part("cap", "尾蓋與折刃器", "蓋住刀身後方防止刀片滑出，上面的缺口用來夾住舊刀片，方便安全折斷。", (-35, 0, 0))
 
 m.dim("blade_width", BW, "OLFA LB 刀片：寬 18 mm")
 m.dim("blade_length", BL, "OLFA LB 刀片：全長 110 mm、刃長 100 mm、8 節")

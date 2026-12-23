@@ -59,7 +59,8 @@ m.add(P(backsheet), "white_plastic", "backsheet")
 m.add(P(Compound(cells)), "pv_cell", "cells")
 m.add(P(Compound(bus)), "silver_label", "busbar")
 m.add(P(jb), "black_plastic", "jbox")
-m.add(P(Compound(cable + mc4)), "rubber", "cable")
+m.add(P(Compound(cable)), "rubber", "cable")
+m.add(P(Compound(mc4)), "rubber", "mc4")
 
 
 def onpanel(y, z_off=-T):
@@ -69,9 +70,9 @@ def onpanel(y, z_off=-T):
 
 
 # ---- 支架：模組底下兩支橫向檁條（貼框背面）→ 兩支斜樑 → 前短後長立柱＋斜撐 → 混凝土墩
-rack, feet = [], []
+purlin, rack, feet = [], [], []
 for yy in (-L / 4, L / 4):
-    rack.append(P(box(-W / 2 + 40, W / 2 - 40, yy - 20, yy + 20, -T - 40, -T)))         # 檁條
+    purlin.append(P(box(-W / 2 + 40, W / 2 - 40, yy - 20, yy + 20, -T - 40, -T)))       # 檁條
 for x in (-W * 0.3, W * 0.3):
     rack.append(P(box(x - 20, x + 20, -L / 2 + 40, L / 2 - 40, -T - 80, -T - 40)))     # 斜樑
     fa = onpanel(-L / 2 + 150, -T - 80)
@@ -81,8 +82,21 @@ for x in (-W * 0.3, W * 0.3):
     rack.append(bar((x, fa.Y, 160), (x, fb.Y, fb.Z - 60), 30))                         # 斜撐
     feet.append(box(x - 120, x + 120, fa.Y - 120, fa.Y + 120, 0, 40))                 # 混凝土墩
     feet.append(box(x - 120, x + 120, fb.Y - 120, fb.Y + 120, 0, 40))
+m.add(Compound(purlin), "aluminum", "purlin")
 m.add(Compound(rack), "aluminum", "rack")
 m.add(Compound(feet), "concrete", "feet")
+
+# ---- 拆解圖：模組各層沿板面法線拉開，接線盒與線材往背面上緣拉開，支架往下
+m.part("frame", "鋁框", "包住模組四周，保護內部脆弱的電池片，也讓整片板子可以固定在支架上。")
+m.part("cells", "電池片", "太陽光照在上面會直接產生直流電，一片片串連起來把電壓提高。", (0, -142, 352))
+m.part("busbar", "匯流條", "貼在電池片上的金屬細條，負責把各片產生的電流收集起來往外送。", (0, -285, 705))
+m.part("backsheet", "背板", "貼在電池片背面，用來絕緣並擋住水氣和灰塵，避免內部受潮損壞。", (0, 142, -352))
+m.part("jbox", "接線盒", "裝在背面上方，把匯流條收集到的電接出來，再由電線往外輸送。", (0, 390, -400))
+m.part("cable", "輸出電線", "從接線盒拉出的兩條電線，把發出的電傳到其他太陽能板或電力設備。", (0, 520, -348))
+m.part("mc4", "防水接頭", "裝在電線尾端的專用插頭，方便快速連接其他板子或電線，也能防止進水。", (0, 613, -311))
+m.part("purlin", "橫樑", "貼在模組背面的橫桿，用來承托太陽能板並連接到下方的支架。", (0, 0, -640))
+m.part("rack", "支架", "由斜樑、前後立柱和斜撐組成，撐起整片板子並讓板面朝向陽光斜擺。", (0, 0, -1120))
+m.part("feet", "混凝土底座", "壓在立柱底部的厚重水泥塊，用來固定整個支架，避免被強風吹倒或移動。", (0, 0, -1350))
 
 m.dim("module_L", L, "60 片型模組常見 1650 × 992 × 35 mm（型錄常見值）")
 m.dim("module_W", W, "同上")

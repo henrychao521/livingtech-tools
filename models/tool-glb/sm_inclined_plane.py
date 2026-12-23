@@ -69,12 +69,23 @@ mstem = Pos(pcx + RP, 0, W_TOP - 14) * Cylinder(2.2, 8, align=(Align.CENTER, Ali
 meye = Pos(pcx + RP, 0, W_TOP - 4) * (Rot(90, 0, 0) * Torus(4.5, 1.6))
 
 m.add(ramp, "wood", "ramp")
-m.add(block, "machine_orange", "block")
-m.add(eye_ring + eye_stem + pin + Compound(screws), "steel", "hardware")
+m.add(block, "machine_orange", "block", part="block")
+m.add(eye_ring + eye_stem, "steel", "eye", part="block")
+m.add(bracket, "dark_steel", "bracket", part="bracket")
+m.add(Compound(screws), "steel", "screws", part="bracket")
 m.add(wheel, "gray_plastic", "pulley")
-m.add(bracket, "dark_steel", "bracket")
+m.add(pin, "steel", "pin")
 m.add(rope1 + arc + rope2 + knot, "sandpaper", "rope")
 m.add(mass + mstem + meye, "brass", "mass")
+
+# ---- 拆解圖：木塊沿斜面法向抬起，支架往 +X 拉開，滑輪與軸銷沿軸線往 -Y 依序抽出，拉繩往上、砝碼往下放到地面
+m.part("ramp", "斜面台", "提供斜向上的平面，讓拉動物體時比直接往上抬省力，但拉動的距離會變長。")
+m.part("block", "木塊", "放在斜面上被拉動的物體，前端裝有吊環用來鉤住拉繩。", (-50, 0, 150))
+m.part("bracket", "滑輪支架", "用螺絲鎖在斜面台側邊，用來固定並撐起頂端的定滑輪。", (100, 0, 0))
+m.part("pulley", "定滑輪", "固定在頂端轉動，用來改變施力方向，讓向下的拉力轉為沿斜面拉。", (100, -70, 0))
+m.part("pin", "滑輪軸銷", "穿過定滑輪中心並固定在支架上，讓滑輪能原地自由轉動。", (100, -125, 0))
+m.part("rope", "拉繩", "一端連著木塊，繞過滑輪後另一端吊著砝碼，負責把拉力傳給木塊。", (0, 0, 170))
+m.part("mass", "砝碼", "吊在拉繩尾端，利用本身重量產生往下的拉力來拉動木塊。", (0, 0, -16))
 
 m.dim("base_length", LB, "教學用斜面台常見值（估計）")
 m.dim("height", H, "同上")

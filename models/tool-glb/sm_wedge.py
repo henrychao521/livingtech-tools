@@ -43,6 +43,11 @@ m.add(core, "wood", "log")
 m.add(bark, "sandpaper", "bark")
 m.add(wedge + mush, "cast_iron", "wedge")
 
+# ---- 拆解圖：沿垂直軸（Z）拉開，劈柴楔往上拔出、樹皮往下套出
+m.part("log", "木頭", "要劈開的木頭，受楔子兩側推力影響，從頂部一路向下裂開。")
+m.part("bark", "樹皮", "包在木頭最外層的保護層，會跟著木頭一起被撐開。", (0, 0, -320))
+m.part("wedge", "劈柴楔", "兩個斜面夾出尖刃，敲打頂端把向下的力轉成兩側推力，撐開木頭。", (0, 0, 160))
+
 m.dim("wedge_length", LW, "鋼製劈柴楔常見值（估計）")
 m.dim("wedge_back", BW, "同上")
 m.dim("wedge_width", TW, "同上")

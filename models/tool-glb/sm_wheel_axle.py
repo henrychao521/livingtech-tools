@@ -84,12 +84,22 @@ water = Pos(ex.X, ex.Y, bz + 2) * Cone(36, 41.5, BH - 18, align=(Align.CENTER, A
 
 m.add(frame, "wood", "frame")
 m.add(drum, "wood", "drum")
-m.add(axle + crank_pin, "steel", "axle")
+m.add(axle, "steel", "axle")
 m.add(wheel, "cast_iron", "wheel")
-m.add(knob, "red_handle", "knob")
+m.add(crank_pin, "steel", "crank_pin", part="knob")
+m.add(knob, "red_handle", "knob", part="knob")
 m.add(coil_w + drop + knot, "sandpaper", "rope")
-m.add(bucket + bead + bail + Compound(ears), "aluminum", "bucket")
-m.add(water, "glass_blue", "water")
+m.add(bucket + bead + bail + Compound(ears), "aluminum", "bucket", part="bucket")
+m.add(water, "glass_blue", "water", part="bucket")
+
+# ---- 拆解圖：手輪與搖柄往正面（-Y）拉、轉軸往背面（+Y）抽、捲筒往上（+Z）提、繩子與水桶往左（-X）拉開
+m.part("frame", "底座與立柱", "立柱撐住轉軸，底座讓整組裝置穩穩站在平面上。")
+m.part("drum", "捲筒", "半徑比手輪小，繩子纏繞在上面，兩端擋盤防止繩子滑落。", ex=(0, 0, 210))
+m.part("axle", "轉軸", "穿過兩支立柱並連接手輪與捲筒，讓兩者同軸一起轉動。", ex=(0, 420, 0))
+m.part("wheel", "手輪", "半徑比捲筒大，從這裡施力轉動就能省力帶動捲筒。", ex=(0, -160, 0))
+m.part("knob", "搖柄", "固定在手輪邊緣，方便用手握住施力轉動手輪。", ex=(0, -260, 0))
+m.part("rope", "繩子", "纏在捲筒上，把捲筒的轉動轉成往上的拉力來吊起水桶。", ex=(-240, 0, 0))
+m.part("bucket", "水桶", "掛在繩子末端用來裝水，是需要被省力拉起來的重物。", ex=(-240, 0, -70))
 
 m.dim("wheel_dia", 2 * RW, "教學示範比例（估計）")
 m.dim("drum_dia", 2 * RD, "同上；輪徑 ÷ 軸徑 = 5")

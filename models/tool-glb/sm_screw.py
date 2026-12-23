@@ -25,6 +25,7 @@ house += loft([Pos(0, 0, 16) * Circle(60), Pos(0, 0, Z_HOUSE - 20) * Circle(36)]
 house += Pos(0, 0, Z_HOUSE - 20) * Cylinder(38, 20, align=(Align.CENTER, Align.CENTER, Align.MIN))
 house = safe_fillet(house, house.edges().group_by(Axis.Z)[-1], 2)
 house -= Pos(0, 0, 40) * Cylinder(D / 2 + 0.6, Z_HOUSE, align=(Align.CENTER, Align.CENTER, Align.MIN))
+house -= Pos(0, 0, Z_HOUSE + 1) * Cylinder(32, 7, align=(Align.CENTER, Align.CENTER, Align.MAX))
 nut = Pos(0, 0, Z_HOUSE) * Cylinder(32, 6, align=(Align.CENTER, Align.CENTER, Align.MAX))   # 銅螺帽（頂面露出）
 nut -= Pos(0, 0, Z_HOUSE) * Cylinder(D / 2 + 0.6, 20)
 
@@ -55,11 +56,19 @@ for i in range(8):
 
 m.add(house, "machine_orange", "housing")
 m.add(nut, "brass", "nut")
-m.add(screw, "steel", "screw")
-m.add(thread, "steel", "thread", tol=0.08)
+m.add(screw, "steel", "screw", part="screw")
+m.add(thread, "steel", "thread", part="screw", tol=0.08)
 m.add(head, "dark_steel", "head")
 m.add(cap, "cast_iron", "cap")
 m.add(bar, "chrome", "bar")
+
+# ---- 拆解圖：沿螺桿軸線往上依序拉開，扳桿隨頂頭上升並往 +X 抽出
+m.part("housing", "底座", "穩穩撐住整個千斤頂，把上方傳下來的重量平均分散到地面。")
+m.part("nut", "銅螺帽", "固定在底座頂端，裡面的螺紋配合螺桿轉動，讓它能上下升降並減少磨損。", ex=(0, 0, 50))
+m.part("screw", "螺桿", "轉動時會沿著螺帽螺旋前進而升降，把旋轉的動作轉成舉升重物的力量。", ex=(0, 0, 215))
+m.part("head", "頂頭", "裝在螺桿最上方，開有十字穿孔用來插扳桿，方便施力轉動螺桿。", ex=(0, 0, 270))
+m.part("bar", "扳桿", "插在頂頭孔裡轉動螺桿，利用較長的力臂形成槓桿，讓施力時更省力。", ex=(285, 0, 270))
+m.part("cap", "頂盤", "直接頂住重物的平盤，頂面的溝槽能增加摩擦力，避免重物滑動。", ex=(0, 0, 320))
 
 m.dim("thread_major_dia", D, "Tr40×10（ISO 2904 梯形螺紋）")
 m.dim("pitch", P, "同上")

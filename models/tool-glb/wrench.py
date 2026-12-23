@@ -71,6 +71,11 @@ m.add(UP * place * head, "steel", "body")
 m.add(UP * place * jaw, "steel", "jaw")
 m.add(UP * place * worm, "dark_steel", "worm")
 
+# ---- 拆解圖：沿活動鉗口滑動方向（局部 -y）拉開
+m.part("body", "扳手本體", "握把用來施力，固定鉗口和活動鉗口一起夾住螺帽或螺栓頭。")
+m.part("jaw", "活動鉗口", "可以滑動來改變開口寬度，配合大小不同的螺帽；內側齒條和蝸桿咬合。", (11, 0, -42))
+m.part("worm", "調整蝸桿", "用手指撥動它，會帶動活動鉗口的齒條移動，調整好開口後也不易鬆動。", (18, 0, -68))
+
 # 關鍵尺寸
 m.dim("overall_length", total, "MCC モンキーレンチ H200 型錄：全長 200 mm")
 m.dim("jaw_opening_shown", S, "展示開口；最大 24 mm（同上型錄）")

@@ -50,10 +50,20 @@ a, ga = half(+1)
 b, gb = half(-1)
 rivet = Rot(90, 0, 0) * Cylinder(4.2, T_HEAD + 0.8)
 rivet = safe_fillet(rivet, rivet.edges(), 0.5)
+rivet_hole = Rot(90, 0, 0) * Cylinder(4.2, T_HEAD + 2)  # 支點孔，扣掉鉚釘藏在鉗片內的部分
 
-m.add(a + b, "steel", "jaws")
+m.add(a - rivet_hole, "steel", "jaw_a")
+m.add(b - rivet_hole, "steel", "jaw_b")
 m.add(rivet, "chrome", "rivet")
-m.add(ga + gb, "red_handle", "grips")
+m.add(ga, "red_handle", "grip_a")
+m.add(gb, "red_handle", "grip_b")
+
+# ---- 拆解圖：沿支點軸向（-Y）分離兩片鉗身與鉚釘，握把套各自沿握把尾端抽出
+m.part("jaw_a", "上鉗片與下握把", "前端細長可伸進窄處夾住小物，內側鋸齒增加咬合力，根部刃口能剪斷細電線。")
+m.part("jaw_b", "下鉗片與上握把", "與上鉗片對合並利用槓桿原理，用手輕輕施力就能夾緊東西或剪斷電線。", (0, -38, 0))
+m.part("rivet", "支點鉚釘", "把兩片鉗身固定在一起並當作轉軸，讓鉗口能順暢開合又不鬆脫。", (0, -72, 0))
+m.part("grip_a", "下握把套", "包在金屬握把外面，防滑並讓手指施力時不會被硬邊壓痛。", (-105, 0, -18))
+m.part("grip_b", "上握把套", "套在上握把尾端，增加摩擦力避免打滑，也讓虎口施力更舒適。", (-105, -38, 18))
 
 bb = Compound([a, b, ga, gb]).bounding_box()
 m.dim("overall_length_open10deg", bb.size.X, "MISUMI RA-150：全長 161 mm（閉合時）")

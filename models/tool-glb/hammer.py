@@ -48,9 +48,13 @@ handle = Pos(-2, 0, 0) * handle
 head = head - eye_hole + (handle & Pos(-2, 0, H0) * Box(20, 12, 40))  # 錘眼裡的木頭
 handle_out = handle - Pos(-2, 0, H0) * Box(40, 40, 40)
 
-m.add(head - (handle & Pos(-2, 0, H0) * Box(20, 12, 40)), "dark_steel", "head")
-m.add(face, "steel", "face_polish")
-m.add(handle, "wood", "handle")
+m.add(head - (handle & Pos(-2, 0, H0) * Box(20, 12, 40)), "dark_steel", "head", part="head")
+m.add(face, "steel", "face_polish", part="head")
+m.add(handle, "wood", "handle", part="handle")
+
+# ---- 拆解圖：沿組裝方向（Z 軸）把錘頭從木柄頂端往上拉開
+m.part("handle", "木柄", "手握著揮動，利用槓桿把力道傳到錘頭，木頭材質也能緩衝敲擊時的震動。")
+m.part("head", "錘頭", "鋼材有足夠重量，前端用來敲釘子，後方分岔的羊角可以卡住並拔出釘子。", (0, 0, 100))
 
 bb = Compound([head, handle]).bounding_box()
 m.dim("overall_length", bb.size.Z, "Stanley 51-616 型錄：全長 13-1/4 in（337 mm）")
