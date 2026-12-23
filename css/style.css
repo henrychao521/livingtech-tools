@@ -109,7 +109,7 @@ a { color: inherit; text-decoration: none; transition: color .2s var(--easing); 
   font-weight: 500;
 }
 .topnav a:hover {
-  color: var(--primary-dark);
+  color: #9e4900;
   background: var(--primary-light);
 }
 
@@ -326,7 +326,7 @@ a { color: inherit; text-decoration: none; transition: color .2s var(--easing); 
 }
 .hero-carousel:hover .hc-nav { opacity: 1; }
 .hc-nav:hover {
-  background: var(--primary);
+  background: #b55400;
   color: #fff;
   transform: translateY(-50%) scale(1.08);
 }
@@ -573,7 +573,7 @@ a { color: inherit; text-decoration: none; transition: color .2s var(--easing); 
 .card-4 .card-tag { background: var(--success-light); color: #1b6e3a; }
 .card-5 .card-tag { background: var(--purple-light); color: #6f3aa6; }
 .card-locked { opacity: .55; cursor: default; }
-.card-locked .card-tag { background: #efefef; color: #888; }
+.card-locked .card-tag { background: #efefef; color: #666; }
 
 /* === Showcase（實際畫面）=== */
 .showcase {
@@ -787,7 +787,7 @@ footer {
 }
 .module-step {
   font-size: 12px;
-  color: var(--primary-dark);
+  color: #9e4900;
   background: var(--primary-light);
   padding: 5px 12px;
   border-radius: 999px;
@@ -807,7 +807,7 @@ footer {
   border-radius: 8px;
   transition: all .2s var(--easing);
 }
-.module-back:hover { color: var(--primary); background: var(--primary-light); }
+.module-back:hover { color: #9e4900; background: var(--primary-light); }
 
 .module-nav-bottom {
   margin-top: 56px;
@@ -867,7 +867,7 @@ footer {
 .view-tab:hover { background: rgba(255,255,255,.6); }
 .view-tab.active {
   background: #fff;
-  color: var(--primary-dark);
+  color: #9e4900;
   box-shadow: 0 2px 8px rgba(0,0,0,.06);
 }
 .view-tab .tab-icon { font-size: 22px; }
@@ -1061,7 +1061,7 @@ footer {
   padding: 24px;
   cursor: zoom-out;
 }
-.photo-modal.show { display: flex; animation: fadeIn .2s; }
+.photo-modal.show, dialog.photo-modal[open] { display: flex; animation: fadeIn .2s; }
 .photo-modal img {
   max-width: 90vw;
   max-height: 80vh;
@@ -1500,12 +1500,12 @@ footer {
   transition: all .25s var(--easing);
 }
 .step-item.active .num {
-  background: var(--primary);
+  background: #b55400;
   color: #fff;
   box-shadow: 0 0 0 4px var(--primary-light);
 }
 .step-item.done .num {
-  background: var(--success);
+  background: #1d7d42;
   color: #fff;
 }
 .step-item .step-title { font-weight: 600; }
@@ -1755,7 +1755,19 @@ footer {
   justify-content: center;
   z-index: 300;
 }
-.result-modal.show { display: flex; animation: fadeIn .3s; }
+.result-modal.show, dialog.result-modal[open] { display: flex; animation: fadeIn .3s; }
+/* 原生 <dialog>（showModal）：蓋滿視窗，沿用原本的半透明底與置中排版；
+   overscroll-behavior 讓捲動不會帶到底下的頁面（Safari 尚未支援非捲動容器，屬漸進增強） */
+dialog.result-modal, dialog.photo-modal {
+  width: 100vw; height: 100vh; height: 100dvh;
+  max-width: none; max-height: none;
+  margin: 0; border: 0; color: inherit;
+  overscroll-behavior: contain;
+}
+dialog.result-modal { padding: 0; }
+dialog.result-modal::backdrop, dialog.photo-modal::backdrop {
+  background: transparent; overflow: hidden; overscroll-behavior: contain;
+}
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 .result-card {
   background: #fff;

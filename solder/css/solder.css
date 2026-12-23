@@ -175,7 +175,7 @@
 }
 .error-card.good .err-tag {
   background: var(--success-light);
-  color: var(--success);
+  color: #1b733d;
 }
 .error-card h4 { font-size: 16px; margin-bottom: 6px; }
 .error-card p {

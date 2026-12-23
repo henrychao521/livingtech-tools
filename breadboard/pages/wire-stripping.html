@@ -25,17 +25,17 @@
   .ws-method:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,.06); }
   .ws-method.pick { border:2px solid #16A34A; background:#f0fdf4; }
   .ws-method.alt { border:2px solid #f59e0b; background:#fffbeb; }
-  .ws-method .ws-rank { position:absolute; top:-10px; right:14px; background:var(--primary); color:#fff; font-weight:700; padding:2px 10px; border-radius:99px; font-size:12px; }
+  .ws-method .ws-rank { position:absolute; top:-10px; right:14px; background:#15803D; color:#fff; font-weight:700; padding:2px 10px; border-radius:99px; font-size:12px; }
   .ws-method.pick .ws-rank { background:#16A34A; }
-  .ws-method.alt .ws-rank { background:#f59e0b; color:#7c2d12; }
+  .ws-method.alt .ws-rank { background:#f59e0b; color:#63230c; }
   .ws-method h4 { font-size:16px; margin:8px 0 6px; }
   .ws-method p { font-size:13px; color:var(--text-soft); line-height:1.6; margin:0; }
   .ws-method .ws-icon { font-size:32px; }
 
   .ws-step-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; }
   .ws-step { background:linear-gradient(180deg,#fff,#fafafa); border:1px solid var(--border); border-radius:14px; padding:18px; text-align:center; position:relative; }
-  .ws-step .ws-num { position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--primary); color:#fff; width:30px; height:30px; line-height:30px; border-radius:50%; font-weight:700; font-size:14px; }
-  .ws-step.alt-step .ws-num { background:#f59e0b; color:#7c2d12; }
+  .ws-step .ws-num { position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:#15803D; color:#fff; width:30px; height:30px; line-height:30px; border-radius:50%; font-weight:700; font-size:14px; }
+  .ws-step.alt-step .ws-num { background:#f59e0b; color:#63230c; }
   .ws-step svg { width:100%; max-width:140px; height:80px; margin:8px auto 6px; display:block; }
   .ws-step h4 { font-size:15px; margin:4px 0; }
   .ws-step p { font-size:12px; color:var(--text-soft); line-height:1.6; margin:0; }
@@ -55,14 +55,14 @@
 
   .ws-mode-tabs { display:flex; gap:6px; background:#fff; border-radius:10px; padding:4px; border:1px solid var(--border); }
   .ws-mode-tab { padding:8px 14px; border:none; background:transparent; border-radius:7px; cursor:pointer; font-size:13px; font-weight:600; color:var(--text-soft); }
-  .ws-mode-tab.active { background:var(--primary); color:#fff; }
+  .ws-mode-tab.active { background:#15803D; color:#fff; }
 
   .ws-level-tabs { display:flex; gap:6px; flex-wrap:wrap; }
   .ws-level-tab { padding:6px 12px; border:1px solid var(--border); background:#fff; border-radius:7px; cursor:pointer; font-size:12px; font-weight:600; color:var(--text-soft); }
-  .ws-level-tab.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .ws-level-tab.active { background:#15803D; color:#fff; border-color:var(--primary); }
   .ws-level-tab.cleared { color:#16A34A; border-color:#16A34A; }
   .ws-level-tab.cleared::after { content:" ✓"; }
-  .ws-level-tab.active.cleared { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .ws-level-tab.active.cleared { background:#15803D; color:#fff; border-color:var(--primary); }
   .ws-level-tab.active.cleared::after { color:#bbf7d0; }
 
   .ws-stage { background:#fff; border-radius:12px; padding:14px; border:1px solid #e5e7eb; margin-bottom:12px; }
@@ -81,14 +81,14 @@
   .ws-gauge-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
   .ws-gauge-btn { background:#fff; border:2px solid var(--border); border-radius:8px; padding:8px 4px; cursor:pointer; font-size:11px; font-weight:600; transition:all .15s; }
   .ws-gauge-btn:hover { border-color:var(--primary); }
-  .ws-gauge-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .ws-gauge-btn.active { background:#15803D; color:#fff; border-color:var(--primary); }
   .ws-gauge-btn .ws-hole { width:14px; height:14px; background:#1f2937; border-radius:50%; margin:4px auto 4px; display:block; }
   .ws-gauge-btn.active .ws-hole { background:#fff; }
 
   /* 兩鉗 nibble 控制 */
   .ws-nibble-track { display:flex; gap:8px; margin-top:10px; }
   .ws-nibble-dot { width:30px; height:30px; border-radius:50%; border:2px dashed var(--border); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:var(--text-muted); }
-  .ws-nibble-dot.done { background:#16A34A; color:#fff; border-style:solid; border-color:#16A34A; }
+  .ws-nibble-dot.done { background:#15803D; color:#fff; border-style:solid; border-color:#16A34A; }
   .ws-nibble-dot.warn { background:#fbbf24; color:#78350f; border-style:solid; border-color:#f59e0b; }
   .ws-nibble-dot.bad { background:#dc2626; color:#fff; border-style:solid; border-color:#991b1b; }
 
@@ -116,7 +116,7 @@
   .ws-info-banner { background:#eff6ff; border-left:3px solid #3b82f6; padding:10px 14px; border-radius:6px; font-size:13px; line-height:1.7; margin-bottom:14px; }
   .ws-info-banner strong { color:#1d4ed8; }
 
-  .ws-progress-pill { display:inline-block; background:var(--primary-light); color:var(--primary); padding:4px 12px; border-radius:99px; font-size:12px; font-weight:600; }
+  .ws-progress-pill { display:inline-block; background:var(--primary-light); color:#166534; padding:4px 12px; border-radius:99px; font-size:12px; font-weight:600; }
   .ws-emergency-tag { display:inline-block; background:#fef3c7; color:#92400e; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:600; margin-left:6px; }
 </style>
 </head>
@@ -392,5 +392,6 @@
 <script src="../../js/main.js"></script><script src="../../js/sheet-config.js?v=1"></script><script src="../../js/sheet-log.js?v=1"></script><script src="../../js/sources.js?v=4"></script>
 <script src="../../js/audio.js"></script>
 <script src="../js/wire-stripping.js?v=5"></script>
+<script src="../../js/lesson-videos.js?v=1" data-page="breadboard/pages/wire-stripping.html"></script>
 </body>
 </html>
