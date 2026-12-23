@@ -42,6 +42,24 @@
   cursor: pointer;
   touch-action: none;
 }
+@media (max-width: 640px) {
+  .bb-canvas-wrap {
+    display: flex;
+    flex-direction: column;
+  }
+  .bb-canvas-wrap .sim-overlay {
+    order: -1;
+    position: static;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    width: auto;
+    max-width: none;
+    margin: 0 0 10px;
+  }
+}
 
 .bb-component-tray {
   background: #fff;

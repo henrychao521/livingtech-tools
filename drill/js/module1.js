@@ -289,9 +289,9 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
         <svg viewBox="0 0 180 112" style="width:100%;background:#1e293b;border-radius:8px">
           <path d="M 25 82 A 65 65 0 0 1 155 82" fill="none" stroke="#334155" stroke-width="18" stroke-linecap="round"/>
           <path id="speed-arc" d="M 25 82 A 65 65 0 0 1 155 82" fill="none" stroke="#f97316" stroke-width="18" stroke-linecap="round" stroke-dasharray="0 204"/>
-          <text x="22" y="98" font-size="8" fill="#475569" font-family="Inter">0</text>
-          <text x="85" y="28" text-anchor="middle" font-size="8" fill="#475569" font-family="Inter">1000</text>
-          <text x="148" y="98" font-size="8" fill="#475569" font-family="Inter">2K</text>
+          <text x="25" y="104" text-anchor="middle" font-size="8" fill="#cbd5e1" font-family="Inter">0</text>
+          <text x="90" y="38" text-anchor="middle" font-size="8" fill="#cbd5e1" font-family="Inter">1000</text>
+          <text x="155" y="104" text-anchor="middle" font-size="8" fill="#cbd5e1" font-family="Inter">2K</text>
           <line id="speed-needle" x1="90" y1="82" x2="25" y2="82" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
           <circle cx="90" cy="82" r="14" fill="#1e293b" stroke="#475569" stroke-width="1"/>
           <circle cx="90" cy="82" r="5" fill="#374151"/>

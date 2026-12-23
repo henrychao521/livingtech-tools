@@ -253,7 +253,7 @@ function renderPhotos() {
     card.className = 'photo-card';
     const url = buildLocalUrl(photo.localPath);
     card.innerHTML = `
-      <img class="photo-img" src="${url}" alt="${photo.title}" loading="lazy">
+      <img class="photo-img" src="${url}" alt="${photo.title}" loading="lazy"${photo.id === 'delta-industrial' ? ' style="object-position:top"' : ''}>
       <span class="photo-tag">${photo.relatedPart}</span>
       <div class="photo-meta">
         <div class="photo-title">${photo.title}</div>

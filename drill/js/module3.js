@@ -301,7 +301,7 @@ stepProgressEl.textContent = `已學習 ${seenSteps.size} / ${STEPS.length} 步`
     const ny = (60 - 28 * Math.cos(rad)).toFixed(1);
     document.getElementById('torque-result').innerHTML = `
       <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;justify-content:center">
-        <svg viewBox="0 0 120 90" style="width:110px;height:85px;flex-shrink:0">
+        <svg viewBox="0 0 120 120" style="width:110px;height:110px;flex-shrink:0">
           <circle cx="60" cy="60" r="52" fill="#1e293b"/>
           <circle cx="60" cy="60" r="45" fill="#fef3c7" stroke="#F59E0B" stroke-width="2"/>
           <circle cx="60" cy="60" r="28" fill="#1e293b"/>

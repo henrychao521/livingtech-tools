@@ -67,8 +67,7 @@ function draw(r) {
   ctx.fillStyle = '#94a3b8';
   ctx.fillText('黑線上', x1 + bw / 2, H - 18);
   ctx.fillText('白底上', x2 + bw / 2, H - 18);
-  ctx.fillStyle = '#e2e8f0'; ctx.font = '900 15px "JetBrains Mono", monospace';
-  ctx.fillText(r.black, x1 + bw / 2, Y(r.black) - 8);
+  ctx.font = '900 15px "JetBrains Mono", monospace';
   ctx.fillStyle = '#0f172a';
   ctx.fillText(r.white, x2 + bw / 2, Y(r.white) + 20);
 
@@ -79,6 +78,15 @@ function draw(r) {
   ctx.fillStyle = '#F97316'; ctx.fillRect(W - pad.r - 74, Y(state.th) - 11, 72, 20);
   ctx.fillStyle = '#0f172a'; ctx.font = '700 12px Inter, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('閾值 ' + state.th, W - pad.r - 38, Y(state.th) + 3);
+
+  // 黑線讀值（畫在閾值線上層並加深色底框，避免被虛線穿過）
+  const bTxt = String(r.black), bx = x1 + bw / 2, by = Y(r.black) - 8;
+  ctx.font = '900 15px "JetBrains Mono", monospace';
+  const bBoxW = Math.ceil(ctx.measureText(bTxt).width) + 12;
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(bx - bBoxW / 2, by - 15, bBoxW, 20);
+  ctx.fillStyle = '#e2e8f0';
+  ctx.fillText(bTxt, bx, by);
 
   // 判讀標記
   ctx.font = '900 14px Inter, sans-serif';

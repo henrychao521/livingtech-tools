@@ -197,7 +197,7 @@ function draw() {
       const f = forces[i].force;
       strokeW = 2 + Math.min(6, Math.abs(f) / 50);
       // 2026-10 審查：零桿（軸力≈0）維持灰色，與圖例「灰色＝未受力」一致；原本 0 會落到藍色（壓力）
-      stroke = Math.abs(f) < 0.01 ? '#9ca3af' : f < 0 ? '#dc2626' : '#1E40AF'; // 負=張力（紅）正=壓力（藍）
+      stroke = Math.abs(f) < 0.01 ? '#9ca3af' : f < 0 ? '#ff8a80' : '#82b1ff'; // 負=張力（紅）正=壓力（藍）
     }
     ctx.strokeStyle = stroke;
     ctx.lineWidth = strokeW;
@@ -272,15 +272,19 @@ function draw() {
   }
 
   // 圖例
-  ctx.fillStyle = '#A78BFA';
-  ctx.font = '700 12px Inter';
+  ctx.font = '700 24px Inter, "Noto Sans TC", sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#dc2626';
-  ctx.fillText('— 張力', 16, 30);
-  ctx.fillStyle = '#1E40AF';
-  ctx.fillText('— 壓力', 16, 50);
-  ctx.fillStyle = '#9ca3af';
-  ctx.fillText('— 未受力', 16, 70);
+  const legendItems = [
+    { color: '#ff8a80', label: '— 張力' },
+    { color: '#82b1ff', label: '— 壓力' },
+    { color: '#9ca3af', label: '— 未受力' },
+  ];
+  let lx = 20;
+  legendItems.forEach(item => {
+    ctx.fillStyle = item.color;
+    ctx.fillText(item.label, lx, 38);
+    lx += ctx.measureText(item.label).width + 28;
+  });
 
   return forces;
 }

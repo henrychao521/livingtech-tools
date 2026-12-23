@@ -28,8 +28,8 @@
     <h3>🦺 關卡 1 ／ 裝備安全檢查 <span style="color:#64748b;font-weight:500;font-size:14px;margin-left:8px">30 分</span></h3>
     <p class="muted" style="margin-bottom:18px">把「正確裝備」拖（或先點裝備、再點部位）到操作員身上對應的位置。鑽床夾頭鑰匙和大扭力讓錯誤裝備更加危險！</p>
     <div class="dressup">
-      <div class="dressup-character" id="ppe-character">
-        <svg viewBox="0 0 240 420" id="ppe-svg" style="width:100%;display:block">
+      <div class="dressup-character" id="ppe-character" style="padding:0">
+        <svg viewBox="-20 -20 280 460" id="ppe-svg" style="width:100%;display:block">
           <!-- 陰影 -->
           <ellipse cx="120" cy="412" rx="68" ry="8" fill="rgba(0,0,0,.12)"/>
           <!-- 頭 -->
@@ -62,9 +62,9 @@
           <!-- PPE 疊加群組（JS 注入） -->
         </svg>
         <!-- 拖放區 -->
-        <div class="dropzone" data-accept="dp-goggles" data-label="眼睛（護目鏡）" style="position:absolute;left:22%;top:3%;width:56%;height:17%;border:2px dashed #cbd5e1;border-radius:8px;cursor:pointer;transition:all .2s"></div>
-        <div class="dropzone" data-accept="dp-sleeves" data-label="袖口（束緊袖口）" style="position:absolute;left:2%;top:31%;width:16%;height:22%;border:2px dashed #cbd5e1;border-radius:8px;cursor:pointer;transition:all .2s"></div>
-        <div class="dropzone" data-accept="dp-shoes" data-label="腳（封閉式鞋子）" style="position:absolute;left:18%;top:88%;width:64%;height:10%;border:2px dashed #cbd5e1;border-radius:8px;cursor:pointer;transition:all .2s"></div>
+        <div class="dropzone" data-accept="dp-goggles" data-label="眼睛（護目鏡）" style="position:absolute;box-sizing:border-box;left:28%;top:7%;width:44%;height:16%;border:2px dashed #cbd5e1;border-radius:8px;cursor:pointer;transition:all .2s"></div>
+        <div class="dropzone" data-accept="dp-sleeves" data-label="袖口（束緊袖口）" style="position:absolute;box-sizing:border-box;left:16%;top:29%;width:19%;height:22%;border:2px dashed #cbd5e1;border-radius:8px;cursor:pointer;transition:all .2s"></div>
+        <div class="dropzone" data-accept="dp-shoes" data-label="腳（封閉式鞋子）" style="position:absolute;box-sizing:border-box;left:22%;top:84%;width:56%;height:11%;border:2px dashed #cbd5e1;border-radius:8px;cursor:pointer;transition:all .2s"></div>
       </div>
       <div class="dressup-items" id="ppe-items">
         <!-- 正確裝備 -->

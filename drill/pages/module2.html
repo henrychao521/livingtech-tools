@@ -29,7 +29,8 @@
     <p class="muted" style="margin-bottom:18px">把右側「正確裝備」拖到左側操作員對應位置。錯誤物品的理由同樣重要！</p>
     <div class="dressup">
       <div class="dressup-character" id="ppe-character">
-        <svg viewBox="0 0 240 420" id="ppe-svg" style="width:100%;display:block">
+        <div style="position:relative;width:100%">
+        <svg viewBox="-16 -16 272 452" id="ppe-svg" style="width:100%;display:block">
           <!-- 陰影 -->
           <ellipse cx="120" cy="412" rx="68" ry="8" fill="rgba(0,0,0,.12)"/>
           <!-- 頭 -->
@@ -65,9 +66,10 @@
           <!-- PPE 疊加群組（JS 注入） -->
         </svg>
         <!-- 拖放區 -->
-        <div class="dropzone" data-accept="drill-goggles" data-label="眼睛（護目鏡）" style="position:absolute;left:22%;top:3%;width:56%;height:17%;border:2px dashed #cbd5e1;border-radius:8px;cursor:pointer;transition:all .2s"></div>
-        <div class="dropzone" data-accept="drill-sleeves" data-label="袖口（束緊袖口）" style="position:absolute;left:2%;top:31%;width:16%;height:22%;border:2px dashed #cbd5e1;border-radius:8px;cursor:pointer;transition:all .2s"></div>
-        <div class="dropzone" data-accept="drill-shoes" data-label="腳（封閉式鞋子）" style="position:absolute;left:18%;top:88%;width:64%;height:10%;border:2px dashed #cbd5e1;border-radius:8px;cursor:pointer;transition:all .2s"></div>
+        <div class="dropzone" data-accept="drill-goggles" data-label="眼睛（護目鏡）" style="position:absolute;left:29%;top:6%;width:42%;height:18%;border:2px dashed #cbd5e1;border-radius:8px;cursor:pointer;transition:all .2s"></div>
+        <div class="dropzone" data-accept="drill-sleeves" data-label="袖口（束緊袖口）" style="position:absolute;left:14.5%;top:35%;width:20.5%;height:18.5%;border:2px dashed #cbd5e1;border-radius:8px;cursor:pointer;transition:all .2s"></div>
+        <div class="dropzone" data-accept="drill-shoes" data-label="腳（封閉式鞋子）" style="position:absolute;left:23.5%;top:85.5%;width:53%;height:10.5%;border:2px dashed #cbd5e1;border-radius:8px;cursor:pointer;transition:all .2s"></div>
+        </div>
       </div>
       <div class="dressup-items" id="ppe-items">
         <!-- 正確裝備 -->

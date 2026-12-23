@@ -259,12 +259,47 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
       belt: 'P1（500 RPM，最低速）', tip: '圓筒鋸齒 + 中心導鑽',
       desc: '圓形鋸齒筒切出大孔，中心有導鑽先定位。適合在木板上開音箱喇叭孔、桌面穿線孔等大直徑場合。鑽床固定了主軸方向，孔形比手持更圓更正。鑽木用雙金屬鋸齒，鑽金屬需加切削液。',
       note: '開孔器重量大、直徑大，鑽床才能安全操作。手電鑽開大孔容易偏轉傷人，建議在鑽床上進行。鑽完後先停機，再用起子撬出圓木塞。',
-      svg: `<line x1="78" y1="50" x2="110" y2="50" stroke="#d97706" stroke-width="2.5" stroke-dasharray="3,2"/>
-        <polygon points="110,45 118,50 110,55" fill="#92400e"/>
-        <ellipse cx="46" cy="50" rx="36" ry="22" fill="none" stroke="#b45309" stroke-width="6"/>
-        <rect x="44" y="28" width="4" height="4" fill="#b45309"/>
-        <rect x="44" y="68" width="4" height="4" fill="#b45309"/>
-        <rect x="20" y="48" width="4" height="4" fill="#b45309"/>`,
+      svg: `<defs>
+          <linearGradient id="hsCupGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#78350f"/>
+            <stop offset="22%" stop-color="#d97706"/>
+            <stop offset="38%" stop-color="#f59e0b"/>
+            <stop offset="68%" stop-color="#b45309"/>
+            <stop offset="100%" stop-color="#78350f"/>
+          </linearGradient>
+          <linearGradient id="hsShankGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#6b7280"/>
+            <stop offset="35%" stop-color="#e5e7eb"/>
+            <stop offset="70%" stop-color="#9ca3af"/>
+            <stop offset="100%" stop-color="#4b5563"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="90" cy="62" rx="34" ry="7" fill="#2c1003"/>
+        <path d="M56,62 L56.4,68.1 L57.7,64.2 L59.7,70.2 L62.5,66.1 L66,71.9 L70,67.7 L74.6,73.2 L79.5,68.7 L84.7,73.9 L90,69 L95.3,73.9 L100.5,68.7 L105.4,73.2 L110,67.7 L114,71.9 L117.5,66.1 L120.3,70.2 L122.3,64.2 L123.6,68.1 L124,62 L124,61 A34,7 0 0 1 56,61 Z" fill="#b45309"/>
+        <g>
+          <rect x="86.5" y="54" width="7" height="31" fill="url(#hsShankGrad)"/>
+          <polygon points="86.5,85 93.5,85 90,93" fill="url(#hsShankGrad)"/>
+          <polygon points="90,85 93.5,85 90,93" fill="#4b5563" opacity="0.45"/>
+          <g stroke="#334155" stroke-width="1.3">
+            <line x1="86.5" y1="62" x2="93.5" y2="66"/>
+            <line x1="86.5" y1="68" x2="93.5" y2="72"/>
+            <line x1="86.5" y1="74" x2="93.5" y2="78"/>
+            <line x1="86.5" y1="80" x2="93.5" y2="84"/>
+          </g>
+        </g>
+        <g>
+          <rect x="85" y="5" width="10" height="15" rx="1.5" fill="url(#hsShankGrad)"/>
+          <rect x="79" y="19" width="22" height="8" rx="1.5" fill="#6b7280" stroke="#374151" stroke-width="0.6"/>
+          <rect x="84.5" y="19.5" width="5.5" height="7" fill="#9ca3af" opacity="0.6"/>
+          <line x1="84.5" y1="19.5" x2="84.5" y2="26.5" stroke="#374151" stroke-width="0.7"/>
+          <line x1="95.5" y1="19.5" x2="95.5" y2="26.5" stroke="#374151" stroke-width="0.7"/>
+        </g>
+        <path d="M56,32 A34,7 0 0 1 124,32 L124,62 A34,7 0 0 0 56,62 Z" fill="url(#hsCupGrad)"/>
+        <path d="M57,32.5 A33,6.5 0 0 1 123,32.5" fill="none" stroke="#fbbf24" stroke-width="1" opacity="0.55"/>
+        <rect x="67" y="36" width="5" height="13" rx="2.5" fill="#2c1003" stroke="#78350f" stroke-width="0.8"/>
+        <rect x="108" y="36" width="5" height="13" rx="2.5" fill="#2c1003" stroke="#78350f" stroke-width="0.8"/>
+        <path d="M56,62 L56.4,66.4 L57.7,59.8 L59.7,64.3 L62.5,57.9 L66,62.6 L70,56.3 L74.6,61.3 L79.5,55.3 L84.7,60.6 L90,55 L95.3,60.6 L100.5,55.3 L105.4,61.3 L110,56.3 L114,62.6 L117.5,57.9 L120.3,64.3 L122.3,59.8 L123.6,66.4 L124,62 L124,60.5 A34,7 0 0 0 56,60.5 Z" fill="url(#hsCupGrad)"/>
+        <polyline points="56,62 56.4,66.4 57.7,59.8 59.7,64.3 62.5,57.9 66,62.6 70,56.3 74.6,61.3 79.5,55.3 84.7,60.6 90,55 95.3,60.6 100.5,55.3 105.4,61.3 110,56.3 114,62.6 117.5,57.9 120.3,64.3 122.3,59.8 123.6,66.4 124,62" fill="none" stroke="#78350f" stroke-width="0.7" stroke-linejoin="round"/>`,
     },
   ];
 

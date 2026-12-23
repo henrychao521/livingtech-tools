@@ -97,7 +97,7 @@ const QUIZ_CASES = [
     explain: '焦黑一圈 = 過熱燒孔。轉速太高 + 進刀太慢的典型症狀。要降速、增加進刀、換新鑽頭。',
   },
   {
-    visual: `<svg viewBox="0 0 120 100"><rect x="10" y="40" width="100" height="40" fill="#9ca3af"/><ellipse cx="80" cy="60" rx="12" ry="4" fill="#000"/><line x1="40" y1="60" x2="68" y2="60" stroke="#dc2626" stroke-width="1" stroke-dasharray="2 2"/><text x="40" y="60" font-size="8" fill="#dc2626">↑原本目標</text><text x="60" y="92" text-anchor="middle" font-size="8" fill="#444">B: 金屬孔位偏離標記 8mm</text></svg>`,
+    visual: `<svg viewBox="0 0 120 100"><rect x="10" y="40" width="100" height="40" fill="#9ca3af"/><ellipse cx="80" cy="60" rx="12" ry="4" fill="#000"/><line x1="40" y1="60" x2="68" y2="60" stroke="#dc2626" stroke-width="1" stroke-dasharray="2 2"/><text x="40" y="25" text-anchor="middle" font-size="8" fill="#dc2626">原本目標</text><text x="40" y="35" text-anchor="middle" font-size="8" fill="#dc2626">↓</text><text x="60" y="92" text-anchor="middle" font-size="8" fill="#444">B: 金屬孔位偏離標記 8mm</text></svg>`,
     options: ['燒鑽頭', '孔徑過大', '偏鑽'],
     correct: 2,
     explain: '位置偏離鉛筆標記 = 偏鑽。起鑽時沒打中心衝、起鑽轉速太高、鑽頭沒對準 90° 都會造成。',
