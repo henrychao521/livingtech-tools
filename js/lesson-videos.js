@@ -655,7 +655,7 @@ window.__LESSON_VIDEOS__ = {
 "u": "https://youtu.be/IO2V0BZfXZc"
 },
 {
-"t": "這個產品真的需要 AI 嗎？：規則控制還是 AI 的工程取捨",
+"t": "這個產品真的需要 AI 嗎？規則控制還是 AI 的工程取捨",
 "u": "https://youtu.be/S6MZ1kM6qmQ"
 }
 ],
@@ -675,7 +675,7 @@ window.__LESSON_VIDEOS__ = {
 "u": "https://youtu.be/IO2V0BZfXZc"
 },
 {
-"t": "這個產品真的需要 AI 嗎？：規則控制還是 AI 的工程取捨",
+"t": "這個產品真的需要 AI 嗎？規則控制還是 AI 的工程取捨",
 "u": "https://youtu.be/S6MZ1kM6qmQ"
 }
 ],

@@ -386,7 +386,8 @@ window.exportClassCSV = function() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `班級進度_${new Date().toISOString().slice(0, 10)}.csv`;
+  // 檔名用當地日期（sv 的格式就是 2026-12-26）；toISOString 是世界標準時間，早上 8 點前會變成前一天
+  a.download = `班級進度_${new Date().toLocaleDateString('sv')}.csv`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 500);
 };

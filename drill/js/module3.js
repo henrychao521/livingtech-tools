@@ -197,7 +197,7 @@ function selectStep(i) {
   const s = STEPS[i];
   document.querySelectorAll('.step-item').forEach((el, k) => el.classList.toggle('active', k === i));
   stepDetailEl.innerHTML = `
-    <span class="step-step">STEP ${i + 1} / ${STEPS.length}</span>
+    <span class="step-step">步驟 ${i + 1} / ${STEPS.length}</span>
     <h3>${s.title}</h3>
     <div class="step-anim">${renderAnim(s.anim)}</div>
     <p class="step-desc">${s.desc.replace(/\n/g, '<br>')}</p>

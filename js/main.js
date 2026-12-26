@@ -119,6 +119,28 @@ document.addEventListener('DOMContentLoaded', () => {
   if (itemsBox && itemsBox.parentElement) itemsBox.parentElement.insertBefore(hint, itemsBox);
 });
 
+// 這一份進度裡，第 n 個模組算不算完成（首頁的「✓ 已完成」與模組頁的「下一關」共用）。
+// 各工具進度欄位略有差異：M2 可能寫 safetyPassed / module2 / module2_score，
+// M4 可能寫 module4 或 module4_levels 星數
+function moduleDoneIn(p, n) {
+  const lv = p.module4_levels || {};
+  if (n === 2) return !!(p.safetyPassed || p.module2 || p.module2_score);
+  if (n === 4) return !!(p.module4 || Object.values(lv).some(v => v > 0));
+  return !!p['module' + n];
+}
+
+// 做完的模組重新打開時，頁尾的「下一關」不必再鎖一次（2026-12-26）：
+// 各頁把按鈕寫成半透明、不能按，做完才打開；重開頁面後有的會看進度、有的不會。統一在這裡看。
+// 只解按鈕，不寫進度、不改「怎樣算完成」；還沒做完的照舊鎖著。
+document.addEventListener('DOMContentLoaded', () => {
+  const next = document.getElementById('next-btn');
+  const m = location.pathname.match(/\/pages\/module(\d+)\.html$/);
+  if (!next || !m || !TOOL_PROGRESS_KEYS[document.body.dataset.tool]) return;
+  if (!moduleDoneIn(loadProgress(), Number(m[1]))) return;
+  next.style.opacity = 1;
+  next.style.pointerEvents = 'auto';
+});
+
 // 給首頁用：標示已完成模組與顯示進度
 document.addEventListener('DOMContentLoaded', () => {
   if (!document.body.classList.contains('home')) return;
@@ -126,13 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const lv = p.module4_levels || {};
   const stars = Object.values(lv).reduce((s, v) => s + (v || 0), 0);
 
-  // 各工具進度欄位略有差異：M2 可能寫 safetyPassed / module2 / module2_score，
-  // M4 可能寫 module4 或 module4_levels 星數
-  function moduleDone(n) {
-    if (n === 2) return !!(p.safetyPassed || p.module2 || p.module2_score);
-    if (n === 4) return !!(p.module4 || Object.values(lv).some(v => v > 0));
-    return !!p['module' + n];
-  }
+  const moduleDone = n => moduleDoneIn(p, n);
 
   // 模組數與每張卡對應的模組，一律從卡片連到的 pages/moduleN.html 判斷（2026-10-08 稽核）：
   // 以前寫死 5 個、用卡片順序對應——6 模組的工具做完 1–5 就顯示 100%＋完成橫幅，

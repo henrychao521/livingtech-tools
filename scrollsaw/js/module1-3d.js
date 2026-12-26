@@ -176,12 +176,13 @@ class ScrollSaw3D {
     base.castShadow = true; base.receiveShadow = true;
     this.scene.add(base);
 
-    // 銘牌（前面）
+    // 銘牌（前面偏左，右邊留給製作標記）
     const plate = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.32, 0.04), new THREE.MeshStandardMaterial({ color: 0x111111 }));
-    plate.position.set(0, 0.3, 1.62);
+    plate.position.set(-0.86, 0.3, 1.62);
     this.scene.add(plate);
-    const plateLabel = makeTextPlane('SCROLL SAW', { color: '#FF7A00', font: 'bold 70px Inter, sans-serif', bg: '#111', w: 440, h: 100 });
-    plateLabel.position.set(0, 0.3, 1.64);
+    const plateLabel = makeTextPlane('SCROLL SAW', { color: '#FF7A00', font: 'bold 62px Inter, sans-serif', bg: '#111', w: 440, h: 100 });
+    // 銘牌正面剛好在 z = 1.64，字放在同一個平面會和底板互相搶著顯示（轉到某些角度字會破掉）→ 往前一點
+    plateLabel.position.set(-0.86, 0.3, 1.655);
     plateLabel.scale.set(1.4, 0.28, 1);
     this.scene.add(plateLabel);
 
@@ -262,11 +263,11 @@ class ScrollSaw3D {
     upperHousing.position.set(0, 2.85, 1.0);
     this.scene.add(upperHousing);
 
-    // 製作標記（懸臂上方）
+    // 製作標記：貼在底座正面、銘牌右邊。原本放在懸臂上方，平面會插進彎管，字只露出一部分；
+    // 馬達箱正面則會被夾頭、鋸條和編號擋住
     const authorLogo = makeTextPlane('珩宇老師製作', { color: '#fff', font: 'bold 72px "Noto Sans TC", sans-serif', bg: 'rgba(255,255,255,0.18)', w: 720, h: 120 });
-    authorLogo.position.set(0, 3.75, 0.2);
-    authorLogo.rotation.x = -0.5;
-    authorLogo.scale.set(1.6, 0.28, 1);
+    authorLogo.position.set(0.86, 0.3, 1.615);
+    authorLogo.scale.set(1.62, 0.27, 1);
     this.scene.add(authorLogo);
 
     // ============================================================

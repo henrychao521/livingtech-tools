@@ -99,7 +99,7 @@ function selectStep(i) {
   });
   const s = STEPS[i];
   stepDetailEl.innerHTML = `
-    <div class="step-num">STEP ${String(i + 1).padStart(2, '0')} / ${String(STEPS.length).padStart(2, '0')}</div>
+    <div class="step-num">步驟 ${i + 1} / ${STEPS.length}</div>
     <h3>${s.title}</h3>
     <div class="step-anim">${renderAnim(s.anim)}</div>
     <p>${s.desc}</p>

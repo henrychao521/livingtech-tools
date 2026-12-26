@@ -121,7 +121,8 @@ function updateProg() {
     nextBtn.style.opacity = 1; nextBtn.style.pointerEvents = 'auto';
     return true;
   }
-  nextBtn.style.opacity = .4; nextBtn.style.pointerEvents = 'none';
+  // 做完的模組重做互動（例如取消勾選一項）時，不把「下一關」再鎖回去（2026-12-26）
+  if (!loadP().module1) { nextBtn.style.opacity = .4; nextBtn.style.pointerEvents = 'none'; }
   return false;
 }
 

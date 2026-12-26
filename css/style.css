@@ -1964,6 +1964,13 @@ dialog.result-modal::backdrop, dialog.photo-modal::backdrop {
   font-family: var(--font-mono);
   letter-spacing: -.01em;
 }
+/* 手機：三格各只剩一百點左右，縮小內距與字距，標題才不會被拆成好幾行 */
+@media (max-width: 560px) {
+  .plan-stats { gap: 8px; }
+  .plan-stat { padding: 12px 4px; }
+  .plan-stat .label { letter-spacing: 0; }
+  .plan-stat .value { font-size: 18px; }
+}
 
 /* === Achievements === */
 .achievement-shelf {
