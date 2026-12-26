@@ -76,7 +76,7 @@
     <rect x="70" y="70" width="170" height="16" rx="8" fill="#475569"/>
     <rect x="88" y="98" width="110" height="46" rx="4" fill="#0b1f0b"/>
     <text x="143" y="131" text-anchor="middle" fill="#4ade80" font-size="28" font-family="monospace" font-weight="700">330</text>
-    <text x="190" y="112" fill="#4ade80" font-size="11" font-family="monospace">°C</text>
+    <text x="175" y="112" fill="#4ade80" font-size="11" font-family="monospace">°C</text>
     <circle cx="222" cy="112" r="6" fill="#f59e0b"><animate attributeName="opacity" values="1;1;.2;1;.2;1;.2;1;.2;1" keyTimes="0;.5;.5625;.625;.6875;.75;.8125;.875;.9375;1" dur="4.8s" repeatCount="indefinite"/></circle>
     <text x="222" y="134" text-anchor="middle" fill="#e2e8f0" font-size="10" ${F}>升溫中<animate attributeName="opacity" values="1;0" keyTimes="0;.5" calcMode="discrete" dur="4.8s" repeatCount="indefinite"/></text>
     <text x="222" y="134" text-anchor="middle" fill="#4ade80" font-size="10" opacity="0" ${F}>已到溫<animate attributeName="opacity" values="0;1" keyTimes="0;.5" calcMode="discrete" dur="4.8s" repeatCount="indefinite"/></text>
@@ -89,7 +89,7 @@
     <g transform="translate(348,126) rotate(-52)"><rect x="0" y="-11" width="50" height="22" rx="8" fill="#1d4ed8"/><rect x="-14" y="-6" width="14" height="12" fill="url(#m3Shaft)"/></g>
     <text x="310" y="232" text-anchor="middle" font-size="11" fill="#334155" ${F}>烙鐵頭朝下插在烙鐵架</text>
     <text x="150" y="214" text-anchor="middle" font-size="12" fill="#334155" ${F}>設定溫度，等指示燈由恆亮轉為閃爍</text>
-    <text x="155" y="60" text-anchor="middle" font-size="12" fill="#334155" ${F}>含鉛錫常用 315–343°C、無鉛錫 371–400°C（Kester）</text>`, '控溫焊台：升溫時指示燈恆亮，到達設定溫度後開始閃爍');
+    <text x="200" y="58" text-anchor="middle" font-size="12" fill="#334155" ${F}>含鉛錫常用 315–343°C、無鉛錫 371–400°C（Kester）</text>`, '控溫焊台：升溫時指示燈恆亮，到達設定溫度後開始閃爍');
 
   // 2. 海綿沾水擰乾：烙鐵架上的清潔海綿
   A.sponge = svg(`

@@ -136,7 +136,7 @@ function renderAnim(type) {
       </g>
       <!-- A4 紙（穿過噴頭與熱床之間）-->
       <rect x="60" y="113" width="80" height="5" fill="#fefce8" stroke="#94a3b8" stroke-width=".8"/>
-      <text x="146" y="118" text-anchor="start" font-size="8" fill="#475569" font-family="Noto Sans TC">A4 紙</text>
+      <text x="146" y="113" text-anchor="start" font-size="8" fill="#475569" font-family="Noto Sans TC">A4 紙</text>
       <!-- 標示間距 -->
       <line x1="60" y1="125" x2="60" y2="113" stroke="#16a34a" stroke-width=".5"/>
       <text x="50" y="108" font-size="8" fill="#16a34a" font-weight="700">0.1 mm</text>
@@ -151,10 +151,10 @@ function renderAnim(type) {
         <circle cx="0" cy="0" r="3" fill="#475569"/>
       </g>
       <!-- 標準參考 -->
-      <g transform="translate(60,170)">
-        <text x="0" y="0" font-size="9" fill="#16a34a" font-weight="700" font-family="Noto Sans TC">✓ A4 略微通過、有阻力</text>
+      <g transform="translate(60,180)">
+        <text x="0" y="0" font-size="9" fill="#15803d" font-weight="700" font-family="Noto Sans TC">✓ A4 略微通過、有阻力</text>
       </g>
-      <g transform="translate(60,184)">
+      <g transform="translate(60,196)">
         <text x="0" y="0" font-size="9" fill="#dc2626" font-family="Noto Sans TC">✗ 太緊：紙拉不動</text>
         <text x="190" y="0" font-size="9" fill="#dc2626" font-family="Noto Sans TC">✗ 太鬆：紙無阻力</text>
       </g>

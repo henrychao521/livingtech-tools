@@ -58,16 +58,18 @@ function renderAnim(type) {
       <text x="200" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">⚠ 開機前必拔！</text>
     </svg>`,
     speed: `<svg viewBox="0 0 400 220" style="width:90%;max-width:380px">
+      <g transform="translate(-80,0)"><!-- 圖往左靠，右邊留給轉速表，字才不會超出畫面 -->
       <rect x="100" y="60" width="200" height="120" rx="6" fill="#1e293b"/>
       <g transform="translate(150,120)"><circle r="22" fill="#9ca3af"/><circle r="6" fill="#0f172a"/></g>
       <g transform="translate(250,120)"><circle r="18" fill="#9ca3af"/><circle r="5" fill="#0f172a"/></g>
       <path d="M 172 100 L 232 100 M 172 140 L 232 140" stroke="#0f172a" stroke-width="4"/>
-      <g font-size="9" font-family="Inter" font-weight="700">
-        <text x="305" y="90" fill="#22c55e">P5 2400 RPM</text>
-        <text x="305" y="110" fill="#22c55e">P4 1700 RPM（木 8mm）</text>
-        <text x="305" y="130" fill="#22c55e">P3 1100 RPM</text>
-        <text x="305" y="150" fill="#dc2626">P2 720 RPM（鋼 8mm）</text>
-        <text x="305" y="170" fill="#dc2626">P1 500 RPM（鋼 8mm）</text>
+      </g>
+      <g font-size="12" font-family="Inter" font-weight="700">
+        <text x="232" y="90" fill="#15803d">P5 2400 RPM</text>
+        <text x="232" y="110" fill="#15803d">P4 1700 RPM（木 8mm）</text>
+        <text x="232" y="130" fill="#15803d">P3 1100 RPM</text>
+        <text x="232" y="150" fill="#dc2626">P2 720 RPM（鋼 8mm）</text>
+        <text x="232" y="170" fill="#dc2626">P1 500 RPM（鋼 8mm）</text>
       </g>
       <text x="200" y="205" text-anchor="middle" font-size="11" fill="#444">皮帶位置決定主軸轉速</text>
     </svg>`,

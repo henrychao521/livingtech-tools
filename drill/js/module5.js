@@ -77,7 +77,7 @@ FAULTS.forEach((f, i) => {
   card.innerHTML = `
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
       <span style="font-size:28px">${f.icon}</span>
-      <h4 style="margin:0;font-size:16px;color:${f.color}">${f.name}</h4>
+      <h4 style="margin:0;font-size:16px;color:color-mix(in srgb, ${f.color} 60%, #000)">${f.name}</h4>
     </div>
     <p style="font-size:13px;color:#444;margin:6px 0"><strong>症狀：</strong>${f.symptom}</p>
     <p style="font-size:13px;color:#666;margin:6px 0"><strong>原因：</strong>${f.cause}</p>

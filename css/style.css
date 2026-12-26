@@ -1055,7 +1055,8 @@ footer {
   line-height: 1.5;
 }
 .photo-card .photo-attribution a {
-  color: var(--accent);
+  /* 主題色有幾套是亮黃、亮橘，直接當白底上的文字會看不清楚 → 加深 */
+  color: var(--accent); color: color-mix(in srgb, var(--accent) 60%, #000);
   text-decoration: underline;
 }
 .photo-card .photo-attribution a:hover { color: var(--primary); }
@@ -1116,9 +1117,9 @@ footer {
   color: var(--text-soft);
   line-height: 1.7;
 }
-.attribution-banner strong { color: var(--accent); }
+.attribution-banner strong { color: var(--accent); color: color-mix(in srgb, var(--accent) 60%, #000); }
 .attribution-banner a {
-  color: var(--accent);
+  color: var(--accent); color: color-mix(in srgb, var(--accent) 60%, #000);
   text-decoration: underline;
 }
 
@@ -1509,7 +1510,7 @@ footer {
   width: 4px;
   background: var(--primary);
 }
-.step-item.done { color: var(--success); }
+.step-item.done { color: #15803d; }
 .step-item .num {
   width: 32px; height: 32px;
   background: var(--bg-soft);
@@ -1750,7 +1751,7 @@ footer {
   padding: 14px 16px;
   line-height: 1.7;
 }
-.help-card strong { color: var(--accent); display: block; margin-bottom: 6px; }
+.help-card strong { color: var(--accent); color: color-mix(in srgb, var(--accent) 60%, #000); display: block; margin-bottom: 6px; }
 /* 上一行是給卡片標題用的；條列句子中間的粗體要留在同一行，不然逗號會掉到下一行開頭 */
 .help-card li strong { display: inline; margin-bottom: 0; }
 .help-card ul { padding-left: 18px; }
