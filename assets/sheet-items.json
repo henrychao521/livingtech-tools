@@ -1,6 +1,6 @@
 {
  "platform": "livingtech",
- "version": "2026-11-15",
+ "version": "2026-12-26",
  "count": 434,
  "questions": [
   {
@@ -135,16 +135,15 @@
   },
   {
    "q": "breadboard.m3.order",
-   "h": "f58140eb",
+   "h": "e6884d71",
    "t": "order",
    "page": "breadboard/module3",
-   "stem": "把打亂的步驟排回正確順序",
+   "stem": "把打亂的步驟排回正確順序（選用的電源軌跨接不列入）",
    "options": {},
-   "answer": "1>2>3>4>5>6>7>8",
+   "answer": "1>2>3>4>5>6>7",
    "items": [
     "檢查麵包板",
     "插入電池盒線",
-    "電源軌跨接（選用）",
     "插入電阻",
     "插入 LED",
     "把 LED 負極接到地",
@@ -154,12 +153,12 @@
   },
   {
    "q": "breadboard.m3.sym0",
-   "h": "857bdaad",
+   "h": "09325480",
    "t": "single",
    "page": "breadboard/module3",
-   "stem": "電路圖裡「一長一短的兩條平行線」,對應麵包板上的哪個實體?",
+   "stem": "電路圖裡「一長一短的兩條平行線」，對應麵包板上的哪個實體？",
    "options": {
-    "A": "電池盒(長線那端=紅色正極線)",
+    "A": "電池盒（長線那端=紅色正極線）",
     "B": "220Ω 電阻",
     "C": "LED",
     "D": "跳線"
@@ -169,13 +168,13 @@
   },
   {
    "q": "breadboard.m3.sym1",
-   "h": "adf440b4",
+   "h": "514c2af6",
    "t": "single",
    "page": "breadboard/module3",
-   "stem": "鋸齒狀(或長方形)的符號,在這顆電路的實體是?",
+   "stem": "鋸齒狀（或長方形）的符號，在這顆電路的實體是？",
    "options": {
     "A": "LED",
-    "B": "220Ω 色環電阻(紅紅棕)",
+    "B": "220Ω 色環電阻（紅紅棕）",
     "C": "開關",
     "D": "電池"
    },
@@ -184,14 +183,14 @@
   },
   {
    "q": "breadboard.m3.sym2",
-   "h": "3c6a60d3",
+   "h": "85cf2c27",
    "t": "single",
    "page": "breadboard/module3",
-   "stem": "三角形加上兩個小箭頭的符號是?",
+   "stem": "三角形加上兩個小箭頭的符號是？",
    "options": {
     "A": "蜂鳴器",
     "B": "馬達",
-    "C": "LED(箭頭代表發光,三角形尖端指向電流方向)",
+    "C": "LED（箭頭代表發光，三角形尖端指向電流方向）",
     "D": "電容"
    },
    "answer": "C",
@@ -199,13 +198,13 @@
   },
   {
    "q": "breadboard.m3.sym3",
-   "h": "a35b8cc1",
+   "h": "886708ee",
    "t": "single",
    "page": "breadboard/module3",
-   "stem": "電路圖上兩條線交叉處「打一個實心點」,代表什麼?",
+   "stem": "電路圖上兩條線交叉處「打一個實心點」，代表什麼？",
    "options": {
     "A": "兩條線互相絕緣、只是畫圖經過",
-    "B": "兩條線在這裡相連(像插在麵包板同一直行)",
+    "B": "兩條線在這裡相連（像插在麵包板同一直行）",
     "C": "這裡要焊接",
     "D": "這裡有開關"
    },
@@ -399,10 +398,10 @@
   },
   {
    "q": "drill-press.m2.s11",
-   "h": "51af5767",
+   "h": "079e4113",
    "t": "scenario",
    "page": "drill-press/module2",
-   "stem": "要把皮帶從 P5（2400RPM）換到 P1（500RPM）來鑽鋼板，正確步驟是？",
+   "stem": "要把皮帶從 P5（2400 RPM）換到 P1（500 RPM）來鑽鋼板，正確步驟是？",
    "options": {
     "A": "機器停下來後，直接打開皮帶箱快速換帶",
     "B": "先拔插頭（或關總電源）斷電，再開皮帶箱換帶，蓋回後才接電"
@@ -680,10 +679,10 @@
   },
   {
    "q": "drill-press.m5.case2",
-   "h": "6482186e",
+   "h": "7ae72769",
    "t": "scenario",
    "page": "drill-press/module5",
-   "stem": "鑽 8mm 不鏽鋼，學生看皮帶在最高速段位，鑽下去後孔周冒煙、有焦味。",
+   "stem": "鑽 8 mm 不鏽鋼，學生看皮帶在最高速段位，鑽下去後孔周冒煙、有焦味。",
    "options": {
     "A": "鑽頭斷裂",
     "B": "皮帶打滑",
@@ -694,10 +693,10 @@
   },
   {
    "q": "drill-press.m5.case3",
-   "h": "3c0cfdf9",
+   "h": "27f038d8",
    "t": "scenario",
    "page": "drill-press/module5",
-   "stem": "鑽完 5mm 木板後鑽頭繼續下降，工作台多了一道凹痕。",
+   "stem": "鑽完 5 mm 木板後鑽頭繼續下降，工作台多了一道凹痕。",
    "options": {
     "A": "偏鑽",
     "B": "鑽穿工作台",
@@ -736,10 +735,10 @@
   },
   {
    "q": "drill-press.m5.case6",
-   "h": "1b61ab25",
+   "h": "8a7dc8d8",
    "t": "scenario",
    "page": "drill-press/module5",
-   "stem": "要在光滑的不鏽鋼板上鑽孔，學生沒有先打中心衝就直接下鑽。鑽頭起鑽時在金屬表面滑動了 3mm，最終孔位偏移目標。",
+   "stem": "要在光滑的不鏽鋼板上鑽孔，學生沒有先打中心衝就直接下鑽。鑽頭起鑽時在金屬表面滑動了 3 mm，最終孔位偏移目標。",
    "options": {
     "A": "夾頭沒鎖緊",
     "B": "鑽穿工作台",
@@ -750,10 +749,10 @@
   },
   {
    "q": "drill-press.m5.case7",
-   "h": "c33a1b71",
+   "h": "d3fd0ef9",
    "t": "scenario",
    "page": "drill-press/module5",
-   "stem": "裝完 10mm 鑽頭後，同學只用夾頭鑰匙轉了一個齒輪孔就開始鑽孔。鑽孔過程中發現孔徑變大，鑽頭在夾頭中出現甩動。",
+   "stem": "裝完 10 mm 鑽頭後，同學只用夾頭鑰匙轉了一個齒輪孔就開始鑽孔。鑽孔過程中發現孔徑變大，鑽頭在夾頭中出現甩動。",
    "options": {
     "A": "鑽頭斷裂",
     "B": "夾頭沒鎖緊",
@@ -1029,13 +1028,13 @@
   },
   {
    "q": "drill.m5.case2",
-   "h": "52b5cb48",
+   "h": "1f659206",
    "t": "single",
    "page": "drill/module5",
    "stem": "案例 3：看圖判斷是哪一種故障？",
    "options": {
     "A": "卡鑽",
-    "B": "毛邊（底面爆裂）",
+    "B": "毛邊",
     "C": "孔徑過大"
    },
    "answer": "B",
@@ -1848,28 +1847,28 @@
   },
   {
    "q": "hand-tools.m4.q8",
-   "h": "2a03cd39",
+   "h": "7938c2ad",
    "t": "single",
    "page": "hand-tools/module4",
    "stem": "把厚紙板裁出一條筆直、整齊的邊（要安全、不傷桌面）",
    "options": {
-    "A": "剪刀",
+    "A": "剪刀 + 鋼尺（先畫線再剪）",
     "B": "美工刀 + 鋼尺 + 切割墊",
     "C": "線鋸",
-    "D": "只用美工刀（徒手扶紙）"
+    "D": "美工刀 + 切割墊（徒手扶紙）"
    },
    "answer": "B",
    "items": []
   },
   {
    "q": "hand-tools.m4.q9",
-   "h": "f6bb3e7e",
+   "h": "a55d93e7",
    "t": "single",
    "page": "hand-tools/module4",
    "stem": "把一塊 30 mm 小金屬零件牢牢固定，準備銼修",
    "options": {
     "A": "C 型夾夾在桌邊",
-    "B": "桌虎鉗（bench vise）",
+    "B": "桌虎鉗",
     "C": "尖嘴鉗手持",
     "D": "徒手按住"
    },
@@ -3244,10 +3243,10 @@
   },
   {
    "q": "onshape.m6.measure0",
-   "h": "b68654b6",
+   "h": "c5f13a01",
    "t": "single",
    "page": "onshape/module6",
-   "stem": "要測量 TT 馬達輸出軸的直徑（約 5.4mm），最適合的工具是？",
+   "stem": "要測量 TT 馬達輸出軸的直徑（約 5.4 mm），最適合的工具是？",
    "options": {
     "A": "游標卡尺",
     "B": "直尺",
@@ -3259,10 +3258,10 @@
   },
   {
    "q": "onshape.m6.measure1",
-   "h": "b264071f",
+   "h": "e1dbb8c5",
    "t": "single",
    "page": "onshape/module6",
-   "stem": "要量馬達固定孔的「孔徑」（內徑 3mm），最適合的工具是？",
+   "stem": "要量馬達固定孔的「孔徑」（內徑 3 mm），最適合的工具是？",
    "options": {
     "A": "直尺",
     "B": "游標卡尺",
@@ -3289,10 +3288,10 @@
   },
   {
    "q": "onshape.m6.measure3",
-   "h": "f4c1ef5d",
+   "h": "0d5d4f56",
    "t": "single",
    "page": "onshape/module6",
-   "stem": "要測量馬達中央軸到上表面的「深度」（7.9mm），最適合的工具是？",
+   "stem": "要測量馬達中央軸到上表面的「深度」（7.9 mm），最適合的工具是？",
    "options": {
     "A": "直尺",
     "B": "量角器",
@@ -3304,12 +3303,12 @@
   },
   {
    "q": "onshape.m7.q0",
-   "h": "cdcaceae",
+   "h": "29ff8238",
    "t": "single",
    "page": "onshape/module7",
    "stem": "匯入動物圖片後發現比例不對（太小），下一步該？",
    "options": {
-    "A": "用「尺寸」工具設定目標尺寸（如 120mm）",
+    "A": "用「尺寸」工具設定目標尺寸（如 120 mm）",
     "B": "重新匯入",
     "C": "直接 Extrude 看看",
     "D": "重畫"
@@ -3634,20 +3633,20 @@
   },
   {
    "q": "orthographic.m3.dim0",
-   "h": "1cf213f9",
+   "h": "a443dd7f",
    "t": "tf",
    "page": "orthographic/module3",
-   "stem": "尺寸線要與輪廓線保持距離,不疊在圖形輪廓上。",
+   "stem": "尺寸線要與輪廓線保持距離，不疊在圖形輪廓上。",
    "options": {},
    "answer": "正確",
    "items": []
   },
   {
    "q": "orthographic.m3.dim1",
-   "h": "b2abb1b4",
+   "h": "e5ae6953",
    "t": "tf",
    "page": "orthographic/module3",
-   "stem": "同一個尺寸在三個視圖各標一次,看起來比較保險。",
+   "stem": "同一個尺寸在三個視圖各標一次，看起來比較保險。",
    "options": {},
    "answer": "錯誤",
    "items": []
@@ -3767,6 +3766,21 @@
    "items": []
   },
   {
+   "q": "orthographic.m5.r1q5",
+   "h": "98e4e887",
+   "t": "single",
+   "page": "orthographic/module5",
+   "stem": "看第三角法三視圖（L 形孔塊），選出對應的 3D 物件",
+   "options": {
+    "A": "L 形孔塊",
+    "B": "角架",
+    "C": "肋板角架",
+    "D": "L 形塊"
+   },
+   "answer": "A",
+   "items": []
+  },
+  {
    "q": "orthographic.m5.r2q0",
    "h": "f3633c08",
    "t": "single",
@@ -3827,41 +3841,6 @@
    "items": []
   },
   {
-   "q": "orthographic.m5.r3q0",
-   "h": "e05e3a0e",
-   "t": "game",
-   "page": "orthographic/module5",
-   "stem": "方塊堆疊：L 型塊（兩塊組合）（三視圖完全符合目標）",
-   "options": {},
-   "answer": "pass",
-   "items": []
-  },
-  {
-   "q": "orthographic.m5.r3q1",
-   "h": "859b5d64",
-   "t": "game",
-   "page": "orthographic/module5",
-   "stem": "方塊堆疊：T 形塊（俯視看像 T）（三視圖完全符合目標）",
-   "options": {},
-   "answer": "pass",
-   "items": []
-  },
-  {
-   "q": "orthographic.m5.r1q5",
-   "h": "98e4e887",
-   "t": "single",
-   "page": "orthographic/module5",
-   "stem": "看第三角法三視圖（L 形孔塊），選出對應的 3D 物件",
-   "options": {
-    "A": "L 形孔塊",
-    "B": "角架",
-    "C": "肋板角架",
-    "D": "L 形塊"
-   },
-   "answer": "A",
-   "items": []
-  },
-  {
    "q": "orthographic.m5.r2q4",
    "h": "68c95a0c",
    "t": "single",
@@ -3889,6 +3868,26 @@
     "D": "左右相反"
    },
    "answer": "A",
+   "items": []
+  },
+  {
+   "q": "orthographic.m5.r3q0",
+   "h": "e05e3a0e",
+   "t": "game",
+   "page": "orthographic/module5",
+   "stem": "方塊堆疊：L 型塊（兩塊組合）（三視圖完全符合目標）",
+   "options": {},
+   "answer": "pass",
+   "items": []
+  },
+  {
+   "q": "orthographic.m5.r3q1",
+   "h": "859b5d64",
+   "t": "game",
+   "page": "orthographic/module5",
+   "stem": "方塊堆疊：T 形塊（俯視看像 T）（三視圖完全符合目標）",
+   "options": {},
+   "answer": "pass",
    "items": []
   },
   {
@@ -4472,10 +4471,10 @@
   },
   {
    "q": "printer3d.m3.order",
-   "h": "a790e4d3",
+   "h": "a5a51f44",
    "t": "order",
    "page": "printer3d/module3",
-   "stem": "把打亂的步驟排回正確順序",
+   "stem": "把打亂的步驟排回可行的順序（預熱可以和切片同時進行）",
    "options": {},
    "answer": "1>2>3>4>5>6>7>8",
    "items": [
@@ -5116,50 +5115,50 @@
   },
   {
    "q": "simple-machines.m3.p1.d",
-   "h": "1698ca77",
+   "h": "82d6d68f",
    "t": "other",
    "page": "simple-machines/module3",
-   "stem": "一組動滑輪 + 定滑輪的滑輪組，繩子有 3 段支撐重物。要吊起重 60 kgw 的機具需要多大力氣？要拉繩子幾公尺才能讓機具上升 1 公尺？（求拉繩距離（機具升 1m），單位 m）",
+   "stem": "一組動滑輪 + 定滑輪的滑輪組，繩子有 3 段支撐重物。要吊起重 60 kgw 的機具需要多大力氣？要拉繩子幾公尺才能讓機具上升 1 公尺？（忽略摩擦與滑輪、繩子的重量）（求拉繩距離（機具升 1 m），單位 m）",
    "options": {},
    "answer": "3",
    "items": []
   },
   {
    "q": "simple-machines.m3.p1.f",
-   "h": "c3ff3119",
+   "h": "8047fee5",
    "t": "other",
    "page": "simple-machines/module3",
-   "stem": "一組動滑輪 + 定滑輪的滑輪組，繩子有 3 段支撐重物。要吊起重 60 kgw 的機具需要多大力氣？要拉繩子幾公尺才能讓機具上升 1 公尺？（求所需施力，單位 kgw）",
+   "stem": "一組動滑輪 + 定滑輪的滑輪組，繩子有 3 段支撐重物。要吊起重 60 kgw 的機具需要多大力氣？要拉繩子幾公尺才能讓機具上升 1 公尺？（忽略摩擦與滑輪、繩子的重量）（求所需施力，單位 kgw）",
    "options": {},
    "answer": "20",
    "items": []
   },
   {
    "q": "simple-machines.m3.p1.ma",
-   "h": "d7d988f9",
+   "h": "7f9131c8",
    "t": "other",
    "page": "simple-machines/module3",
-   "stem": "一組動滑輪 + 定滑輪的滑輪組，繩子有 3 段支撐重物。要吊起重 60 kgw 的機具需要多大力氣？要拉繩子幾公尺才能讓機具上升 1 公尺？（求MA，單位 倍）",
+   "stem": "一組動滑輪 + 定滑輪的滑輪組，繩子有 3 段支撐重物。要吊起重 60 kgw 的機具需要多大力氣？要拉繩子幾公尺才能讓機具上升 1 公尺？（忽略摩擦與滑輪、繩子的重量）（求MA，單位 倍）",
    "options": {},
    "answer": "3",
    "items": []
   },
   {
    "q": "simple-machines.m3.p2.f",
-   "h": "674b65ed",
+   "h": "3f897fc1",
    "t": "other",
    "page": "simple-machines/module3",
-   "stem": "重 200 kgw 的貨物要推上卡車，車尾離地 1 m。斜面長 5 m。需要多大施力？（求所需施力，單位 kgw）",
+   "stem": "重 200 kgw 的貨物要推上卡車，車尾離地 1 m。斜面長 5 m。需要多大施力？（忽略摩擦）（求所需施力，單位 kgw）",
    "options": {},
    "answer": "40",
    "items": []
   },
   {
    "q": "simple-machines.m3.p2.ma",
-   "h": "3756db8b",
+   "h": "d11cabe0",
    "t": "other",
    "page": "simple-machines/module3",
-   "stem": "重 200 kgw 的貨物要推上卡車，車尾離地 1 m。斜面長 5 m。需要多大施力？（求MA，單位 倍）",
+   "stem": "重 200 kgw 的貨物要推上卡車，車尾離地 1 m。斜面長 5 m。需要多大施力？（忽略摩擦）（求MA，單位 倍）",
    "options": {},
    "answer": "5",
    "items": []
@@ -6040,10 +6039,10 @@
   },
   {
    "q": "structure.m1.unit2",
-   "h": "a0bb68b1",
+   "h": "4813aab2",
    "t": "single",
    "page": "structure/module1",
-   "stem": "1 MPa 的壓力作用在 1 平方公分上,大約等於在上面放了什麼？",
+   "stem": "1 MPa 的壓力作用在 1 平方公分上，大約等於在上面放了什麼？",
    "options": {
     "A": "一顆蘋果（約 0.1 kg）",
     "B": "一隻貓（約 4 kg）",
@@ -6065,10 +6064,10 @@
   },
   {
    "q": "structure.m2.sf0",
-   "h": "b1229738",
+   "h": "079dd737",
    "t": "scenario",
    "page": "structure/module2",
-   "stem": "一根鋼桿設計承受 50kN，實驗到 120kN 才破壞，安全係數是多少？是否達到本平台 SF ≥ 2.0 的教學門檻？",
+   "stem": "一根鋼桿設計承受 50 kN，實驗到 120 kN 才破壞，安全係數是多少？是否達到本平台 SF ≥ 2.0 的教學門檻？",
    "options": {
     "A": "1.2，不符合",
     "B": "2.4，符合！SF = 120/50 = 2.4"
@@ -6078,10 +6077,10 @@
   },
   {
    "q": "structure.m2.sf1",
-   "h": "6e7a362c",
+   "h": "df2f037b",
    "t": "scenario",
    "page": "structure/module2",
-   "stem": "木橋設計承載 10kN，破壞試驗到 18kN。SF = 1.8，是否可以開放給行人通行？",
+   "stem": "木橋設計承載 10 kN，破壞試驗到 18 kN。SF = 1.8，是否可以開放給行人通行？",
    "options": {
     "A": "1.8 < 2.0，不安全，不應開放",
     "B": "差一點，稍微加固就好了"
@@ -6091,10 +6090,10 @@
   },
   {
    "q": "structure.m2.sf2",
-   "h": "43f1b006",
+   "h": "3d73b2ea",
    "t": "scenario",
    "page": "structure/module2",
-   "stem": "橋桿鋼材 25 年後因腐蝕，有效截面積從 40cm² 減少到 28cm²。原本 SF=2.6，腐蝕後 SF 約多少？",
+   "stem": "橋桿鋼材 25 年後因腐蝕，有效截面積從 40 cm² 減少到 28 cm²。原本 SF=2.6，腐蝕後 SF 約多少？",
    "options": {
     "A": "仍然 2.6，沒影響",
     "B": "約 1.82，已低於安全值"
@@ -6117,10 +6116,10 @@
   },
   {
    "q": "structure.m2.sf4",
-   "h": "32e97c6d",
+   "h": "c1eb75d1",
    "t": "scenario",
    "page": "structure/module2",
-   "stem": "設計師用竹子橋桿（降伏強度 80MPa），截面積 6cm²，承受最大軸力 30kN。SF 是多少？",
+   "stem": "設計師用竹子橋桿（強度 80 MPa），截面積 6 cm²，承受最大軸力 30 kN。SF 是多少？",
    "options": {
     "A": "約 1.6，不安全",
     "B": "約 1.6，但竹橋可以例外"
@@ -6156,10 +6155,10 @@
   },
   {
    "q": "structure.m2.sf7",
-   "h": "6061cca6",
+   "h": "afb8aa23",
    "t": "scenario",
    "page": "structure/module2",
-   "stem": "混凝土橋墩設計抗壓強度 25MPa，承受壓力 8MPa，SF = 25/8 = 3.125。但混凝土幾乎不能受張力，這時需要？",
+   "stem": "混凝土橋墩設計抗壓強度 25 MPa，承受壓力 8 MPa，SF = 25/8 = 3.125。但混凝土幾乎不能受張力，這時需要？",
    "options": {
     "A": "不用管，SF 已足夠",
     "B": "加入鋼筋（RC）抵抗張力，避免拉力區開裂"
@@ -6169,13 +6168,13 @@
   },
   {
    "q": "structure.m2.sf8",
-   "h": "4dc9cd7c",
+   "h": "eb4a5ea0",
    "t": "scenario",
    "page": "structure/module2",
-   "stem": "一根橋桿截面積 8cm²，鋼材降伏強度 250MPa，最大受力 140kN。這根桿安全嗎？",
+   "stem": "一根橋桿截面積 8 cm²，鋼材降伏強度 250 MPa，最大受力 140 kN。這根桿安全嗎？",
    "options": {
-    "A": "不安全，SF = 200kN／140kN ≈ 1.43 < 2.0",
-    "B": "安全，因為 140kN 看起來不大"
+    "A": "不安全，SF = 200 kN／140 kN ≈ 1.43 < 2.0",
+    "B": "安全，因為 140 kN 看起來不大"
    },
    "answer": "A",
    "items": []

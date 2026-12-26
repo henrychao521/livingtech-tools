@@ -643,7 +643,7 @@ if (typeof SequencePuzzle === 'function') {
     <div style="overflow-x:auto;border-radius:10px;border:1px solid #e2e8f0">
       <table style="width:100%;border-collapse:collapse;font-size:13px">
         <thead><tr style="background:var(--accent,#F59E0B);color:#fff">
-          <th style="padding:8px 12px;text-align:left">木螺絲規格</th>
+          <th style="padding:8px 12px;text-align:left;white-space:nowrap">木螺絲規格</th>
           <th style="padding:8px 12px;text-align:left">螺絲外徑</th>
           <th style="padding:8px 12px;text-align:left">軟木導孔（松木、杉木）</th>
           <th style="padding:8px 12px;text-align:left">硬木導孔（橡木、櫸木）</th>

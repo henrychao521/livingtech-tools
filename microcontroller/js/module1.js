@@ -8,7 +8,7 @@ const MCUS = [
     price: 'NT$ 600-800', wireless: '藍牙 BLE 5.1＋micro:bit 無線廣播（無 Wi-Fi）', ide: 'MakeCode（圖形化）/ Python', good: '英國 BBC 設計、內建 LED 矩陣 + 加速度計 + 麥克風 + 喇叭、藍牙、圖形化程式設計',
     bad: '價格較高、擴充性受限、無 Wi-Fi',
     use: '國小到國中入門、體育穿戴、互動藝術；2016 年 BBC 免費發給英國約百萬名七年級學生，2023 年起又送每所英國小學一組 30 片（Micro:bit 教育基金會公布）' },
-  { id: 'esp32', iso: 'esp32', name: 'ESP32', icon: '📡', cpu: 'Xtensa LX6 雙核 @ 240MHz', memory: '4 MB Flash / 520 KB RAM', pins: '36 腳位（GPIO + ADC + DAC）',
+  { id: 'esp32', iso: 'esp32', name: 'ESP32', icon: '📡', cpu: 'Xtensa LX6 雙核 @ 240MHz', memory: '4 MB Flash / 520 KB RAM', pins: '38 腳位（晶片本身有 34 支 GPIO）',
     price: 'NT$ 200-300', wireless: '✓ Wi-Fi＋藍牙', ide: 'Arduino IDE / MicroPython / PlatformIO', good: '便宜、效能強、Wi-Fi + 藍牙內建、雙核、低功耗',
     bad: '比 Arduino 稍複雜、文件英文為主、腳位 3.3V 不耐 5V',
     use: '物聯網（IoT）、無線感測、雲端上傳、進階創客專題' },

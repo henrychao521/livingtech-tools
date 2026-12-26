@@ -72,7 +72,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
     { pos: 2, rpm: 720,  label: '低速',             color: '#f97316', mat: '薄鋼 / 不鏽鋼', tip: '金屬鑽孔常用，兼顧速度與扭力' },
     { pos: 3, rpm: 1100, label: '中速',             color: '#eab308', mat: '銅 / 塑膠',     tip: '銅材與硬塑膠常用段，加少許切削液' },
     { pos: 4, rpm: 1700, label: '中高速',           color: '#22c55e', mat: '合板 / 硬木',   tip: '木材常用段，排屑順暢，深孔定時退屑' },
-    { pos: 5, rpm: 2400, label: '最高速',           color: '#06b6d4', mat: '軟木 / MDF / 鋁', tip: '小直徑 + 軟材最快；鋁的切削速度約為鋼的 3–4 倍，8mm 以下也用這段（加切削液）' },
+    { pos: 5, rpm: 2400, label: '最高速',           color: '#06b6d4', mat: '軟木 / MDF / 鋁', tip: '小直徑 + 軟材最快；鋁的切削速度約為鋼的 3–4 倍，8 mm 以下也用這段（加切削液）' },
   ];
 
   // 各段皮帶所在的塔輪半徑：主軸輪越大（馬達輪越小）→ 主軸越慢；P1 主軸輪最大、P5 最小
@@ -134,15 +134,15 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
           <th style="padding:8px 12px;text-align:left">皮帶位置</th>
         </tr></thead>
         <tbody>${[
-          { mat: '軟木 / 松木', dia: '≤ 10mm', rpm: '1700–2400', pos: 'P4–P5', bg: '#fff' },
-          { mat: '硬木 / 合板', dia: '≤ 12mm', rpm: '1100–1700', pos: 'P3–P4', bg: '#f8fafc' },
-          { mat: 'MDF 密集板', dia: '≤ 12mm', rpm: '1100–2400', pos: 'P3–P5', bg: '#fff' },
-          { mat: '鋁',         dia: '≤ 8mm',  rpm: '2400',      pos: 'P5',    bg: '#f8fafc' },
-          { mat: '鋁',         dia: '10–13mm', rpm: '1700–2400', pos: 'P4–P5', bg: '#fff' },
-          { mat: '銅',         dia: '≤ 8mm',  rpm: '1100–1700', pos: 'P3–P4', bg: '#f8fafc' },
-          { mat: '薄鋼板',     dia: '≤ 6mm',  rpm: '500–720',   pos: 'P1–P2', bg: '#fff' },
-          { mat: '厚鋼板',     dia: '≤ 10mm', rpm: '500',        pos: 'P1',    bg: '#f8fafc' },
-          { mat: '塑膠 / 壓克力', dia: '≤ 10mm', rpm: '720–1100', pos: 'P2–P3', bg: '#fff' },
+          { mat: '軟木 / 松木', dia: '≤ 10 mm', rpm: '1700–2400', pos: 'P4–P5', bg: '#fff' },
+          { mat: '硬木 / 合板', dia: '≤ 12 mm', rpm: '1100–1700', pos: 'P3–P4', bg: '#f8fafc' },
+          { mat: 'MDF 密集板', dia: '≤ 12 mm', rpm: '1100–2400', pos: 'P3–P5', bg: '#fff' },
+          { mat: '鋁',         dia: '≤ 8 mm',  rpm: '2400',      pos: 'P5',    bg: '#f8fafc' },
+          { mat: '鋁',         dia: '10–13 mm', rpm: '1700–2400', pos: 'P4–P5', bg: '#fff' },
+          { mat: '銅',         dia: '≤ 8 mm',  rpm: '1100–1700', pos: 'P3–P4', bg: '#f8fafc' },
+          { mat: '薄鋼板',     dia: '≤ 6 mm',  rpm: '500–720',   pos: 'P1–P2', bg: '#fff' },
+          { mat: '厚鋼板',     dia: '≤ 10 mm', rpm: '500',        pos: 'P1',    bg: '#f8fafc' },
+          { mat: '塑膠 / 壓克力', dia: '≤ 10 mm', rpm: '720–1100', pos: 'P2–P3', bg: '#fff' },
         ].map(r => `<tr style="background:${r.bg}">
           <td style="padding:8px 12px;font-weight:600;border-bottom:1px solid #f1f5f9">${r.mat}</td>
           <td style="padding:8px 12px;border-bottom:1px solid #f1f5f9;font-family:Inter,monospace">${r.dia}</td>
@@ -231,8 +231,8 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
       id: 'forstner', name: 'Forstner 平底鑽', color: '#7c3aed',
       material: '木材 · 夾板（鉸鏈槽 / 平底盲孔）',
       belt: 'P1–P2（500–720 RPM，必須低速）', tip: '環形切刃 + 中心定位尖',
-      desc: '鑽床限定的高精度鑽頭。圓形切刃先劃破木纖維邊緣，底面完全平整——鉸鏈安裝座、榫孔等需要精確盲孔深度的場合不可取代。直徑常見 10–50mm。',
-      note: '大直徑（>25mm）必須極低速（P1），否則側刃過熱焦黑；鑽孔中途暫停數次讓鑽頭冷卻。',
+      desc: '鑽床限定的高精度鑽頭。圓形切刃先劃破木纖維邊緣，底面完全平整——鉸鏈安裝座、榫孔等需要精確盲孔深度的場合不可取代。直徑常見 10–50 mm。',
+      note: '大直徑（>25 mm）必須極低速（P1），否則側刃過熱焦黑；鑽孔中途暫停數次讓鑽頭冷卻。',
       svg: `<rect x="10" y="46" width="120" height="8" rx="2" fill="#8b5cf6"/>
         <rect x="130" y="34" width="28" height="32" rx="2" fill="#7c3aed"/>
         <rect x="133" y="37" width="4" height="26" fill="#a78bfa"/>
@@ -243,8 +243,8 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
       id: 'step', name: '階梯鑽（Step Drill）', color: '#0369a1',
       material: '薄金屬板 · 鋁板 · 薄塑膠（多尺寸一次完成）',
       belt: 'P2–P3（720–1100 RPM）', tip: '錐形多階梯切刃',
-      desc: '錐形鑽頭，每個台階對應一個孔徑（如 4/6/8/10/12mm）。在薄板上一支鑽頭就能完成多種孔徑，不需換鑽頭。鑽床固定進刀深度讓每個尺寸精確可控。',
-      note: '階梯鑽只適合薄板（≤5mm）：每一階的高度只有幾 mm，板子比一階厚時，這一階還沒鑽穿，上面較大的一階就先切進孔口。進刀到目標台階即停，不要繼續往下。',
+      desc: '錐形鑽頭，每個台階對應一個孔徑（如 4/6/8/10/12 mm）。在薄板上一支鑽頭就能完成多種孔徑，不需換鑽頭。鑽床固定進刀深度讓每個尺寸精確可控。',
+      note: '階梯鑽只適合薄板（≤5 mm）：每一階的高度只有幾 mm，板子比一階厚時，這一階還沒鑽穿，上面較大的一階就先切進孔口。進刀到目標台階即停，不要繼續往下。',
       svg: `<rect x="10" y="48" width="80" height="4" rx="1" fill="#0ea5e9"/>
         <polygon points="90,42 106,50 90,58" fill="#0369a1"/>
         <polygon points="106,44 118,50 106,56" fill="#0369a1"/>
@@ -255,7 +255,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
     },
     {
       id: 'holesaw', name: '開孔器（Hole Saw）', color: '#b45309',
-      material: '木板 · 石膏板 · 薄金屬（大孔 20–150mm）',
+      material: '木板 · 石膏板 · 薄金屬（大孔 20–150 mm）',
       belt: 'P1（500 RPM，最低速）', tip: '圓筒鋸齒 + 中心導鑽',
       desc: '圓形鋸齒筒切出大孔，中心有導鑽先定位。適合在木板上開音箱喇叭孔、桌面穿線孔等大直徑場合。鑽床固定了主軸方向，孔形比手持更圓更正。鑽木用雙金屬鋸齒，鑽金屬需加切削液。',
       note: '開孔器重量大、直徑大，鑽床才能安全操作。手電鑽開大孔容易偏轉傷人，建議在鑽床上進行。鑽完後先停機，再用起子撬出圓木塞。',
@@ -309,12 +309,12 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
     { mat: 'MDF 密集板',    bit: 'wood',     belt: 'P3–P5', note: '粉塵多，戴口罩' },
     { mat: '鋁',            bit: 'hss',      belt: 'P4–P5', note: '切削速度約為鋼的 3–4 倍，小孔用 P5；加切削液防黏刃' },
     { mat: '銅',            bit: 'hss',      belt: 'P3–P4', note: '可加切削液，減少黏刃' },
-    { mat: '薄鋼板 ≤3mm',   bit: 'hss',      belt: 'P1–P2', note: '必加切削液' },
-    { mat: '厚鋼板 >3mm',   bit: 'hss',      belt: 'P1',    note: '最低速+大量切削液' },
+    { mat: '薄鋼板 ≤3 mm',   bit: 'hss',      belt: 'P1–P2', note: '必加切削液' },
+    { mat: '厚鋼板 >3 mm',   bit: 'hss',      belt: 'P1',    note: '最低速+大量切削液' },
     { mat: '塑膠 / 壓克力', bit: 'hss',      belt: 'P2–P3', note: '慢進刀防破裂' },
     { mat: '磁磚 / 陶板試片', bit: 'masonry',  belt: 'P1–P2', note: '無衝擊，純研磨' },
-    { mat: '鉸鏈槽（盲孔）',bit: 'forstner', belt: 'P1（35mm 鉸鏈座）', note: '必須極低速+限位環' },
-    { mat: '薄板多孔徑',    bit: 'step',     belt: 'P2–P3', note: '薄板限定（≤5mm）' },
+    { mat: '鉸鏈槽（盲孔）',bit: 'forstner', belt: 'P1（35 mm 鉸鏈座）', note: '必須極低速+限位環' },
+    { mat: '薄板多孔徑',    bit: 'step',     belt: 'P2–P3', note: '薄板限定（≤5 mm）' },
     { mat: '木板大孔（音箱、穿線孔）', bit: 'holesaw',  belt: 'P1',    note: '最低速，鑽金屬加油' },
   ];
 
@@ -352,13 +352,13 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
       <table style="width:100%;border-collapse:collapse;font-size:13px">
         <thead><tr style="background:var(--accent,#0891b2);color:#fff">
           <th style="padding:8px 12px;text-align:left">材料</th>
-          <th style="padding:8px 12px;text-align:left">推薦鑽頭</th>
-          <th style="padding:8px 12px;text-align:left">皮帶段位</th>
-          <th style="padding:8px 12px;text-align:left">備註</th>
+          <th style="padding:8px 12px;text-align:left;white-space:nowrap">推薦鑽頭</th>
+          <th style="padding:8px 12px;text-align:left;white-space:nowrap">皮帶段位</th>
+          <th style="padding:8px 12px;text-align:left;min-width:8em">備註</th>
         </tr></thead>
         <tbody>${MAT.map((r, i) => `<tr style="background:${i%2?'#f8fafc':'#fff'}">
           <td style="padding:8px 12px;font-weight:600;border-bottom:1px solid #f1f5f9">${r.mat}</td>
-          <td style="padding:8px 12px;border-bottom:1px solid #f1f5f9"><span style="background:${BC[r.bit]};color:#fff;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:700">${BN[r.bit]}</span></td>
+          <td style="padding:8px 12px;border-bottom:1px solid #f1f5f9"><span style="background:${BC[r.bit]};color:#fff;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:700;white-space:nowrap">${BN[r.bit]}</span></td>
           <td style="padding:8px 12px;border-bottom:1px solid #f1f5f9;font-family:Inter,monospace;font-weight:700">${r.belt}</td>
           <td style="padding:8px 12px;border-bottom:1px solid #f1f5f9;color:#64748b;font-size:12px">${r.note}</td>
         </tr>`).join('')}</tbody>
@@ -410,11 +410,11 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
       en: 'Benchtop Drill Press',
       icon: '🏫',
       color: '#0891b2',
-      desc: '放置在工作台上的小型鑽床，高度約 60–80cm，馬達 250–370W。結構輕巧，移動方便，適合教室與家庭工坊。台灣國中生活科技課最常見的機型。',
+      desc: '放置在工作台上的小型鑽床，高度約 60–80 cm，馬達 250–370W。結構輕巧，移動方便，適合教室與家庭工坊。台灣國中生活科技課最常見的機型。',
       specs: [
         { k: '主軸方向', v: '垂直' },
         { k: '馬達功率', v: '250–370W' },
-        { k: '最大鑽孔', v: '約 13–16mm（金屬）' },
+        { k: '最大鑽孔', v: '約 13–16 mm（金屬）' },
         { k: '轉速段位', v: '通常 5 段' },
       ],
       bestFor: '教室教學、小工件、木材與薄金屬',
@@ -426,11 +426,11 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
       en: 'Floor-standing Column Drill Press',
       icon: '🏭',
       color: '#16a34a',
-      desc: '直立在地面的全尺寸鑽床，高度 150–180cm，馬達 370–750W 以上。工作台可大幅上下移動，能容納較大的工件。職業訓練中心、技高工廠常見。',
+      desc: '直立在地面的全尺寸鑽床，高度 150–180 cm，馬達 370–750W 以上。工作台可大幅上下移動，能容納較大的工件。職業訓練中心、技高工廠常見。',
       specs: [
         { k: '主軸方向', v: '垂直' },
         { k: '馬達功率', v: '370–750W+' },
-        { k: '最大鑽孔', v: '約 16–32mm（金屬）' },
+        { k: '最大鑽孔', v: '約 16–32 mm（金屬）' },
         { k: '轉速段位', v: '通常 5–12 段' },
       ],
       bestFor: '大型工件、職業訓練、工廠批量加工',
@@ -462,7 +462,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
       desc: '主軸安裝在可以橫向移動的懸臂上，懸臂本身也能繞立柱旋轉。可以在不移動工件的情況下，讓鑽頭定位到大型板材的任意位置鑽孔，適合需要多孔定位的大型加工。',
       specs: [
         { k: '主軸方向', v: '垂直（可調角度）' },
-        { k: '臂長',     v: '通常 600–2000mm' },
+        { k: '臂長',     v: '通常 600–2000 mm' },
         { k: '特殊優勢', v: '鑽頭可橫移，工件不動' },
         { k: '常見場合', v: '大型工廠、鋼鐵加工' },
       ],
@@ -479,7 +479,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
       specs: [
         { k: '刀具型式', v: '方形空心鑿 + 內置鑽頭' },
         { k: '加工形式', v: '方形孔（榫眼）' },
-        { k: '常見尺寸', v: '6mm / 9mm / 12mm / 16mm 方鑿' },
+        { k: '常見尺寸', v: '6 mm / 9 mm / 12 mm / 16 mm 方鑿' },
         { k: '常見場合', v: '木工教室、家具工廠' },
       ],
       bestFor: '木工榫眼、抽屜滑軌槽、木框架榫接',
@@ -488,7 +488,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
   ];
 
   const COMPARE = [
-    { label: '主軸方向',   vals: ['垂直', '垂直', '水平', '垂直(可調)', '垂直'] },
+    { label: '主軸方向',   vals: ['垂直', '垂直', '水平', '垂直（可調）', '垂直'] },
     { label: '機台位置',   vals: ['桌上', '落地', '落地', '落地', '桌上/落地'] },
     { label: '教室常見',   vals: ['⭐⭐⭐', '⭐⭐', '☆', '☆', '⭐（木工課）'] },
     { label: '最大工件',   vals: ['小', '中∼大', '長料側鑽', '大型板材', '木材'] },
@@ -524,7 +524,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
     </div>`).join('');
 
   const compareHtml = `
-    <div style="overflow-x:auto;border-radius:10px;border:1px solid #e2e8f0;margin-top:20px">
+    <div class="swipe" style="overflow-x:auto;border-radius:10px;border:1px solid #e2e8f0;margin-top:20px">
       <table style="width:100%;border-collapse:collapse;font-size:12px;min-width:560px">
         <thead><tr style="background:var(--accent,#0891b2);color:#fff">
           <th style="padding:8px 12px;text-align:left">比較項目</th>

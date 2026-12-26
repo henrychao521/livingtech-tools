@@ -91,31 +91,31 @@ FAULTS.forEach((f, i) => {
 // 互動診斷小測驗
 const QUIZ_CASES = [
   {
-    visual: `<svg viewBox="0 0 120 100"><rect x="10" y="40" width="100" height="40" fill="#a16207"/><ellipse cx="60" cy="60" rx="14" ry="4" fill="#1e293b"/><circle cx="60" cy="60" r="22" fill="rgba(0,0,0,.4)"/><text x="60" y="90" text-anchor="middle" font-size="8" fill="#444">A: 木材表面孔周一圈焦黑</text></svg>`,
+    visual: `<svg viewBox="0 0 120 100"><rect x="10" y="40" width="100" height="40" fill="#a16207"/><ellipse cx="60" cy="60" rx="14" ry="4" fill="#1e293b"/><circle cx="60" cy="60" r="22" fill="rgba(0,0,0,.4)"/><text x="60" y="90" text-anchor="middle" font-size="8" fill="#444">A：木材表面孔周一圈焦黑</text></svg>`,
     options: ['過熱燒孔', '偏鑽', '毛邊'],
     correct: 0,
     explain: '焦黑一圈 = 過熱燒孔。轉速太高 + 進刀太慢的典型症狀。要降速、增加進刀、換新鑽頭。',
   },
   {
-    visual: `<svg viewBox="0 0 120 100"><rect x="10" y="40" width="100" height="40" fill="#9ca3af"/><ellipse cx="80" cy="60" rx="12" ry="4" fill="#000"/><line x1="40" y1="60" x2="68" y2="60" stroke="#dc2626" stroke-width="1" stroke-dasharray="2 2"/><text x="40" y="25" text-anchor="middle" font-size="8" fill="#dc2626">原本目標</text><text x="40" y="35" text-anchor="middle" font-size="8" fill="#dc2626">↓</text><text x="60" y="92" text-anchor="middle" font-size="8" fill="#444">B: 金屬孔位偏離標記 8mm</text></svg>`,
+    visual: `<svg viewBox="0 0 120 100"><rect x="10" y="40" width="100" height="40" fill="#9ca3af"/><ellipse cx="80" cy="60" rx="12" ry="4" fill="#000"/><line x1="40" y1="60" x2="68" y2="60" stroke="#dc2626" stroke-width="1" stroke-dasharray="2 2"/><text x="40" y="25" text-anchor="middle" font-size="8" fill="#dc2626">原本目標</text><text x="40" y="35" text-anchor="middle" font-size="8" fill="#dc2626">↓</text><text x="60" y="92" text-anchor="middle" font-size="8" fill="#444">B：金屬孔位偏離標記 8mm</text></svg>`,
     options: ['燒鑽頭', '孔徑過大', '偏鑽'],
     correct: 2,
     explain: '位置偏離鉛筆標記 = 偏鑽。起鑽時沒打中心衝、起鑽轉速太高、鑽頭沒對準 90° 都會造成。',
   },
   {
-    visual: `<svg viewBox="0 0 120 100"><rect x="10" y="40" width="100" height="40" fill="#a16207"/><ellipse cx="60" cy="60" rx="12" ry="4" fill="#1e293b"/><g fill="#92400e"><path d="M 48 80 L 52 88 L 56 82 Z"/><path d="M 60 80 L 64 90 L 68 82 Z"/><path d="M 72 80 L 76 86 L 78 80 Z"/></g><text x="60" y="98" text-anchor="middle" font-size="8" fill="#444">C: 木材底面大片碎裂翹起</text></svg>`,
+    visual: `<svg viewBox="0 0 120 100"><rect x="10" y="40" width="100" height="40" fill="#a16207"/><ellipse cx="60" cy="60" rx="12" ry="4" fill="#1e293b"/><g fill="#92400e"><path d="M 48 80 L 52 88 L 56 82 Z"/><path d="M 60 80 L 64 90 L 68 82 Z"/><path d="M 72 80 L 76 86 L 78 80 Z"/></g><text x="60" y="98" text-anchor="middle" font-size="8" fill="#444">C：木材底面大片碎裂翹起</text></svg>`,
     options: ['卡鑽', '毛邊', '孔徑過大'],
     correct: 1,
     explain: '鑽穿瞬間底面碎裂 = 毛邊。要在工件下方墊「廢板」當犧牲層，或從正反兩面分別鑽到一半。',
   },
   {
-    visual: `<svg viewBox="0 0 120 100"><rect x="10" y="40" width="100" height="40" fill="#475569"/><ellipse cx="60" cy="60" rx="12" ry="4" fill="#000"/><rect x="50" y="44" width="20" height="6" fill="#1e3a8a"/><circle cx="60" cy="47" r="6" fill="#1e3a8a"/><text x="60" y="95" text-anchor="middle" font-size="8" fill="#444">D: 鑽不鏽鋼時，鑽頭尖變藍黑色</text></svg>`,
+    visual: `<svg viewBox="0 0 120 100"><rect x="10" y="40" width="100" height="40" fill="#475569"/><ellipse cx="60" cy="60" rx="12" ry="4" fill="#000"/><rect x="50" y="44" width="20" height="6" fill="#1e3a8a"/><circle cx="60" cy="47" r="6" fill="#1e3a8a"/><text x="60" y="95" text-anchor="middle" font-size="8" fill="#444">D：鑽不鏽鋼時，鑽頭尖變藍黑色</text></svg>`,
     options: ['過熱燒孔', '鑽頭斷裂', '燒鑽頭'],
     correct: 2,
     explain: '鑽頭尖變藍黑色 = 燒鑽頭（過熱讓鑽頭過度回火、失去硬度）。鑽不鏽鋼轉速要降到 300–600 RPM 並加切削油。燒過的鑽頭硬度永久下降，建議淘汰。',
   },
   {
-    visual: `<svg viewBox="0 0 120 100"><rect x="10" y="40" width="100" height="40" fill="#a16207"/><circle cx="60" cy="60" r="18" fill="#000"/><text x="60" y="60" text-anchor="middle" font-size="20">⛔</text><text x="60" y="92" text-anchor="middle" font-size="8" fill="#444">E: 鑽頭卡住、手電鑽身體被翻轉</text></svg>`,
+    visual: `<svg viewBox="0 0 120 100"><rect x="10" y="40" width="100" height="40" fill="#a16207"/><circle cx="60" cy="60" r="18" fill="#000"/><text x="60" y="60" text-anchor="middle" font-size="20">⛔</text><text x="60" y="92" text-anchor="middle" font-size="8" fill="#444">E：鑽頭卡住、手電鑽身體被翻轉</text></svg>`,
     options: ['毛邊', '卡鑽', '偏鑽'],
     correct: 1,
     explain: '鑽頭被夾住 + 工具反向旋轉 = 卡鑽。立即鬆開扳機 → 切反轉 → 退出。下次要更頻繁退屑、減小進刀力、雙手握持。',

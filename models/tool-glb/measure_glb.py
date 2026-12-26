@@ -13,7 +13,7 @@ TARGETS = {
  "pliers": [],
  "breadboard": [("X", 165.1, "BB830 165.1 mm"), ("Y", 54.6, "BB830 54.6 mm"), ("Z", 8.5, "BB830 8.5 mm")],
  "microcontroller": [("Y", 53.34, "UNO 2100 mil")],
- "esp32": [("X", 54.4 + 1.0, "DevKitC V4 板長 54.4 mm＋Micro-USB 凸出 1 mm"), ("Y", 27.9, "DevKitC V4 板寬 27.9 mm")],
+ "esp32": [("X", 48.26 + 6.04 + 1.0, "DevKitC V4 電路板 48.26 mm＋天線伸出 6.04 mm＋Micro-USB 凸出 1 mm"), ("Y", 27.94, "DevKitC V4 板寬 27.94 mm")],
  "microbit": [("X", 51.6, "micro:bit V2 51.60 mm"), ("Y", 42.0 + 0.8, "micro:bit V2 42.00 mm＋Micro-USB 凸出 0.8 mm")],
  "drill": [("X", 169.0, "DDF485 長 169 mm"), ("Y", 79.0, "DDF485 寬 79 mm"), ("Z", 255.0, "DDF485 高 255 mm")],
  "drillpress": [("Z", 581.7, "WEN 4208T 高 22.9 in")],

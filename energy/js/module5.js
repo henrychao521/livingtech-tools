@@ -68,7 +68,7 @@ function calc() {
   document.getElementById('m-co2').textContent = co2Kg.toFixed(1) + ' kg';
   document.getElementById('m-trees').textContent = trees.toFixed(1) + ' 棵';
 }
-appsEl.addEventListener('input', calc);
+appsEl.addEventListener('input', () => { calc(); markDone(); });
 calc();
 
 const tipsEl = document.getElementById('tips');
@@ -79,4 +79,8 @@ TIPS.forEach((t, i) => {
   tipsEl.appendChild(card);
 });
 
-const p = loadP(); p.module5 = true; saveP(p);
+// 改過任何一個時數才算完成；以前一打開頁面就記完成，學生什麼都沒做也會打勾（2026-12-26）
+function markDone() {
+  const p = loadP();
+  if (!p.module5) { p.module5 = true; saveP(p); }
+}

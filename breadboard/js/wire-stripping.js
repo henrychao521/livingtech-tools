@@ -138,7 +138,7 @@
       const x = wireStartX + mm * 8;
       const tall = mm % 5 === 0;
       html += `<line x1="${x}" y1="${cy + lvl.insR + 16}" x2="${x}" y2="${cy + lvl.insR + (tall ? 26 : 20)}" stroke="#333" stroke-width="${tall ? 1 : 0.5}"/>`;
-      if (mm % 5 === 0) html += `<text x="${x}" y="${cy + lvl.insR + 42}" font-size="10" fill="#666" text-anchor="middle">${mm}mm</text>`;
+      if (mm % 5 === 0) html += `<text x="${x}" y="${cy + lvl.insR + 42}" font-size="10" fill="#666" text-anchor="middle">${mm} mm</text>`;
     }
     html += `</g>`;
 
@@ -322,9 +322,9 @@
         'fail-loose': { icon: '✗', text: '孔太大夾不住，外皮被推回', cls: 'bad' },
       },
       length: {
-        'pass': { icon: '✓', text: `露出長度合宜（${lvl.lenWindow[0]}–${lvl.lenWindow[1]}mm）`, cls: 'ok' },
-        'fail-short': { icon: '✗', text: `露出太短（< ${lvl.lenWindow[0]}mm，接觸不良）`, cls: 'bad' },
-        'fail-long': { icon: '✗', text: `露出太長（> ${lvl.lenWindow[1]}mm，易短路）`, cls: 'bad' },
+        'pass': { icon: '✓', text: `露出長度合宜（${lvl.lenWindow[0]}–${lvl.lenWindow[1]} mm）`, cls: 'ok' },
+        'fail-short': { icon: '✗', text: `露出太短（< ${lvl.lenWindow[0]} mm，接觸不良）`, cls: 'bad' },
+        'fail-long': { icon: '✗', text: `露出太長（> ${lvl.lenWindow[1]} mm，易短路）`, cls: 'bad' },
       },
     };
     return labels[key][status] || { icon: '?', text: '未知', cls: 'bad' };
@@ -419,7 +419,7 @@
     if (r.ok) {
       el.className = 'ws-result show win';
       el.innerHTML = `<h4>🎉 通過工藝檢查（檢查項目參考 IPC/WHMA-A-620）</h4>
-        <p style="margin:4px 0;font-size:13px">露出長度 ${r.lenMm.toFixed(1)}mm</p>
+        <p style="margin:4px 0;font-size:13px">露出長度 ${r.lenMm.toFixed(1)} mm</p>
         <div class="ws-result-checks">${checksHtml}</div>`;
       if (!cleared.has(lvl.id)) {
         cleared.add(lvl.id);
@@ -431,7 +431,7 @@
     } else {
       el.className = 'ws-result show lose';
       el.innerHTML = `<h4>❌ 未通過工藝檢查</h4>
-        <p style="margin:4px 0;font-size:13px">露出長度 ${r.lenMm.toFixed(1)}mm　・　提示：${lvl.hint}</p>
+        <p style="margin:4px 0;font-size:13px">露出長度 ${r.lenMm.toFixed(1)} mm　・　提示：${lvl.hint}</p>
         <div class="ws-result-checks">${checksHtml}</div>`;
       if (typeof playError === 'function') playError();
     }
@@ -454,7 +454,7 @@
       <div class="ws-control-block">
         <h5>① 量距：露出長度 mm</h5>
         <input type="range" min="2" max="14" value="${START_LEN_MM}" step="0.5" class="ws-slider" id="ws-length-slider">
-        <div class="ws-readout"><span>2mm</span><strong id="ws-length-val">${START_LEN_MM.toFixed(1)} mm</strong><span>14mm</span></div>
+        <div class="ws-readout"><span>2 mm</span><strong id="ws-length-val">${START_LEN_MM.toFixed(1)} mm</strong><span>14 mm</span></div>
       </div>`;
     if (currentMode === 'stripper') {
       wrap.innerHTML = lenSlider + `

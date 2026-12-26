@@ -79,14 +79,14 @@ const HOTSPOTS = {
 const BRIDGE_TYPES = [
   {
     id: 'beam', name: '梁橋', eng: 'Beam / Girder Bridge',
-    desc: '最簡單的橋：把一根樑架在兩個支墩之間。受力後樑的上側受壓、下側受拉，中性軸零應力。跨度越長，需要越高的樑才能抗彎。',
+    desc: '最簡單的橋：把一根梁架在兩個支墩之間。受力後梁的上側受壓、下側受拉，中性軸零應力。跨度越長，需要越高的梁才能抗彎。',
     color: '#64748b',
     svgPath: `<line x1="10" y1="40" x2="190" y2="40" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
               <rect x="5" y="44" width="18" height="20" fill="#94a3b8"/>
               <rect x="177" y="44" width="18" height="20" fill="#94a3b8"/>
               <text x="100" y="78" text-anchor="middle" font-size="10" fill="#94a3b8" font-family="Inter">上壓下拉</text>`,
     example: '國道高架橋（如國道 1 號五股－楊梅高架段）',
-    range: '跨度 5–100m',
+    range: '跨度 5–100 m',
   },
   {
     id: 'arch', name: '拱橋', eng: 'Arch Bridge',
@@ -98,7 +98,7 @@ const BRIDGE_TYPES = [
               <rect x="182" y="70" width="16" height="14" fill="#7dd3fc"/>
               <text x="100" y="82" text-anchor="middle" font-size="9" fill="#0284c7" font-family="Inter" font-weight="700">拱圈受壓</text>`,
     example: '關渡大橋（鋼拱橋，跨淡水河）・國姓糯米橋（日治時期石拱橋，南投縣定古蹟）',
-    range: '跨度 20–500m',
+    range: '跨度 20–500 m',
   },
   {
     id: 'cable-stayed', name: '斜張橋', eng: 'Cable-Stayed Bridge',
@@ -112,7 +112,7 @@ const BRIDGE_TYPES = [
               <line x1="10" y1="65" x2="190" y2="65" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
               <text x="100" y="82" text-anchor="middle" font-size="9" fill="#f59e0b" font-family="Inter" font-weight="700">索拉・塔壓</text>`,
     example: '淡江大橋（2026 年通車，主跨 450 m，世界最長單塔不對稱斜張橋）・高屏溪斜張橋（國道 3 號）・高雄大港橋（斜張式旋轉橋）',
-    range: '跨度 100–1000m',
+    range: '跨度 100–1000 m',
   },
   {
     id: 'truss', name: '桁架橋', eng: 'Truss Bridge',
@@ -131,7 +131,7 @@ const BRIDGE_TYPES = [
               <line x1="130" y1="25" x2="130" y2="60" stroke="#2563eb" stroke-width="2" opacity=".7"/>
               <text x="100" y="78" text-anchor="middle" font-size="9" fill="#0d9488" font-family="Inter" font-weight="700">桿件只承受軸力</text>`,
     example: '西螺大橋（華倫桁架）・下淡水溪舊鐵橋（高屏舊鐵橋，普拉特桁架）',
-    range: '跨度 30–300m',
+    range: '跨度 30–300 m',
   },
 ];
 
@@ -259,12 +259,12 @@ syncProgress();
 /* ── 補充：單位的量感（直覺快問） ─────────────────────── */
 const UNIT_QUIZ = [
   { q: '哪個比較重？', opts: ['1 kN 的力', '一袋 50 kg 的水泥'], ans: 0,
-    explain: '1 kN = 1000 N ≈ 100 kg 重（一台重機車）,比 50 kg 水泥袋重了一倍。' },
+    explain: '1 kN = 1000 N ≈ 100 kg 重（一台重機車），比 50 kg 水泥袋重了一倍。' },
   { q: '哪個比較重？', opts: ['500 N 的力', '一台 100 kg 的重型機車'], ans: 1,
-    explain: '100 kg × 9.8 ≈ 980 N,重機車接近 1 kN,比 500 N（約 51 kg 重）重得多。' },
-  { q: '1 MPa 的壓力作用在 1 平方公分上,大約等於在上面放了什麼？',
+    explain: '100 kg × 9.8 ≈ 980 N，重機車接近 1 kN，比 500 N（約 51 kg 重）重得多。' },
+  { q: '1 MPa 的壓力作用在 1 平方公分上，大約等於在上面放了什麼？',
     opts: ['一顆蘋果（約 0.1 kg）', '一隻貓（約 4 kg）', '一袋 10 kg 的白米', '一台重機車（約 100 kg）'], ans: 2,
-    explain: '1 MPa = 100 N/cm² ≈ 10.2 kgf/cm²,相當於每平方公分扛一袋 10 kg 白米。' },
+    explain: '1 MPa = 100 N/cm² ≈ 10.2 kgf/cm²，相當於每平方公分扛一袋 10 kg 白米。' },
 ];
 const uQuizEl = document.getElementById('unit-quiz');
 if (uQuizEl) {

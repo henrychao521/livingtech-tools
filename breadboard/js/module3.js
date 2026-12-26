@@ -131,27 +131,27 @@ if (typeof Interactions !== 'undefined') {
   if (!nav) return;
 
   const SYM_QUIZ = [
-    { q: '電路圖裡「一長一短的兩條平行線」,對應麵包板上的哪個實體?',
-      opts: ['電池盒(長線那端=紅色正極線)', '220Ω 電阻', 'LED', '跳線'],
-      ans: 0, explain: '長線=正極、短線=負極。接麵包板時就是電池盒的紅(+)黑(−)線。' },
-    { q: '鋸齒狀(或長方形)的符號,在這顆電路的實體是?',
-      opts: ['LED', '220Ω 色環電阻(紅紅棕)', '開關', '電池'],
-      ans: 1, explain: '鋸齒符號是電阻。本電路用 220Ω 限流,色環讀作紅紅棕。電阻沒有方向性。' },
-    { q: '三角形加上兩個小箭頭的符號是?',
-      opts: ['蜂鳴器', '馬達', 'LED(箭頭代表發光,三角形尖端指向電流方向)', '電容'],
-      ans: 2, explain: '二極體符號加發光箭頭=LED。三角形尖端指的方向就是電流方向:陽極(長腳)→陰極(短腳)。' },
-    { q: '電路圖上兩條線交叉處「打一個實心點」,代表什麼?',
-      opts: ['兩條線互相絕緣、只是畫圖經過', '兩條線在這裡相連(像插在麵包板同一直行)', '這裡要焊接', '這裡有開關'],
-      ans: 1, explain: '打點=相連。就像麵包板同一直行的五個孔內部金屬條相連;沒打點的交叉只是畫面上經過,實際不相連。' },
+    { q: '電路圖裡「一長一短的兩條平行線」，對應麵包板上的哪個實體？',
+      opts: ['電池盒（長線那端=紅色正極線）', '220Ω 電阻', 'LED', '跳線'],
+      ans: 0, explain: '長線=正極、短線=負極。接麵包板時就是電池盒的紅（+）黑（−）線。' },
+    { q: '鋸齒狀（或長方形）的符號，在這顆電路的實體是？',
+      opts: ['LED', '220Ω 色環電阻（紅紅棕）', '開關', '電池'],
+      ans: 1, explain: '鋸齒符號是電阻。本電路用 220Ω 限流，色環讀作紅紅棕。電阻沒有方向性。' },
+    { q: '三角形加上兩個小箭頭的符號是？',
+      opts: ['蜂鳴器', '馬達', 'LED（箭頭代表發光，三角形尖端指向電流方向）', '電容'],
+      ans: 2, explain: '二極體符號加發光箭頭=LED。三角形尖端指的方向就是電流方向：陽極（長腳）→陰極（短腳）。' },
+    { q: '電路圖上兩條線交叉處「打一個實心點」，代表什麼？',
+      opts: ['兩條線互相絕緣、只是畫圖經過', '兩條線在這裡相連（像插在麵包板同一直行）', '這裡要焊接', '這裡有開關'],
+      ans: 1, explain: '打點=相連。就像麵包板同一直行的五個孔內部金屬條相連；沒打點的交叉只是畫面上經過，實際不相連。' },
   ];
 
   const sec = document.createElement('section');
   sec.style.cssText = 'background:#fff;border:1px solid var(--border);border-radius:14px;padding:24px;margin-top:24px';
   sec.innerHTML = `
-    <h3 style="margin-bottom:4px">🗺️ 看懂電路圖:符號 ↔ 麵包板實體</h3>
+    <h3 style="margin-bottom:4px">🗺️ 看懂電路圖：符號 ↔ 麵包板實體</h3>
     <p class="muted" style="font-size:14px;margin-bottom:12px">
-      工程師溝通用的是「電路圖」,不是麵包板照片。下圖就是你剛接好的那顆電路——
-      對照四個符號,回答下面的判讀題。
+      工程師溝通用的是「電路圖」，不是麵包板照片。下圖就是你剛接好的那顆電路——
+      對照四個符號，回答下面的判讀題。
     </p>
     <svg viewBox="0 0 460 170" style="width:100%;max-width:460px;display:block;margin:0 auto 14px;background:#F8FAFC;border:1px solid var(--border);border-radius:10px">
       <!-- 迴路外框 -->
@@ -186,7 +186,7 @@ if (typeof Interactions !== 'undefined') {
       <g>
         <circle cx="230" cy="130" r="4" fill="#1F2937"/>
         <line x1="230" y1="130" x2="230" y2="112" stroke="#1F2937" stroke-width="2"/>
-        <text x="230" y="106" text-anchor="middle" font-size="10" fill="#6B7280">(接量測點)</text>
+        <text x="230" y="106" text-anchor="middle" font-size="10" fill="#6B7280">（接量測點）</text>
         <text x="262" y="152" text-anchor="middle" font-size="11" fill="#6B7280">④ 打點=相連</text>
       </g>
     </svg>
@@ -203,8 +203,8 @@ if (typeof Interactions !== 'undefined') {
     div.classList.add('quiz-item');
     div.style.cssText = 'background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px';
     div.innerHTML = `
-      <p style="font-size:14px;margin-bottom:6px"><strong>判讀 ${i + 1}:</strong>${q.q}</p>
-      <div class="choice-grid" style="grid-template-columns:1fr 1fr">${q.opts.map((o, j) =>
+      <p style="font-size:14px;margin-bottom:6px"><strong>判讀 ${i + 1}：</strong>${q.q}</p>
+      <div class="choice-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))">${q.opts.map((o, j) =>
         `<button class="choice" data-q="${i}" data-c="${j}">${o}</button>`).join('')}</div>
       <div class="feedback-slot"></div>`;
     wrap.appendChild(div);
@@ -218,7 +218,7 @@ if (typeof Interactions !== 'undefined') {
       if (typeof SoundFX !== 'undefined') SoundFX.error();
       btn.classList.add('wrong');
       btn.closest('.quiz-item').querySelector('.feedback-slot').innerHTML =
-        `<div class="feedback error" style="margin-top:8px">再想想:對照上圖的符號位置。</div>`;
+        `<div class="feedback error" style="margin-top:8px">再想想：對照上圖的符號位置。</div>`;
       setTimeout(() => {
         btn.classList.remove('wrong');
         btn.closest('.quiz-item').querySelector('.feedback-slot').innerHTML = '';

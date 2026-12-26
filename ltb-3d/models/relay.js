@@ -72,7 +72,7 @@ export const meta = {
       key: 'cover',
       label: '外罩',
       desc: '半透明藍色塑膠外罩，保護內部機構並方便觀察動作。',
-      ex: [0, 41, 0]
+      ex: [0, 41, 0], pin: [-13.4, 16.7, -5.5]
     },
     {
       key: 'armature',
@@ -205,13 +205,13 @@ export function build(THREE) {
     // 底部圍裙（y = 1.2 ~ 3.6）與頂部圍領（y = 23.3 ~ 24.5）
     const ringShape = createHollowRoundedRectShape(TOTAL_W, TOTAL_D, 0.7, innerW, innerD, 0.35);
     const lowerSkirtGeo = new THREE.ExtrudeGeometry(ringShape, {
-      depth: 2.4,
+      depth: 2.35,
       bevelEnabled: false,
       curveSegments: 32
     });
     lowerSkirtGeo.rotateX(-Math.PI / 2);
     const lowerSkirt = new THREE.Mesh(lowerSkirtGeo, coverMat);
-    lowerSkirt.position.y = BASE_FLANGE_H;
+    lowerSkirt.position.y = BASE_FLANGE_H + 0.05; // 底緣和底板頂面錯開 0.05 mm，不搶同一個平面
     group.add(lowerSkirt);
 
     const upperCollarGeo = new THREE.ExtrudeGeometry(ringShape, {
@@ -339,7 +339,7 @@ export function build(THREE) {
     pusherArm.position.set(14.8, 0.65, 0);
     pivotGroup.add(pusherArm);
 
-    const dropperGeo = new THREE.BoxGeometry(1.1, 4.4, 2.8);
+    const dropperGeo = new THREE.BoxGeometry(1.1, 4.4, 3.0); // 比彈片寬 0.2，側面不和彈片切齊
     const dropper = new THREE.Mesh(dropperGeo, actuatorMat);
     dropper.position.set(PUSHER_LOCAL_X, -1.65, 0);
     pivotGroup.add(dropper);
@@ -719,8 +719,8 @@ export function build(THREE) {
     const flange = new THREE.Mesh(flangeGeo, baseMat);
     group.add(flange);
 
-    // 內台階（y = 1.2 ~ 3.0，供藍色外罩套合）
-    const deckShape = createRoundedRectShape(TOTAL_W - COVER_WALL * 2, TOTAL_D - COVER_WALL * 2, 0.45);
+    // 內台階（y = 1.2 ~ 3.0，供藍色外罩套合；四邊各比外罩內壁小 0.05 mm，兩個面貼在一起會閃爍）
+    const deckShape = createRoundedRectShape(TOTAL_W - COVER_WALL * 2 - 0.1, TOTAL_D - COVER_WALL * 2 - 0.1, 0.45);
     const deckGeo = new THREE.ExtrudeGeometry(deckShape, {
       depth: BASE_DECK_Y - BASE_FLANGE_H,
       bevelEnabled: false,

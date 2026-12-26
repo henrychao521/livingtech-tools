@@ -33,7 +33,7 @@ const STEPS = [
   {
     title: '加限制條件 + 標尺寸',
     icon: '📏',
-    desc: '用 Dimension 標尺寸（如長 50mm）、加水平 / 垂直 / 平行等限制條件。當所有線都變成<strong>黑色</strong>就是「完全定義」。',
+    desc: '用 Dimension 標尺寸（如長 50 mm）、加水平 / 垂直 / 平行等限制條件。當所有線都變成<strong>黑色</strong>就是「完全定義」。',
     tip: '藍色 = 未完全定義（可拖動）、黑色 = 已定義、紅色 = 過度限制條件（有衝突）。',
   },
   {
@@ -45,7 +45,7 @@ const STEPS = [
   {
     title: '套用特徵（Extrude）',
     icon: '🚀',
-    desc: '選中剛才的草圖 → 點 Extrude（擠出）→ 輸入深度（如 10mm）→ 預覽 → 確認。3D 物件誕生！',
+    desc: '選中剛才的草圖 → 點 Extrude（擠出）→ 輸入深度（如 10 mm）→ 預覽 → 確認。3D 物件誕生！',
     tip: '想往草圖另一側長，按深度欄旁的反向箭頭（Opposite direction）切換方向；想兩邊一起長就選對稱（Symmetric）。',
   },
 ];

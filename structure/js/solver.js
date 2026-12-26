@@ -405,7 +405,7 @@ function drawTruss(ctx, W, H, truss, result, selectedMemberId) {
     // 力標籤
     if (result) {
       const kN = (Math.abs(force) < 1 ? 0 : force / 1000).toFixed(1); // 零力桿不要印成 -0.0
-      const label = `${force > 0 ? '+' : ''}${kN}kN`;
+      const label = `${force > 0 ? '+' : ''}${kN} kN`;
       ctx.font = 'bold 10px Inter,sans-serif';
       const w = ctx.measureText(label).width + 4, h = 11;
       const x1 = tx(ni.x), y1 = ty(ni.y), x2 = tx(nj.x), y2 = ty(nj.y);
@@ -520,7 +520,7 @@ function drawTruss(ctx, W, H, truss, result, selectedMemberId) {
       ctx.fillStyle = '#334155';
       ctx.font = 'bold 10px Inter,sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(`${kN}kN`, x0, y0 - len - 8);
+      ctx.fillText(`${kN} kN`, x0, y0 - len - 8);
     });
   }
 }

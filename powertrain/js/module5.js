@@ -46,7 +46,7 @@ QUIZ.forEach((q, i) => {
   div.classList.add('quiz-item');
   div.style.cssText = 'background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px';
   div.innerHTML = `<p style="font-size:14px;margin-bottom:6px"><strong>題 ${i + 1}：</strong>${q.q}</p>
-    <div class="choice-grid" style="grid-template-columns:repeat(5,1fr)">${Object.keys(CAT_COLORS).map(c => `<button class="choice" data-q="${i}" data-c="${c}">${c}</button>`).join('')}</div>
+    <div class="choice-grid" style="grid-template-columns:repeat(auto-fit,minmax(96px,1fr))">${Object.keys(CAT_COLORS).map(c => `<button class="choice" data-q="${i}" data-c="${c}">${c}</button>`).join('')}</div>
     <div class="feedback-slot"></div>`;
   quizEl.appendChild(div);
 });

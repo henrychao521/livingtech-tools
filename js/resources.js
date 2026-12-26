@@ -91,7 +91,7 @@ window.RESOURCES = {
         why: '演算法偏誤最好的入口：她發現人臉辨識偵測不到自己的臉，戴上白面具才被認出來。比任何統計數字都有說服力。' },
       { id: 'KZVgKu6v808', ch: 'engineerguy', t: 'How a Smartphone Knows Up from Down（加速度計原理）',
         len: '4:24', lang: '英語（可開自動翻譯字幕）',
-        why: '對應「穿戴式裝置」模組。用實體放大模型解釋手機/手錶裡的感測器怎麼知道你在動。' },
+        why: '對應「穿戴式裝置」模組。用實體放大模型解釋手機／手錶裡的感測器怎麼知道你在動。' },
     ],
     tools: [
       { url: 'https://teachablemachine.withgoogle.com/', name: 'Teachable Machine（Google）', lic: '網站服務為 Google 專有',
@@ -122,7 +122,7 @@ window.RESOURCES = {
       { url: 'https://musiclab.chromeexperiments.com/Harmonics/', name: 'Chrome Music Lab：Harmonics', lic: 'Apache-2.0・開源',
         why: '對應「聲音的科學」：親手疊加諧波，同時聽見與看見音色如何改變。同站的 Spectrogram 可以看見你自己聲音的頻譜。' },
       { url: 'https://algorithm-visualizer.org/', name: 'Algorithm Visualizer', lic: 'MIT・開源',
-        why: '對應「排序演算法」：動畫跑到哪一步，旁邊的程式碼就高亮哪一行。從「看懂動畫」升級到「看懂程式」。' },
+        why: '對應「排序演算法」：動畫跑到哪一步，旁邊的程式碼就標出哪一行。從「看懂動畫」升級到「看懂程式」。' },
       { url: 'https://phet.colorado.edu/zh_TW/simulations/geometric-optics', name: 'PhET 幾何光學（繁體中文）', lic: 'CC BY-NC・教育用途免費',
         why: '對應「光與透鏡成像」：可換凹透鏡與面鏡，看更多種成像情況。有正體中文版。' },
       { url: 'https://www.csunplugged.org/', name: 'CS Unplugged', lic: 'CC BY-SA 4.0・開源',
@@ -142,7 +142,7 @@ function _renderResourcesBlock(toolId) {
 
   const section = document.createElement('section');
   section.className = 'resources-section';
-  section.style.cssText = 'background:#FFFBEB;border:1px solid #FDE68A;padding:26px 22px;margin:36px auto 0;border-radius:14px;max-width:1200px';
+  section.style.cssText = 'background:#FFFBEB;border:1px solid #FDE68A;padding:26px 22px;margin:36px auto 0;border-radius:14px;max-width:1200px;overflow-wrap:anywhere';
 
   const vidHtml = vids.map(v => `
     <li style="margin-bottom:14px;display:flex;gap:12px;align-items:flex-start">
@@ -178,8 +178,7 @@ function _renderResourcesBlock(toolId) {
         <ul style="list-style:none;padding:0;margin:0">${toolHtml}</ul>` : ''}
       <p style="margin-top:16px;font-size:11.5px;color:#A16207;line-height:1.7;border-top:1px solid #FDE68A;padding-top:12px">
         以上皆為<strong>外部資源連結</strong>，著作權屬各原作者所有，本平台未收錄或改作其內容。
-        連結於 2026-07-28 驗證有效；若發現失效或有更好的資源，歡迎
-        <a href="https://github.com/henrychao521/livingtech-tools/issues" target="_blank" rel="noopener" style="color:#B45309">回報</a>。
+        連結於 2026-07-28 驗證有效；若發現失效或有更好的資源，請用本頁最下方的信箱告訴我們。
       </p>
     </details>
   `;

@@ -119,13 +119,13 @@ function play() {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === 'suspended') audioCtx.resume();
     const T = TIMBRES.find(x => x.id === state.timbre);
-    const now = audioCtx.currentTime, dur = 2;
+    const now = audioCtx.currentTime, dur = 2, muted = typeof SoundFX !== 'undefined' && SoundFX.isMuted();   // 頁面的音效開關關掉時不出聲
     const master = audioCtx.createGain();
     master.gain.setValueAtTime(0, now);
     master.gain.linearRampToValueAtTime((state.a / 100) * 0.22, now + 0.05);
     master.gain.setValueAtTime((state.a / 100) * 0.22, now + dur - 0.15);
     master.gain.linearRampToValueAtTime(0, now + dur);
-    master.connect(audioCtx.destination);
+    if (!muted) master.connect(audioCtx.destination);
 
     const norm = T.peak;                          // 和畫面波形同一個正規化（實際峰值）
     T.harm.forEach(([n, a]) => {
@@ -139,6 +139,7 @@ function play() {
     played = true;
     const p = loadP(); p.module3_played = true; saveP(p);
     check();
+    if (muted) { const v = document.getElementById('verdict'); v.className = 'verdict warn'; v.textContent = '🔇 音效目前是關的，所以聽不到聲音。打開音效開關再按一次播放。'; }
   } catch (e) {
     const v = document.getElementById('verdict');
     v.className = 'verdict bad';

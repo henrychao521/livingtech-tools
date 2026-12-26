@@ -155,7 +155,7 @@ function drawScene() {
   ctx.fillStyle = '#22c55e';
   ctx.font = '700 13px Inter';
   ctx.textAlign = 'left';
-  ctx.fillText(`${r.m.name} · ⌀${r.dia}mm · Vc ${r.vc} m/min · ${r.cutLabel}`, 14, 24);
+  ctx.fillText(`${r.m.name} · ⌀${r.dia} mm · Vc ${r.vc} m/min · ${r.cutLabel}`, 14, 24);
 }
 
 function tickSim() {

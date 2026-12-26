@@ -321,23 +321,8 @@ ERRORS.forEach(e => {
   grid.appendChild(card);
 });
 
-// 完成條件：學生真的看過作品卡（捲到底或點過），不是開頁就算過
+// 完成條件：做完下方的校正立方體診斷（捲到底不算）
 const PK = 'printer3d_progress_v1';
-function markP3Done() {
-  let p; try { p = JSON.parse(localStorage.getItem(PK)) || {}; } catch (e) { p = {}; }
-  if (p.module5) return;
-  p.module5 = true;
-  localStorage.setItem(PK, JSON.stringify(p));
-}
-grid.addEventListener('click', markP3Done);
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(es => {
-    if (es.some(e => e.isIntersecting)) { markP3Done(); io.disconnect(); }
-  }, { threshold: 0.6 });
-  io.observe(grid.lastElementChild || grid);
-} else {
-  markP3Done();
-}
 
 // ============================================================
 // 互動：校正立方體診斷（5 個案例）
@@ -548,6 +533,7 @@ if ('IntersectionObserver' in window) {
             try {
               const k = 'printer3d_progress_v1';
               const p = JSON.parse(localStorage.getItem(k)) || {};
+              p.module5 = true;
               p.module5_calib_quiz = true;
               p.module5_calib_score = correct;
               localStorage.setItem(k, JSON.stringify(p));

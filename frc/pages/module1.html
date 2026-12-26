@@ -23,6 +23,7 @@
   .compare-table { width:100%; border-collapse:collapse; font-size:14px; }
   .compare-table th, .compare-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align:left; }
   .compare-table th { background: var(--bg-soft); }
+  .compare-table td:nth-child(2) { min-width: 6em; }
   .compare-table td .eng { font-family: Inter, sans-serif; font-weight: 700; color: var(--primary-dark); }
 </style>
 </head>
@@ -70,7 +71,7 @@
       </div>
     </div>
     <div id="phase-detail" style="background:var(--bg-soft);border-radius:12px;padding:16px;margin-top:14px;font-size:14px;line-height:1.7">
-      <strong style="color:var(--primary-dark)">自動期 (Autonomous)：</strong>機器人完全自主運作，無人類操控。預先寫好的程式判斷場地位置、執行任務（射球、移動、抓取等）。通常是得分關鍵時段，分數加權較高。
+      <strong style="color:var(--primary-dark)">自動期（Autonomous）：</strong>機器人完全自主運作，無人類操控。預先寫好的程式判斷場地位置、執行任務（射球、移動、抓取等）。通常是得分關鍵時段，分數加權較高。
     </div>
   </section>
 
@@ -384,7 +385,7 @@
 
   <section class="panel">
     <h3>📸 真實比賽現場照片</h3>
-    <p class="muted" style="margin-bottom:14px">SVG 是示意，下面是來自 Wikimedia Commons 的真實 FRC 比賽照片：</p>
+    <p class="muted" style="margin-bottom:14px">上面的圖是示意，下面是真實 FRC 比賽的照片，來自 Wikimedia Commons：</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
       <div style="background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:var(--shadow-xs)">
         <img src="../assets/wiki-photos/2015_FRC_Electronics.jpg" alt="FRC 機器人電子系統" style="width:100%;height:220px;object-fit:cover">
@@ -464,25 +465,25 @@
     <h3>📖 ⑤ FRC 中英術語對照表</h3>
     <p class="muted" style="margin-bottom:14px">FRC 圈子的溝通幾乎都用英文術語——看規則手冊、逛 Chief Delphi 論壇、跟外隊交流都用得到。先把這 14 個關鍵詞記起來。</p>
     <div style="overflow-x:auto">
-      <table class="compare-table">
+      <div style="overflow-x:auto"><table class="compare-table">
         <thead><tr><th style="width:180px">英文術語</th><th style="width:140px">中文</th><th>說明</th></tr></thead>
         <tbody>
-          <tr><td><span class="eng">Alliance</span></td><td>聯盟</td><td>每場比賽由 3 隊臨時組成紅、藍聯盟對抗,合作得分。</td></tr>
-          <tr><td><span class="eng">Kickoff</span></td><td>賽季規則公布日</td><td>每年 1 月初全球同步公布當季遊戲規則,賽季正式開始（當天是公布規則、不是開打；台灣隊伍多直接說「Kickoff」）。</td></tr>
-          <tr><td><span class="eng">Autonomous</span></td><td>自動階段</td><td>比賽前 15 秒,機器人完全靠預先寫好的程式自主行動。</td></tr>
-          <tr><td><span class="eng">Teleop</span></td><td>手動操作階段</td><td>Teleoperated 的縮寫,2 分 15 秒由駕駛員遙控機器人得分。</td></tr>
-          <tr><td><span class="eng">Endgame</span></td><td>終局</td><td>操控期的最後 20–30 秒（依賽季而定）,通常有攀爬、停泊等高分任務。</td></tr>
-          <tr><td><span class="eng">Chassis</span></td><td>底盤</td><td>機器人的結構骨架,承載所有機構與電控元件。</td></tr>
+          <tr><td><span class="eng">Alliance</span></td><td>聯盟</td><td>每場比賽由 3 隊臨時組成紅、藍聯盟對抗，合作得分。</td></tr>
+          <tr><td><span class="eng">Kickoff</span></td><td>賽季規則公布日</td><td>每年 1 月初全球同步公布當季遊戲規則，賽季正式開始（當天是公布規則、不是開打；台灣隊伍多直接說「Kickoff」）。</td></tr>
+          <tr><td><span class="eng">Autonomous</span></td><td>自動階段</td><td>比賽前 15 秒，機器人完全靠預先寫好的程式自主行動。</td></tr>
+          <tr><td><span class="eng">Teleop</span></td><td>手動操作階段</td><td>Teleoperated 的縮寫，2 分 15 秒由駕駛員遙控機器人得分。</td></tr>
+          <tr><td><span class="eng">Endgame</span></td><td>終局</td><td>操控期的最後 20–30 秒（依賽季而定），通常有攀爬、停泊等高分任務。</td></tr>
+          <tr><td><span class="eng">Chassis</span></td><td>底盤</td><td>機器人的結構骨架，承載所有機構與電控元件。</td></tr>
           <tr><td><span class="eng">Drivetrain</span></td><td>底盤傳動</td><td>讓機器人移動的整套系統：馬達、齒輪箱、輪組（如 Tank、Mecanum、Swerve）。</td></tr>
-          <tr><td><span class="eng">Bumper</span></td><td>防撞緩衝墊</td><td>包覆底盤四周的布面泡棉緩衝條,規則強制安裝,標示聯盟顏色與隊號。</td></tr>
+          <tr><td><span class="eng">Bumper</span></td><td>防撞緩衝墊</td><td>包覆底盤四周的布面泡棉緩衝條，規則強制安裝，標示聯盟顏色與隊號。</td></tr>
           <tr><td><span class="eng">Intake</span></td><td>進料機構</td><td>把場上遊戲元件（球、環等）「吃」進機器人的機構。</td></tr>
-          <tr><td><span class="eng">Shooter</span></td><td>射出機構</td><td>把遊戲元件投射到得分目標的機構,常用飛輪（flywheel）加速。</td></tr>
-          <tr><td><span class="eng">Climber</span></td><td>攀爬機構</td><td>終局階段讓機器人吊掛或攀上高處的機構,常用伸縮桿或鉤爪。</td></tr>
-          <tr><td><span class="eng">Scouting</span></td><td>賽況偵察</td><td>觀察記錄各隊表現、分析數據,作為選隊友與擬定戰術的依據。</td></tr>
-          <tr><td><span class="eng">Pit</span></td><td>維修區</td><td>比賽場邊各隊的工作攤位,進行維修、調整,也是展示隊伍形象的門面。</td></tr>
-          <tr><td><span class="eng">Mentor</span></td><td>導師</td><td>指導學生的成人志工——工程師、教師、校友,是 FRC 隊伍的靈魂人物。</td></tr>
+          <tr><td><span class="eng">Shooter</span></td><td>射出機構</td><td>把遊戲元件投射到得分目標的機構，常用飛輪（flywheel）加速。</td></tr>
+          <tr><td><span class="eng">Climber</span></td><td>攀爬機構</td><td>終局階段讓機器人吊掛或攀上高處的機構，常用伸縮桿或鉤爪。</td></tr>
+          <tr><td><span class="eng">Scouting</span></td><td>賽況偵察</td><td>觀察記錄各隊表現、分析數據，作為選隊友與擬定戰術的依據。</td></tr>
+          <tr><td><span class="eng">Pit</span></td><td>維修區</td><td>比賽場邊各隊的工作攤位，進行維修、調整，也是展示隊伍形象的門面。</td></tr>
+          <tr><td><span class="eng">Mentor</span></td><td>導師</td><td>指導學生的成人志工——工程師、教師、校友，是 FRC 隊伍的靈魂人物。</td></tr>
         </tbody>
-      </table>
+      </table></div>
     </div>
   </section>
 
@@ -505,8 +506,8 @@
   </div>
 </main>
 
-<script src="../../js/main.js"></script><script src="../../js/sheet-config.js?v=1"></script><script src="../../js/sheet-log.js?v=1"></script><script src="../../js/sources.js?v=5"></script>
+<script src="../../js/main.js"></script><script src="../../js/sheet-config.js?v=1"></script><script src="../../js/sheet-log.js?v=1"></script><script src="../../js/sources.js?v=6"></script>
 <script src="../../js/audio.js"></script>
-<script src="../js/module1.js?v=2"></script>
+<script src="../js/module1.js?v=3"></script>
 </body>
 </html>

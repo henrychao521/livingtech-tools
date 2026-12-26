@@ -49,12 +49,12 @@ export const meta = {
   sizeSource: 'Elecfreaks HC-SR04 規格書（45 × 20 × 15 mm）；收發頭位置為估計',
   sizeIgnores: ['pins', 'beam'],
   controls: [
-    { key: 'beam', ex: [0, 0, 22], label: '顯示聲波範圍', min: 0, max: 1, step: 1, value: 1, unit: '' },
+    { key: 'beam', label: '顯示聲波範圍', min: 0, max: 1, step: 1, value: 1, unit: '' },
     { key: 'pulse', label: '聲波位置', min: 0, max: 1, step: 0.01, value: 0.3, unit: '' }
   ],
   parts: [
     {
-      key: 'pcb', ex: [0, 0, 0],
+      key: 'pcb', ex: [0, 0, 0], pin: [20, 16.9, -4.5],
       label: '電路板',
       desc: '藍色印刷電路板（45 × 20 mm），承載收發頭、石英振盪器與背面驅動晶片'
     },
@@ -171,12 +171,12 @@ export function build(THREE) {
     const ringGeo = new THREE.RingGeometry(0.85, 1.45, 20);
     for (const [hx, hy] of holeOffsets) {
       const frontRing = new THREE.Mesh(ringGeo, padMat);
-      frontRing.position.set(hx, PCB_H / 2 + hy, PCB_Z_FRONT + 0.015);
+      frontRing.position.set(hx, PCB_H / 2 + hy, PCB_Z_FRONT + 0.05);
       group.add(frontRing);
 
       const backRing = new THREE.Mesh(ringGeo, padMat);
       backRing.rotation.y = Math.PI;
-      backRing.position.set(hx, PCB_H / 2 + hy, PCB_Z_BACK - 0.015);
+      backRing.position.set(hx, PCB_H / 2 + hy, PCB_Z_BACK - 0.05);
       group.add(backRing);
     }
 

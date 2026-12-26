@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/style.css">
 <link rel="stylesheet" href="../../css/svg-effects.css">
-<link rel="stylesheet" href="../css/structure.css?v=2">
+<link rel="stylesheet" href="../css/structure.css?v=3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏗️%3C/text%3E%3C/svg%3E">
 </head>
 <body data-tool="structure" class="structure-theme">
@@ -42,9 +42,9 @@
   <!-- 關卡 1：SVG 熱點圖 -->
     <!-- TRIPO-3D --><section class="panel">
     <h3>🔭 3D 模型（依實際尺寸建模） <span style="font-size:12px;font-weight:500;color:#64748b;margin-left:6px">旋轉 · 縮放</span></h3>
-    <p class="muted" style="margin-bottom:14px">拖曳可旋轉、滾輪縮放，從各角度認識桁架橋的外觀構造。<span style="font-size:12px;color:#94a3b8">（本站依桁架設計通則以 build123d 參數化建模的示意實尺模型；尺寸出處見 models/tool-glb/）</span></p>
+    <p class="muted" style="margin-bottom:14px">拖曳可旋轉、按住 Ctrl（Mac 為 Command）滾輪縮放，從各角度認識桁架橋的外觀構造。<span style="font-size:12px;color:#94a3b8">（本站以 build123d 參數化建模的示意模型：節間 6 m、跨徑 36 m、桁高 7.2 m，依「斜桿與水平夾 50–60 度、節間取偶數」的桁架設計通則訂定，桿件斷面為估計）</span></p>
     <div style="background:#1e293b;border-radius:14px;overflow:hidden">
-      <model-viewer src="../assets/models/bridge.glb?v=6" loading="eager" reveal="auto" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="20deg" environment-image="neutral" shadow-intensity="1" style="width:100%;height:360px;--poster-color:#1e293b"></model-viewer>
+      <model-viewer alt="桁架橋" src="../assets/models/bridge.glb?v=7" loading="eager" reveal="auto" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="20deg" environment-image="neutral" shadow-intensity="1" style="width:100%;height:360px;--poster-color:#1e293b"></model-viewer>
     </div>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   </section>
@@ -188,23 +188,23 @@
   <!-- 補充：單位的量感 -->
   <section class="panel" id="part-unit-sense">
     <h3>📏 補充 ／ 單位的量感 <span style="color:var(--text-muted);font-weight:500;font-size:14px;margin-left:8px">N・kN・MPa 到底多大？</span></h3>
-    <p class="muted" style="margin-bottom:16px">課本上的 kN、MPa 看起來很抽象,先建立生活對照,之後看到數字就有感覺。（換算基準：1 kgf ≈ 9.8 N）</p>
+    <p class="muted" style="margin-bottom:16px">課本上的 kN、MPa 看起來很抽象，先建立生活對照，之後看到數字就有感覺。（換算基準：1 kgf ≈ 9.8 N）</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px">
       <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;border-left:5px solid #16a34a">
         <h4 style="color:#15803d;margin-bottom:4px">🍎 1 N</h4>
-        <p style="font-size:13px;color:#444;line-height:1.7">大約是<strong>一顆蘋果（約 100 g）</strong>放在手上的重量。把蘋果托在掌心,那股往下壓的力就差不多是 1 N。</p>
+        <p style="font-size:13px;color:#444;line-height:1.7">大約是<strong>一顆蘋果（約 100 g）</strong>放在手上的重量。把蘋果托在掌心，那股往下壓的力就差不多是 1 N。</p>
       </div>
       <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;border-left:5px solid #0284c7">
         <h4 style="color:#0369a1;margin-bottom:4px">🎒 100 N</h4>
-        <p style="font-size:13px;color:#444;line-height:1.7">約 <strong>10 kg 重</strong>——大約是一位 30 kg 小學生體重的三分之一,或一大袋白米。單手提 100 N 走一段路就很有感了。</p>
+        <p style="font-size:13px;color:#444;line-height:1.7">約 <strong>10 kg 重</strong>——大約是一位 30 kg 小學生體重的三分之一，或一大袋白米。單手提 100 N 走一段路就很有感了。</p>
       </div>
       <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;border-left:5px solid #f59e0b">
         <h4 style="color:#b45309;margin-bottom:4px">🏍 1 kN</h4>
-        <p style="font-size:13px;color:#444;line-height:1.7">= 1000 N ≈ <strong>100 kg 重</strong>,相當於<strong>一台重型機車</strong>整台壓上來。橋梁桿件動輒承受幾十 kN,等於幾十台重機的重量。</p>
+        <p style="font-size:13px;color:#444;line-height:1.7">= 1000 N ≈ <strong>100 kg 重</strong>，相當於<strong>一台重型機車</strong>整台壓上來。橋梁桿件動輒承受幾十 kN，等於幾十台重機的重量。</p>
       </div>
       <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;border-left:5px solid #dc2626">
         <h4 style="color:#b91c1c;margin-bottom:4px">🧱 1 MPa</h4>
-        <p style="font-size:13px;color:#444;line-height:1.7">壓力（應力）單位：<strong>每平方公分承受約 10 kg 重</strong>（1 MPa = 100 N/cm² ≈ 10.2 kgf/cm²）。指甲蓋大小的面積扛一袋白米,就是 1 MPa 的感覺。</p>
+        <p style="font-size:13px;color:#444;line-height:1.7">壓力（應力）單位：<strong>每平方公分承受約 10 kg 重</strong>（1 MPa = 100 N/cm² ≈ 10.2 kgf/cm²）。指甲蓋大小的面積扛一袋白米，就是 1 MPa 的感覺。</p>
       </div>
     </div>
     <h4 style="margin:18px 0 8px;color:var(--primary-dark)">⚖️ 直覺快問：哪個比較重？</h4>
@@ -223,10 +223,10 @@
 </main>
 
 <script src="../../js/main.js"></script><script src="../../js/sheet-config.js?v=1"></script><script src="../../js/sheet-log.js?v=1"></script>
-<script src="../../js/sources.js?v=5"></script>
+<script src="../../js/sources.js?v=6"></script>
 <script src="../../js/audio.js"></script>
-<script src="../js/module1.js?v=8"></script>
-<script src="../../js/lesson-videos.js?v=1" data-page="structure/pages/module1.html"></script>
-<script type="module" src="../../ltb-3d/auto.js?v=7"></script>
+<script src="../js/module1.js?v=9"></script>
+<script src="../../js/lesson-videos.js?v=2" data-page="structure/pages/module1.html"></script>
+<script type="module" src="../../ltb-3d/auto.js?v=8"></script>
 </body>
 </html>

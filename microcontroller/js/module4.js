@@ -293,7 +293,7 @@ function draw() {
 
   // 狀態文字
   let status = '';
-  if (mode === 'blink') status = `LED 13: ${ledOn ? 'HIGH (亮)' : 'LOW (滅)'} ・ 自動每 500ms 切換`;
+  if (mode === 'blink') status = `LED 13：${ledOn ? 'HIGH（亮）' : 'LOW（滅）'} ・ 自動每 500ms 切換`;
   else if (mode === 'button') status = `Button (pin 2): ${buttonPressed ? 'LOW' : 'HIGH'}  →  LED 13: ${ledOn ? 'HIGH' : 'LOW'}`;
   else if (mode === 'distance') status = `Distance: ${distance} cm  →  ${active ? `⚠ 太近（< ${TOO_CLOSE} cm）→ moveBack() + turnLeft()` : '✓ 安全 → moveForward()'}`;
   $('status').textContent = status;

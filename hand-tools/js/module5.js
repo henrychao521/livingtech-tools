@@ -121,13 +121,17 @@ const wfCanvas = document.getElementById('workflow-canvas');
 if (wfCanvas && wfCanvas.getContext) {
   const ctx = wfCanvas.getContext('2d');
   // 寬度依畫布實際寬度計算，視窗縮放時重算；窄螢幕（< 520px）改成四格上下排列，卡片文字才不會被截掉
+  // W、H 是 CSS 像素；畫布實際像素乘上螢幕倍率（iPhone 是 3），字才不會糊
   let W, H, vertical;
   function layout() {
-    W = wfCanvas.width = wfCanvas.clientWidth || 720;
+    W = wfCanvas.clientWidth || 720;
     vertical = W < 520;
     H = vertical ? 60 + 4 * 72 + 30 : 280;
-    wfCanvas.height = H;
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    wfCanvas.width = Math.round(W * dpr);
+    wfCanvas.height = Math.round(H * dpr);
     wfCanvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   layout();
 
@@ -141,7 +145,11 @@ if (wfCanvas && wfCanvas.getContext) {
 
   let cards = STEPS_DEF.map((s, i) => ({ ...s, current: i, dragging: false }));
   // 初始隨機打亂
-  cards.sort(() => Math.random() - 0.5).forEach((c, i) => c.current = i);
+  // Fisher–Yates 洗牌，而且保證不是正確順序，免得一進頁面就自動過關
+  do {
+    for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
+    cards.forEach((c, i) => c.current = i);
+  } while (cards.every(c => c.current === c.correct));
 
   function slotX(i) { return 60 + i * ((W - 120) / 4); }
   function slotW() { return (W - 120) / 4 - 12; }
@@ -195,6 +203,7 @@ if (wfCanvas && wfCanvas.getContext) {
     });
     // result hint
     const allCorrect = cards.every(c => c.current === c.correct);
+    showHint(allCorrect);
     if (allCorrect) {
       ctx.fillStyle = '#16A34A';
       ctx.font = '700 16px Inter, "Noto Sans TC"';
@@ -206,6 +215,25 @@ if (wfCanvas && wfCanvas.getContext) {
         if (typeof SoundFX !== 'undefined') SoundFX.win();
       }
     }
+  }
+
+  // 排錯時說明哪裡不對。只說本頁寫到的理由。
+  const hintEl = document.createElement('div');
+  hintEl.setAttribute('aria-live', 'polite');
+  hintEl.style.cssText = 'margin-top:8px;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.6;max-width:720px';
+  wfCanvas.insertAdjacentElement('afterend', hintEl);
+  let moved = false;
+  function showHint(ok) {
+    if (ok) { hintEl.style.background = '#F0FDF4'; hintEl.style.color = '#166534'; hintEl.textContent = '✓ 順序正確：清潔 → 檢查 → 上油 → 歸位影子板。'; return; }
+    if (!moved) { hintEl.style.background = '#F1F5F9'; hintEl.style.color = '#334155'; hintEl.textContent = '卡片現在是打亂的。按住一張卡拖到另一格，兩張會交換位置。'; return; }
+    const at = id => cards.find(c => c.id === id).current;
+    const wrong = cards.filter(c => c.current !== c.correct).map(c => c.current + 1).sort((x, y) => x - y).map(n => '步驟 ' + n);
+    let why = '';
+    if (at('oil') < at('clean')) why = '上油排在清潔前面：還沒清掉的汗液和木屑會被留在金屬上——汗液中的鹽分與木屑會加速金屬生鏽（見上方「清潔」卡）。';
+    else if (at('shadow') !== 3) why = '歸位影子板是收工的最後一步。';
+    else why = '本頁的順序是：先清潔、再檢查、再上油，最後歸位影子板。';
+    hintEl.style.background = '#FFF7ED'; hintEl.style.color = '#7C2D12';
+    hintEl.textContent = '還不對（' + wrong.join('、') + ' 放錯）。' + why;
   }
 
   function drawCard(c, x, y, w, h) {
@@ -247,6 +275,7 @@ if (wfCanvas && wfCanvas.getContext) {
   function moveTo(c, mx, my) { const cr = cardRect(0); c.dx = mx - cr.w / 2; c.dy = my - cr.h / 2; }
 
   function swapToSlot(card, slot) {
+    moved = true;
     const occupant = cards.find(c => c !== card && c.current === slot);
     if (occupant) occupant.current = card.current;
     card.current = slot;
@@ -282,16 +311,17 @@ if (wfCanvas && wfCanvas.getContext) {
     }
   });
   // touch
+  // 只有按在卡片上才 preventDefault；按在空白處可以照常捲動頁面
   wfCanvas.addEventListener('touchstart', e => {
-    e.preventDefault();
     const t = e.touches[0];
     const r = wfCanvas.getBoundingClientRect();
     const mx = (t.clientX - r.left) * (W / r.width);
     const my = (t.clientY - r.top) * (H / r.height);
     const c = pick(mx, my);
-    if (c) { c.dragging = true; moveTo(c, mx, my); draw(); }
+    if (c) { e.preventDefault(); c.dragging = true; moveTo(c, mx, my); draw(); }
   }, { passive: false });
   wfCanvas.addEventListener('touchmove', e => {
+    if (!cards.some(x => x.dragging)) return;
     e.preventDefault();
     const t = e.touches[0];
     const r = wfCanvas.getBoundingClientRect();

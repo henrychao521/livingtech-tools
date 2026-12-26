@@ -681,7 +681,7 @@ function drawBridge(x, y) {
   ctx.fillStyle = '#dc2626';
   ctx.font = 'bold 10px Inter, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('連錫!', (x + next.x) / 2, y - 18);
+  ctx.fillText('連錫！', (x + next.x) / 2, y - 18);
 }
 
 function drawIron(x, y) {

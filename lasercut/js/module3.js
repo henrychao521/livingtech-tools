@@ -124,7 +124,7 @@ function update() {
   else if (allRight) { v.className = 'verdict good'; v.textContent = '✅ 全部正確！外框切斷、摺線留痕、文字填滿——這就是一份可以直接送出去的圖層設定。'; }
   else {
     const wrong = PARTS.filter(p => assign.get(p.id) !== p.ans).map(p => p.name).join('、');
-    v.className = 'verdict bad'; v.textContent = `❌ ${wrong} 的設定不對，看看右邊預覽發生了什麼事。`;
+    v.className = 'verdict bad'; v.textContent = `❌ ${wrong} 的設定不對，看看預覽圖發生了什麼事。`;
   }
   const parts = (seen.size === OPS.length ? 1 : 0) + (allRight ? 1 : 0);
   progEl.textContent = `進度 ${parts} / 2`;

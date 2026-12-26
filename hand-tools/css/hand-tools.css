@@ -15,7 +15,7 @@
 .verdict.warn { background:#fef9c3; color:#a16207; border-left:4px solid #eab308; }
 
 /* 模組 3：各工具握姿卡（實拍待補時顯示示意） */
-.grip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.grip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px,100%), 1fr)); gap: 12px; }
 .grip-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
 .grip-card h4 { margin: 0 0 8px; font-size: 15px; color: #334155; }
 .grip-fig img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #f1f5f9; border-radius: 8px; display: block; }

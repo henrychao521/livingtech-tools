@@ -268,7 +268,7 @@ function draw() {
     ctx.fill();
     ctx.font = '700 14px Inter';
     ctx.textAlign = 'center';
-    ctx.fillText(`${loadN}N`, loadX, loadY - 70);
+    ctx.fillText(`${loadN} N`, loadX, loadY - 70);
   }
 
   // 圖例
@@ -323,7 +323,7 @@ function updateVals() {
   // 已施加荷重後再拖荷重滑桿：畫布與數值面板會跟著重算，下方提示也要顯示目前的荷重（2026-11-15）
   if (loaded) els.verdict.textContent = loadedText();
 }
-function loadedText() { return `✓ 已施加 ${els.load.value}N 荷重。觀察紅色=張力、藍色=壓力。`; }
+function loadedText() { return `✓ 已施加 ${els.load.value} N 荷重。觀察紅色=張力、藍色=壓力。`; }
 ['span', 'height', 'load', 'pos'].forEach(k => els[k].addEventListener('input', () => { updateVals(); animProgress = 0; }));
 document.querySelectorAll('.truss-preset').forEach(p => p.addEventListener('click', () => {
   document.querySelectorAll('.truss-preset').forEach(x => x.classList.remove('active'));

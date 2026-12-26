@@ -7,38 +7,38 @@ function saveP(p) { localStorage.setItem(PK, JSON.stringify(p)); }
 const SCENARIOS = [
   {
     id: 's1', icon: '🚶', name: '行人天橋',
-    desc: '市區人行陸橋，跨越交流道，跨度 12m。假設均布行人荷重換算為每節點 3kN（共 5 個內節點），採 Pratt 桁架。目標 SF ≥ 2.0。',
+    desc: '市區人行陸橋，跨越交流道，跨度 12 m。假設均布行人荷重換算為每節點 3 kN（共 5 個內節點），採 Pratt 桁架。目標 SF ≥ 2.0。',
     bridgeType: 'pratt', span: 12, height: 2.5, loadPerNode: 3000, special: null,
-    tip: '行人荷重：3 kPa × 1m 橋寬 × 節點間距 2m = 6kN/節點；橋面由左右兩片桁架共同支撐、各分擔一半，所以模擬的這一片桁架每個下弦節點承受 3kN。',
+    tip: '行人荷重：3 kPa × 1 m 橋寬 × 節點間距 2 m = 6 kN/節點；橋面由左右兩片桁架共同支撐、各分擔一半，所以模擬的這一片桁架每個下弦節點承受 3 kN。',
   },
   {
     id: 's2', icon: '🚛', name: '公路橋（卡車）',
-    desc: '省道公路橋，跨度 16m，必須承受一台滿載全聯結車（法定總重上限 42 公噸 ≈ 412kN，移動荷重）。最不利位置：卡車在跨中。橋面由左右兩片桁架共同支撐，模擬的這一片分擔約 206kN。目標 SF ≥ 2.0。',
+    desc: '省道公路橋，跨度 16 m，必須承受一台滿載全聯結車（法定總重上限 42 公噸 ≈ 412 kN，移動荷重）。最不利位置：卡車在跨中。橋面由左右兩片桁架共同支撐，模擬的這一片分擔約 206 kN。目標 SF ≥ 2.0。',
     bridgeType: 'howe', span: 16, height: 4, loadPerNode: 412000 / 2, special: 'truck', // 每片桁架分擔一半車重（同 s1、s5 的做法），集中在跨中節點；42 公噸依道路交通安全規則第 38 條
     tip: '移動荷重：卡車在跨中時，下弦桿中央受最大拉力。Howe 桁架的豎桿受拉、斜桿受壓。',
   },
   {
     id: 's3', icon: '🌀', name: '颱風橋',
-    desc: '沿海公路橋，跨度 12m，除了自重與活載，颱風期間額外受水平風力（每節點 8kN）。目標 SF ≥ 2.0（荷重組合最不利）。',
+    desc: '沿海公路橋，跨度 12 m，除了自重與活載，颱風期間額外受水平風力（每節點 8 kN）。目標 SF ≥ 2.0（荷重組合最不利）。',
     bridgeType: 'warren', span: 12, height: 3.5, loadPerNode: 50000, special: 'wind',
     tip: '風力為水平荷重（fx），與垂直重力疊加。Warren 桁架沒有豎桿；本模擬的水平風力加在下弦節點，會沿下弦桿傳到左端鉸支承，下弦桿拉力增加（越靠鉸支承增加越多）。',
   },
   {
     id: 's4', icon: '🌍', name: '地震橋',
-    desc: '以水平地震係數 0.2g 簡化估算（實際係數依規範與橋址而定），橋梁慣性力 = 0.2 × 重量。跨度 10m，Warren 桁架，每節點垂直荷重 40kN，水平慣性力 = 0.2 × 40kN = 8kN。目標 SF ≥ 2.5。',
+    desc: '以水平地震係數 0.2g 簡化估算（實際係數依規範與橋址而定），橋梁慣性力 = 0.2 × 重量。跨度 10 m，Warren 桁架，每節點垂直荷重 40 kN，水平慣性力 = 0.2 × 40 kN = 8 kN。目標 SF ≥ 2.5。',
     bridgeType: 'warren', span: 10, height: 3, loadPerNode: 40000, special: 'earthquake',
     tip: '台灣位於板塊交界，橋梁一定要考慮地震的水平慣性力（這裡簡化假設 0.2g；真實規範依地區與地盤而異），垂直與水平荷重組合設計。',
   },
   {
     id: 's5', icon: '🚂', name: '鐵路橋',
-    desc: '單線鐵路桁架橋，跨度 20m。機車 4 個軸重各 120kN（簡化假設），動態放大係數 1.3，有效荷重 = 120×1.3 = 156kN/軸；橋面由左右兩片桁架共同支撐，模擬的這一片每軸分擔 78kN。目標 SF ≥ 2.5。',
+    desc: '單線鐵路桁架橋，跨度 20 m。機車 4 個軸重各 120 kN（簡化假設），動態放大係數 1.3，有效荷重 = 120×1.3 = 156 kN/軸；橋面由左右兩片桁架共同支撐，模擬的這一片每軸分擔 78 kN。目標 SF ≥ 2.5。',
     // 每片桁架分擔一半軸重（同行人天橋 s1 的做法）；156kN 全壓在單片時鋼材 SF 只有約 2.67，最多一星
     bridgeType: 'pratt', span: 20, height: 5, loadPerNode: 156000 / 2, special: 'train',
     tip: '鐵路橋的衝擊荷重（Impact factor）將靜態軸重放大 1.3 倍；列車又重又集中，只有強度高的材料才撐得住足夠的安全餘裕。',
   },
   {
     id: 's6', icon: '🏆', name: '輕量設計競賽',
-    desc: '目標：設計能承受 50kN 的 10m 跨度 Pratt 桁架，但材料重量要盡可能輕！SF ≥ 2.0 為通過，SF ≥ 3 且橋重 ≤ 120kg 為三星。',
+    desc: '目標：設計能承受 50 kN 的 10 m 跨度 Pratt 桁架，但材料重量要盡可能輕！SF ≥ 2.0 為通過，SF ≥ 3 且橋重 ≤ 120 kg 為三星。',
     bridgeType: 'pratt', span: 10, height: 2.5, loadPerNode: 50000/5, special: 'lightweight',
     tip: '輕量設計：比較三種材料的橋重與 SF——密度越低越輕（木材 600、竹子 700、鋼 7850 kg/m³），但強度也不同，要在 SF ≥ 3 的前提下找最輕的。',
   },
@@ -80,7 +80,7 @@ function openScenario(sc) {
   document.getElementById('scenario-detail').style.display = '';
   document.getElementById('sc-title').textContent = `${sc.icon} ${sc.name}`;
   document.getElementById('sc-desc').innerHTML = `${sc.desc}<br><br><strong style="color:var(--primary-dark)">💡 工程知識：</strong>${sc.tip}`;
-  document.getElementById('sc-results').innerHTML = '<span style="color:var(--text-muted);font-size:13px">點擊「計算 FEM」</span>';
+  document.getElementById('sc-results').innerHTML = '<span style="color:var(--text-muted);font-size:13px">按「計算受力」看結果</span>';
   document.getElementById('sc-verdict').innerHTML = '';
   document.getElementById('sc-star-display').textContent = '';
   const scCtx = document.getElementById('sc-canvas').getContext('2d');
@@ -180,11 +180,11 @@ function solveScenario() {
   } else if (stars === 1) {
     verdictHtml = `<div class="feedback success">⭐ 通過！SF=${minSF.toFixed(2)} ≥ ${sfThreshold}。</div>`;
   } else if (stars === 2) {
-    const heavyNote = isLight && minSF >= sf3 ? `但橋重 ${totalWeight.toFixed(0)}kg 超過 ${LIGHTWEIGHT_MAX_KG}kg，換更輕的材料試試。` : '';
+    const heavyNote = isLight && minSF >= sf3 ? `但橋重 ${totalWeight.toFixed(0)} kg 超過 ${LIGHTWEIGHT_MAX_KG} kg，換更輕的材料試試。` : '';
     verdictHtml = `<div class="feedback success">⭐⭐ 優秀！SF=${minSF.toFixed(2)} ≥ ${sf2.toFixed(1)}。${heavyNote}</div>`;
   } else {
     verdictHtml = isLight
-      ? `<div class="feedback success">⭐⭐⭐ 完美！SF=${minSF.toFixed(2)} ≥ ${sf3.toFixed(1)}、橋重 ${totalWeight.toFixed(0)}kg，輕量設計！</div>`
+      ? `<div class="feedback success">⭐⭐⭐ 完美！SF=${minSF.toFixed(2)} ≥ ${sf3.toFixed(1)}、橋重 ${totalWeight.toFixed(0)} kg，輕量設計！</div>`
       : `<div class="feedback success">⭐⭐⭐ 完美！SF=${minSF.toFixed(2)} ≥ ${sf3.toFixed(1)}。</div>`;
   }
   document.getElementById('sc-verdict').innerHTML = verdictHtml;

@@ -32,7 +32,7 @@
   <div class="practice-layout">
     <div class="ha-canvas-wrap">
       <canvas id="ha-canvas" width="720" height="520" aria-label="液壓手臂側視與俯視模擬圖"></canvas>
-      <p style="color:#94a3b8;font-size:12.5px;margin:8px 2px 0">彩色的筒＝手臂上的從動針筒（藍色是水），顏色對應右邊的第 1～4 對。側視圖只看得到手臂所在的直立平面；基座轉向看右上角的俯視圖。</p>
+      <p style="color:#94a3b8;font-size:12.5px;margin:8px 2px 0">彩色的筒＝手臂上的從動針筒（藍色是水），顏色對應液壓控制台的第 1～4 對。側視圖只看得到手臂所在的直立平面；基座轉向看右上角的俯視圖。</p>
     </div>
     <div class="sim-side">
       <div class="controls">
@@ -63,7 +63,7 @@
       <tr><td>傳動</td><td>水不可壓縮：主動端擠出的水量＝從動端吸進的水量</td><td>A<sub>主</sub>×Δx<sub>主</sub>＝A<sub>從</sub>×Δx<sub>從</sub>；同規格針筒走一樣多，不同規格行程比＝截面積反比</td></tr>
       <tr><td>方向</td><td>推→從動伸出；拉→縮回</td><td>相同</td></tr>
       <tr><td>對應</td><td>每一對只接一個關節</td><td>第 1 對基座、第 2 對大臂、第 3 對小臂、第 4 對夾爪，互不影響</td></tr>
-      <tr><td>伸縮變轉動</td><td>從動針筒兩端用銷釘接在前後兩節上，和關節組成三角形</td><td>由針筒長度用餘弦定理算關節夾角，伸長＝夾角變大</td></tr>
+      <tr><td style="min-width:4.2em">伸縮變轉動</td><td>從動針筒兩端用銷釘接在前後兩節上，和關節組成三角形</td><td>由針筒長度用餘弦定理算關節夾角，伸長＝夾角變大</td></tr>
       <tr><td>範圍</td><td>針筒行程有限，關節不能轉一整圈；夾爪合到底或夾到東西就停</td><td>基座約 ±45°、大臂約 −18°～52°、小臂下彎約 40°～114°；超出時滑桿推不動並說明原因</td></tr>
       <tr><td>空氣</td><td>空氣會被壓縮，手臂有延遲、會彈、力量變小</td><td>勾選後：換方向時有一段「空推」（約 1.5 ml；重來後第一次推約 0.75 ml）</td></tr>
     </table></div>
@@ -71,6 +71,6 @@
   </details>
   <div class="module-nav-bottom"><a href="module3.html" class="btn btn-ghost">← 上一關</a><a href="module5.html" class="btn btn-primary" id="next-btn" style="opacity:.4;pointer-events:none">下一關 →</a></div>
 </main>
-<script src="../../js/main.js"></script><script src="../../js/sheet-config.js?v=1"></script><script src="../../js/sheet-log.js?v=1"></script><script src="../../js/sources.js?v=5"></script><script src="../../js/audio.js"></script><script src="../js/ha-model.js?v=3"></script><script src="../js/module4.js?v=7"></script>
-<script src="../../js/lesson-videos.js?v=1" data-page="hydraulic-arm/pages/module4.html"></script>
+<script src="../../js/main.js"></script><script src="../../js/sheet-config.js?v=1"></script><script src="../../js/sheet-log.js?v=1"></script><script src="../../js/sources.js?v=6"></script><script src="../../js/audio.js"></script><script src="../js/ha-model.js?v=3"></script><script src="../js/module4.js?v=7"></script>
+<script src="../../js/lesson-videos.js?v=2" data-page="hydraulic-arm/pages/module4.html"></script>
 </body></html>

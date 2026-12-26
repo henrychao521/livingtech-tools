@@ -1,12 +1,12 @@
 // 麵包板平台 模組 5：故障排除圖鑑
 const ERRORS = [
-  { id: 'no-resistor', name: 'LED 沒接電阻就上電', symptom: '通電瞬間 LED 變很亮然後永遠變暗（燒掉）', cause: '5V 直接驅動 LED 沒有電阻限流。LED 內部 PN 接面瞬間燒毀。', fix: '永遠在 LED 串聯一顆 220Ω 以上電阻。LED 已燒毀只能換新。' },
+  { id: 'no-resistor', name: 'LED 沒接電阻就上電', symptom: '通電瞬間 LED 變很亮然後永遠變暗（燒掉）', cause: '5V 直接驅動 LED 沒有電阻限流。LED 內部 PN 接面瞬間燒毀。', fix: '永遠在 LED 串聯一顆 220 Ω 以上電阻。LED 已燒毀只能換新。' },
   { id: 'led-reversed', name: 'LED 反接', symptom: 'LED 沒亮但其他正常', cause: 'LED 是二極體，只允許電流從正極（長腳）流向負極（短腳）。反接時不導通、不會亮；規格書的逆向耐壓通常只有 5V，長時間或高電壓反接可能損壞。', fix: '先斷電，再把 LED 拔起來翻轉 180° 插回去。長腳（正極）要朝向 + 電位那一側；像本圖電阻接在 + 軌，長腳就接電阻這一側。' },
   { id: 'wrong-row', name: '元件兩腳插同一直行', symptom: '元件腳互相短路 / 電阻或 LED 沒作用', cause: '麵包板同一直行 5 個洞（同數字、不同字母，如 a5-e5）內部金屬條相連。LED 兩腳都插 a5 與 b5 等於把兩腳直接連在一起 = 短路。', fix: '元件兩腳要插在不同數字（不同直行）。例如 LED 長腳插 a5、短腳插 a6（跨越兩個獨立的直行）。' },
   { id: 'rail-broken', name: '電源軌斷點未跨接', symptom: '左側電路正常，右側 LED 不亮', cause: '有些大型麵包板（常見 830 點）電源軌中央有實體斷點（紅藍線在中間中斷）；這塊板子就有，左半與右半其實是分開的金屬條。', fix: '在斷點兩側用同色跳線跨接（紅軌跨紅、黑軌跨黑）。' },
   { id: 'short-circuit', name: '正負極直接短路', symptom: '電池發燙、變形、電源燈狂閃，元件可能燒毀', cause: '一條跳線把 + 軌直接連到 − 軌（中間沒有任何負載）。電流瞬間衝到最大。', fix: '立刻拔電池！檢查所有跳線：每條紅線都應接到負載（電阻、LED 等）才轉到地。' },
   { id: 'loose-wire', name: '跳線沒插緊', symptom: '時好時壞，動到麵包板就斷電', cause: '跳線插得太淺，沒接觸到內部金屬簧片。', fix: '每條線都壓到底，插到聽到「卡」聲。線芯彎曲的話用斜口鉗剪斷重剝。' },
-  { id: 'wrong-resistor', name: '電阻值太大', symptom: 'LED 很暗或完全不亮', cause: '誤用 10kΩ 取代 220Ω。電阻太大導致電流不足以點亮 LED（< 1mA）。', fix: '檢查色環：紅紅棕 = 220Ω。常見錯誤：棕黑橙 = 10kΩ（第一環是棕、不是紅）。換用正確阻值。' },
+  { id: 'wrong-resistor', name: '電阻值太大', symptom: 'LED 很暗或完全不亮', cause: '誤用 10 kΩ 取代 220 Ω。電阻太大導致電流不足以點亮 LED（< 1mA）。', fix: '檢查色環：紅紅棕 = 220 Ω。常見錯誤：棕黑橙 = 10 kΩ（第一環是棕、不是紅）。換用正確阻值。' },
   { id: 'cap-reversed', name: '電解電容反接', symptom: '電容鼓起、漏液、爆炸', cause: '電解電容（圓柱型有金屬殼）有極性。長腳是正極（+），短腳是負極（−）。反接會讓內部化學反應失控。', fix: '立刻斷電！電容已鼓起的不能再用，要換新。陶瓷電容（小盤狀）才沒有極性。' },
 ];
 
@@ -81,7 +81,7 @@ function renderErrorSVG(id) {
         <circle cx="60" cy="100" r="2.2" fill="#1a1a1a"/><circle cx="70" cy="112" r="2.2" fill="#1a1a1a"/>
       </g>
       <text x="65" y="32" text-anchor="middle" font-size="9" fill="#dc2626" font-weight="700" font-family="Noto Sans TC">✗ 無電阻 → 燒毀</text>
-      <text x="130" y="32" text-anchor="middle" font-size="9" fill="#16a34a" font-weight="700" font-family="Noto Sans TC">✓ 串聯 220Ω</text>
+      <text x="130" y="32" text-anchor="middle" font-size="9" fill="#16a34a" font-weight="700" font-family="Noto Sans TC">✓ 串聯 220 Ω</text>
     </svg>`,
 
     'led-reversed': `<svg viewBox="0 0 200 140" style="width:90%">
@@ -335,24 +335,8 @@ ERRORS.forEach(e => {
   grid.appendChild(card);
 });
 
-// 標記模組 5 完成 —— 要學生真的看過作品卡，不是開頁就算過
+// 標記模組 5 完成：做完下方五題色環挑戰（捲到底不算）
 const PROGRESS_KEY_BB = 'breadboard_progress_v1';
-function markBBDone() {
-  let p; try { p = JSON.parse(localStorage.getItem(PROGRESS_KEY_BB)) || {}; } catch (e) { p = {}; }
-  if (p.module5) return;
-  p.module5 = true;
-  localStorage.setItem(PROGRESS_KEY_BB, JSON.stringify(p));
-}
-// 捲到作品區底部，或點過任一張卡片，才記錄完成
-grid.addEventListener('click', markBBDone);
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(es => {
-    if (es.some(e => e.isIntersecting)) { markBBDone(); io.disconnect(); }
-  }, { threshold: 0.6 });
-  io.observe(grid.lastElementChild || grid);
-} else {
-  markBBDone();
-}
 
 // ============================================================
 // 互動：電阻色環計算器
@@ -379,11 +363,11 @@ if ('IntersectionObserver' in window) {
 
   // 挑戰題目（5 個常見阻值）
   const CHALLENGES = [
-    { target: 220, name: '220Ω（常見 LED 限流）' },
-    { target: 1000, name: '1kΩ（pull-up）' },
-    { target: 10000, name: '10kΩ（pull-up 標配）' },
-    { target: 4700, name: '4.7kΩ' },
-    { target: 100, name: '100Ω' },
+    { target: 220, name: '220 Ω（常見 LED 限流）' },
+    { target: 1000, name: '1 kΩ（pull-up）' },
+    { target: 10000, name: '10 kΩ（pull-up 標配）' },
+    { target: 4700, name: '4.7 kΩ' },
+    { target: 100, name: '100 Ω' },
   ];
 
   // 使用者目前選的色環（4 環電阻）
@@ -517,6 +501,7 @@ if ('IntersectionObserver' in window) {
         try {
           const k = 'breadboard_progress_v1';
           const p = JSON.parse(localStorage.getItem(k)) || {};
+          p.module5 = true;
           p.module5_resistor = true;
           localStorage.setItem(k, JSON.stringify(p));
         } catch (e) {}
@@ -534,7 +519,7 @@ if ('IntersectionObserver' in window) {
       const multBand = COLORS.findIndex(c => c.multiplier === mult);
       root.querySelector('.rc-hint-area').innerHTML = `
         <div style="background:var(--accent-light);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;font-size:13px">
-          💡 <strong>提示：</strong>${t}Ω = ${d1}${d2} × ${mult} → 色環應該是 <strong>${COLORS[d1].name} ${COLORS[d2].name} ${COLORS[multBand]?.name || '?'}</strong>
+          💡 <strong>提示：</strong>${t} Ω = ${d1}${d2} × ${mult} → 色環應該是 <strong>${COLORS[d1].name} ${COLORS[d2].name} ${COLORS[multBand]?.name || '?'}</strong>
         </div>
       `;
     });

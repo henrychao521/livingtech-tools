@@ -318,7 +318,7 @@ if (typeof Interactions !== 'undefined') {
   sec.innerHTML = `
     <h3 style="display:flex;align-items:center;gap:8px;margin-bottom:6px">🧯 拆焊：焊錯了怎麼救</h3>
     <p style="color:#64748b;font-size:14px;margin-bottom:16px">焊錯位置、錫橋短路、冷焊要重焊——都不用慌。把錫「請」下來的工具有兩種：吸錫器與吸錫線。模組 4 的 L5 關卡（修正錯誤焊）就是在練這件事。</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px">
       <div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px 18px">
         <h4 style="margin:0 0 10px;font-size:15px;color:#1e293b">💉 吸錫器（四步）</h4>
         <ol style="margin:0;padding-left:20px;font-size:13px;color:#374151;line-height:1.9">

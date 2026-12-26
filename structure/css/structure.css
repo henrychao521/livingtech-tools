@@ -154,6 +154,7 @@ dialog.grade-modal-overlay::backdrop { background: transparent; overflow: hidden
 .material-table td { padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:middle; }
 .material-table tr:last-child td { border-bottom:none; }
 .material-table tr:hover td { background:var(--primary-light); }
+@media (max-width:480px) { .material-table th, .material-table td { padding:8px 6px; } }
 
 /* ── FEM Canvas ─────────────────────────────────────────── */
 .fem-wrap {

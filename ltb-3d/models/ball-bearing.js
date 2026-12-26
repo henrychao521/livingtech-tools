@@ -76,13 +76,13 @@ export const meta = {
       key: 'balls',
       label: '鋼珠',
       desc: '8 顆直徑 7.9 mm 的精磨鋼珠，在內外環的溝槽間滾動以大幅減少摩擦。',
-      ex: [0, 0, 23]
+      ex: [0, 0, 23], pin: [16.3, 3.9, 0]
     },
     {
       key: 'cage',
       label: '保持架',
       desc: '兩片沖壓鋼板鉚接而成的保持架，將 8 顆鋼珠隔開並維持等距。',
-      ex: [0, 0, 44]
+      ex: [0, 0, 44], pin: [14.2, 6.1, 0.6]
     },
     {
       key: 'inner',
@@ -415,9 +415,9 @@ export function build(THREE) {
     const ringMesh = new THREE.Mesh(ringGeo, innerMat);
     group.add(ringMesh);
 
-    // 正面端面轉動標記線
+    // 正面端面轉動標記線（材質另外複製一份：和外環共用的話，點一個環另一個環的標記也會亮）
     const markerGeo = new THREE.BoxGeometry(0.8, 3.0, 0.04);
-    const markerMesh = new THREE.Mesh(markerGeo, markerMat);
+    const markerMesh = new THREE.Mesh(markerGeo, markerMat.clone());
     markerMesh.position.set(0, 12.25, HALF_WIDTH);
     group.add(markerMesh);
 

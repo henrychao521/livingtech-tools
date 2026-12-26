@@ -55,7 +55,7 @@ function markCorrect(round, qid) {
   state.score++;
   updateScore();
   if (typeof SoundFX !== 'undefined') SoundFX.success();
-  const p = loadP(); p.module5 = true; p.module5_score = state.score; saveP(p);
+  const p = loadP(); p.module5_score = state.score; saveP(p);
   // 通關全部 → 慶祝
   if (state.score >= state.total) {
     if (typeof SoundFX !== 'undefined') SoundFX.win();
@@ -205,7 +205,7 @@ function makeEmptyGrid() {
 function buildRound3() {
   const root = document.getElementById('round-3');
   root.innerHTML = `
-    <p style="font-size:13.5px;color:#475569;margin-bottom:14px">這是這個模組最 game 的關卡！在 3×3×3 網格內，<strong>點空格</strong>加方塊；要移除先按「<strong>➖ 刪方塊</strong>」再點方塊（電腦也可直接按右鍵），按「➕ 加方塊」切回來繼續加。目標是讓正視、右側視、俯視都和旁邊綠色的「目標」完全相同。比對 100% 才過關。</p>
+    <p style="font-size:13.5px;color:#475569;margin-bottom:14px">這是這個模組最像遊戲的關卡！在 3×3×3 網格內，<strong>點空格</strong>加方塊；要移除先按「<strong>➖ 刪方塊</strong>」再點方塊（電腦也可直接按右鍵），按「➕ 加方塊」切回來繼續加。目標是讓正視、右側視、俯視都和旁邊綠色的「目標」完全相同。比對 100% 才過關。</p>
     <div id="r3-content"></div>
   `;
   const content = document.getElementById('r3-content');
@@ -244,8 +244,8 @@ function buildRound3() {
         <div class="stack-toolbar">
           <span style="color:#FBBF24;font-weight:700;align-self:center">提示：${q.hint}</span>
           <span style="flex:1"></span>
-          <button class="mode-btn active" data-act="mode-add" data-q="${qi}" title="點擊格子放方塊（桌機也可直接左鍵）">➕ 加方塊</button>
-          <button class="mode-btn" data-act="mode-del" data-q="${qi}" title="點擊方塊移除（桌機也可直接右鍵）">➖ 刪方塊</button>
+          <button class="mode-btn active" data-act="mode-add" data-q="${qi}" title="點格子放方塊">➕ 加方塊</button>
+          <button class="mode-btn" data-act="mode-del" data-q="${qi}" title="點方塊移除">➖ 刪方塊</button>
           <button class="danger" data-act="clear" data-q="${qi}">🗑 清空</button>
           <button data-act="hint" data-q="${qi}">💡 自動完成（放棄）</button>
         </div>
@@ -354,11 +354,21 @@ function initStackGame(qi, q) {
   renderer.setPixelRatio(window.devicePixelRatio);
   renderer.setSize(W, H);
   container.appendChild(renderer.domElement);
+  // 這一回合一開始是藏著的，量不到寬度：顯示出來、轉向或改視窗大小時，畫面跟著外框改
+  new ResizeObserver(() => {
+    const w = container.clientWidth, h = container.clientHeight;
+    if (!w || !h) return;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  }).observe(container);
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.target.set(15, 15, 15);
+  // 一般滾輪留給捲頁，按住 Ctrl 或 Command 再滾才縮放
+  container.addEventListener('wheel', e => { if (e.isTrusted && !e.ctrlKey && !e.metaKey) e.stopPropagation(); }, { capture: true, passive: true });
 
   // 底層格盤
   const gridGroup = new THREE.Group();
@@ -573,9 +583,10 @@ function initStackGame(qi, q) {
   modeDelBtn.addEventListener('click', () => setBuildMode('del'));
 
   function render() {
+    requestAnimationFrame(render);
+    if (!container.clientWidth) return;   // 沒有顯示這一回合時不畫
     controls.update();
     renderer.render(scene, camera);
-    requestAnimationFrame(render);
   }
   render();
   updateViews(); // 初始化時也算一次（即使全空也要顯示目標）
@@ -601,7 +612,13 @@ const SLQ = window.SheetLog && SheetLog.quiz({ kind: 'game', sendOnLeave: true, 
     options: q.options.map(o => o.note), answer: 0 })),
   ...ROUND3.map((q, i) => ({ key: 'r3q' + i, t: 'game', stem: '方塊堆疊：' + q.label + '（三視圖完全符合目標）' })),
 ] });
-function ortLog(key, v) { if (!SLQ) return; SLQ.answer(key, v); if (SLQ.count() === state.total) SLQ.finish({ score: state.score, max: state.total }); }
+// 每一題都作答過才算完成（答對幾題另外記在 module5_score）；以前答對一題就算
+const tried = new Set();
+function ortLog(key, v) {
+  tried.add(key);
+  if (tried.size === state.total) { const p = loadP(); p.module5 = true; saveP(p); }
+  if (!SLQ) return; SLQ.answer(key, v); if (SLQ.count() === state.total) SLQ.finish({ score: state.score, max: state.total });
+}
 document.getElementById('total').textContent = state.total;
 buildRound1();
 buildRound2();

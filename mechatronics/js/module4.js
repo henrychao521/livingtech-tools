@@ -130,14 +130,14 @@ function update() {
   const r = measure();
   draw(r);
   document.getElementById('realVal').textContent = r.real + ' cm';
-  document.getElementById('measVal').textContent = r.fail ? '0 (失敗)' : r.meas + ' cm';
+  document.getElementById('measVal').textContent = r.fail ? '0（失敗）' : r.meas + ' cm';
   document.getElementById('errVal').textContent = r.fail ? '—' : (r.err > 0 ? '+' : '') + r.err + ' cm';
 
   const v = document.getElementById('verdict');
   if (r.fail === '盲區') { v.className = 'verdict bad'; v.textContent = '❌ 物體太近，落在盲區內：發射與接收時間重疊，感測器根本收不到有效回音，程式會拿到 0。'; }
   else if (r.fail === '超出量測範圍') { v.className = 'verdict bad'; v.textContent = '❌ 超出最大量測範圍：回音已經衰減到收不到，同樣回報 0——這時「0」代表的是「很遠」而不是「很近」。'; }
   else if (r.fail === '回音太弱') { v.className = 'verdict bad'; v.textContent = '❌ 有物體但量不到：聲波被斜面反射到別的方向、或被材質吸收了。這是超音波最典型的失效。'; }
-  else if (Math.abs(r.err) >= 3) { v.className = 'verdict warn'; v.textContent = `🟡 量得到，但誤差 ${r.err} cm：程式裡的音速常數是以 20°C 計算，溫度差越多、距離越遠，誤差越大。`; }
+  else if (Math.abs(r.err) >= 3) { v.className = 'verdict warn'; v.textContent = `🟡 量得到，但誤差 ${r.err} cm：程式裡的音速常數是以 20 °C 計算，溫度差越多、距離越遠，誤差越大。`; }
   else { v.className = 'verdict good'; v.textContent = `✅ 量測正常，誤差 ${r.err} cm，可放心使用。`; }
 
   let newly = false;

@@ -20,7 +20,7 @@ const OUTER_SIZE = 16.0;       // 含接腳外框寬深（±8.0 mm）
 const BODY_SIZE = 14.0;        // 環氧樹脂封裝本體寬深（±7.0 mm）
 const BODY_HALF = BODY_SIZE / 2;
 const DRAFT_SIZE = 13.76;      // 頂面與底面微內縮脫模階寬度
-const CAVITY_SIZE = 12.0;      // 封裝體內部中空凹穴寬深（±6.0 mm）
+const CAVITY_SIZE = 12.0;      // 示意用凹穴寬深（±6.0 mm），實物是灌滿的實心樹脂
 const CAVITY_HALF = CAVITY_SIZE / 2;
 
 const STANDOFF_H = 0.20;       // 封裝底面離板高度（底面 y = 0 來自接腳底部）
@@ -61,7 +61,7 @@ export const meta = {
     {
       key: 'mold_top',
       label: '上封裝體',
-      desc: '黑色環氧樹脂上蓋，與下封裝體合攏並保護內部晶片與金線。',
+      desc: '環氧樹脂灌滿成形的外殼，把晶片和金線整個包住；切成上下兩半只是為了看裡面。',
       ex: [0, 24.2, 0]
     },
     {
@@ -91,7 +91,7 @@ export const meta = {
     {
       key: 'mold_bottom',
       label: '下封裝體',
-      desc: '黑色環氧樹脂底座，中央有凹槽容納承載座並托住四周金屬接腳。',
+      desc: '和上半是同一塊環氧樹脂，實際沒有空腔；凹槽只是示意，方便看承載座與接腳。',
       ex: [0, 0, 0]
     }
   ]

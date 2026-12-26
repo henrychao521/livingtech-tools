@@ -13,7 +13,7 @@ const PROBLEMS = [
     desc: '一組動滑輪 + 定滑輪的滑輪組，繩子有 3 段支撐重物。要吊起重 60 kgw 的機具需要多大力氣？要拉繩子幾公尺才能讓機具上升 1 公尺？（忽略摩擦與滑輪、繩子的重量）',
     hint: 'MA = 支撐重物的繩段數\n施力 = 抗力 ÷ MA\n拉繩距離 = 重物上升距離 × MA',
     formula: 'MA = 支撐繩段數 = 3 倍\n施力 = 60 ÷ 3 = 20 kgw\n拉繩距離 = 1 × 3 = 3 m',
-    inputs: [{ label: 'MA', name: 'ma', ans: 3, unit: '倍' }, { label: '所需施力', name: 'f', ans: 20, unit: 'kgw' }, { label: '拉繩距離（機具升 1m）', name: 'd', ans: 3, unit: 'm' }],
+    inputs: [{ label: 'MA', name: 'ma', ans: 3, unit: '倍' }, { label: '所需施力', name: 'f', ans: 20, unit: 'kgw' }, { label: '拉繩距離（機具升 1 m）', name: 'd', ans: 3, unit: 'm' }],
     tolerance: 0.2,
   },
   {

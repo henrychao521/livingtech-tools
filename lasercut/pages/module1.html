@@ -5,7 +5,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>模組 1：認識機器與安全</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/svg-effects.css"><link rel="stylesheet" href="../css/lasercut.css">
+<link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/svg-effects.css"><link rel="stylesheet" href="../css/lasercut.css?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔴%3C/text%3E%3C/svg%3E">
 </head><body data-tool="lasercut" class="lc-theme">
 <header class="topbar"><div class="brand"><span class="logo">🔴</span><div><h1>雷射切割機</h1><p class="subtitle">生活科技互動教學平台</p></div></div><a href="../index.html" class="module-back">← 回首頁</a></header>
@@ -30,8 +30,8 @@
     </p>
     <div class="note">
       <strong>切縫寬度會吃掉尺寸</strong>
-      <p>雷射本身有寬度：沿線切時每一邊各吃掉半條切縫，所以件的外形長寬會比圖面小約<strong>一整條切縫</strong>（0.1～0.3 mm），孔則會大約一整條。做卡榫、齒輪這種需要密合的件時，
-      畫圖就要把切縫補償進去（本平台的 <a href="../../onshape/" style="color:#0369A1;font-weight:700">Onshape 模組</a>有詳細做法）。</p>
+      <p>雷射本身有寬度：沿線切時每一邊各吃掉半條切縫，所以件的外形長寬會比圖面小約<strong>一整條切縫</strong>（0.1～0.3 mm），孔則會變大，也是約一整條切縫。做卡榫、齒輪這種需要密合的件時，
+      畫圖就要把切縫補償進去：外形的每一邊往外加半條切縫，孔的每一邊往內縮半條，先用廢料試切一小塊再微調（把設計做成雷切件的流程見 <a href="../../onshape/pages/module7.html" style="color:#0369A1;font-weight:700">Onshape 的動物拼圖設計</a>）。</p>
     </div>
   </section>
 
@@ -118,7 +118,7 @@
     <!-- ltb3d:laser-cutter -->
     <div class="ltb3d-block" style="margin:24px 0">
       <h3>拆開看：雷射切割機</h3>
-      <p>移動雷射頭和橫樑，跟著紅色光路走一遍：雷射從後方的雷射管射出，經過哪三面反射鏡，才從噴嘴往下打到材料？</p>
+      <p>移動雷射頭和橫梁，跟著紅色光路走一遍：雷射從後方的雷射管射出，經過哪三面反射鏡，才從噴嘴往下打到材料？</p>
       <div data-ltb3d-model="laser-cutter"></div>
     </div>
     <!-- /ltb3d:laser-cutter -->
@@ -217,7 +217,7 @@
     <a href="module2.html" class="btn btn-primary" id="next-btn" style="opacity:.4;pointer-events:none">下一關 →</a>
   </div>
 </main>
-<script src="../../js/main.js"></script><script src="../../js/sheet-config.js?v=1"></script><script src="../../js/sheet-log.js?v=1"></script><script src="../../js/sources.js?v=5"></script><script src="../../js/resources.js?v=9"></script><script src="../../js/audio.js"></script><script src="../js/module1.js?v=3"></script>
-<script src="../../js/lesson-videos.js?v=1" data-page="lasercut/pages/module1.html"></script>
-<script type="module" src="../../ltb-3d/auto.js?v=7"></script>
+<script src="../../js/main.js"></script><script src="../../js/sheet-config.js?v=1"></script><script src="../../js/sheet-log.js?v=1"></script><script src="../../js/sources.js?v=6"></script><script src="../../js/resources.js?v=10"></script><script src="../../js/audio.js"></script><script src="../js/module1.js?v=3"></script>
+<script src="../../js/lesson-videos.js?v=2" data-page="lasercut/pages/module1.html"></script>
+<script type="module" src="../../ltb-3d/auto.js?v=8"></script>
 </body></html>

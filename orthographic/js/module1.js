@@ -4,12 +4,11 @@
 
 // 共用 isometric step block（與 hero 一致的投影座標）— 縮小版
 const STEP_ISO_MINI = `<g transform="translate(0,0)" stroke="#1E1B4B" stroke-width="0.8" stroke-linejoin="round">
-  <polygon points="20.8,12 10.4,18 10.4,12 20.8,6" fill="#4338CA"/>
-  <polygon points="0,0 20.8,12 20.8,6 0,-6" fill="#6366F1"/>
-  <polygon points="10.4,0 20.8,6 10.4,12 0,6" fill="#A5B4FC"/>
-  <polygon points="10.4,0 0,6 0,0 10.4,-6" fill="#4338CA"/>
-  <polygon points="0,-6 10.4,0 10.4,-6 0,-12" fill="#6366F1"/>
-  <polygon points="0,-12 10.4,-6 0,0 -10.4,-6" fill="#A5B4FC"/>
+  <polygon points="-10.4,6 10.4,18 10.4,12 -0,6 -0,0 -10.4,-6" fill="#6366F1"/>
+  <polygon points="10.4,18 20.8,12 20.8,6 10.4,12" fill="#4338CA"/>
+  <polygon points="0,6 10.4,12 20.8,6 10.4,0" fill="#A5B4FC"/>
+  <polygon points="0,6 10.4,0 10.4,-6 0,0" fill="#4338CA"/>
+  <polygon points="-10.4,-6 0,0 10.4,-6 0,-12" fill="#A5B4FC"/>
 </g>`;
 
 const CONCEPTS = [

@@ -17,23 +17,23 @@
 <main class="module-page">
   <div class="module-header"><div><span class="module-step">MODULE 01</span><h2>3 種動力來源 + 液壓傳動</h2><p class="muted">點擊每張卡認識動力原理與應用。前 3 種是動力來源（燃料電池先發電，再交給電動機產生動力）；液壓負責把動力傳過去。</p></div><div class="muted" id="prog">已認識 0 / 4 種</div></div>
   <!-- TRIPO-3D --><section class="panel">
-    <h3>🔭 寫實 3D 動力系統(可旋轉) <span style="font-size:12px;font-weight:500;color:#64748b;margin-left:6px">點名稱切換 · 拖曳旋轉 · 滾輪縮放</span></h3>
-    <p class="muted" style="margin-bottom:12px">依型錄與標準比例重新建模的教學模型（build123d），從各角度認識各動力系統的外形。</p>
+    <h3>🔭 寫實 3D 動力系統（可旋轉）<span style="font-size:12px;font-weight:500;color:#64748b;margin-left:6px">點名稱切換 · 拖曳旋轉 · 按住 Ctrl（Mac 為 Command）滾輪縮放</span></h3>
+    <p class="muted" style="margin-bottom:12px">依型錄與標準比例重新建模的教學模型，從各角度認識各動力系統的外形。</p>
     <div id="p3d-tabs" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-      <button type="button" class="p3d-btn" data-src="ice.glb?v=6">內燃機</button>
-      <button type="button" class="p3d-btn" data-src="motor.glb?v=6">電動機</button>
-      <button type="button" class="p3d-btn" data-src="fuelcell.glb?v=6">燃料電池</button>
-      <button type="button" class="p3d-btn" data-src="hydraulic.glb?v=6">液壓傳動</button>
+      <button type="button" class="p3d-btn" data-src="ice.glb?v=7">內燃機</button>
+      <button type="button" class="p3d-btn" data-src="motor.glb?v=7">電動機</button>
+      <button type="button" class="p3d-btn" data-src="fuelcell.glb?v=7">燃料電池</button>
+      <button type="button" class="p3d-btn" data-src="hydraulic.glb?v=7">液壓傳動</button>
     </div>
     <div style="background:#1e293b;border-radius:14px;overflow:hidden">
-      <model-viewer id="p3d-viewer" src="../assets/models/ice.glb?v=6" loading="eager" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="20deg" environment-image="neutral" shadow-intensity="1" style="width:100%;height:340px;--poster-color:#1e293b"></model-viewer>
+      <model-viewer id="p3d-viewer" src="../assets/models/ice.glb?v=7" loading="eager" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="20deg" environment-image="neutral" shadow-intensity="1" style="width:100%;height:340px;--poster-color:#1e293b"></model-viewer>
     </div>
-    <p class="muted" style="margin-top:8px;font-size:13px">💡 教學模型：電動機切掉四分之一看得到定子線圈與轉子，液壓是帕斯卡原理兩缸教具、前半剖開看得到油路;實際結構與運作原理請以課本與下方說明為準。</p>
+    <p class="muted" style="margin-top:8px;font-size:13px">💡 教學模型：內燃機只做外觀，拆開後看不到汽缸孔、活塞、連桿和曲軸；電動機切掉四分之一看得到定子線圈與轉子，液壓是帕斯卡原理兩缸教具、前半剖開看得到油路；實際結構與運作原理請以下方說明為準。</p>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
     <script>
     (function(){
       var v=document.getElementById('p3d-viewer'),tabs=document.querySelectorAll('#p3d-tabs .p3d-btn');
-      function sel(b){tabs.forEach(function(x){x.style.background=(x===b)?'var(--primary,#0ea5e9)':'#e2e8f0';x.style.color=(x===b)?'#fff':'#0f172a';});}
+      function sel(b){tabs.forEach(function(x){x.style.background=(x===b)?'var(--primary,#0ea5e9)':'#e2e8f0';x.style.color=(x===b)?'#fff':'#0f172a';x.setAttribute('aria-pressed',String(x===b));});}
       tabs.forEach(function(b){
         b.style.cssText='padding:6px 14px;border:none;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600';
         b.addEventListener('click',function(){v.setAttribute('src','../assets/models/'+b.dataset.src);sel(b);});
@@ -42,7 +42,7 @@
     })();
     </script>
   </section>
-  <section class="panel"><h3>主要動力系統</h3><div id="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px"></div>
+  <section class="panel"><h3>主要動力系統</h3><div id="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px"></div>
     <details class="panel supplement" style="margin-top:16px"><summary>📎 延伸補充：液壓是「傳遞動力」，不是「產生動力」</summary>
       <p style="font-size:14px;line-height:1.8;margin:10px 0 6px">課本 2下 關卡 5（p.61，圖 5-3）的說法：液壓傳動是一種<b>動力傳輸的方式</b>，需要人力或原動機（馬達、引擎）提供能量。能量一路這樣轉換：</p>
       <p style="font-size:14px;font-weight:700;color:#9A3412;background:#FFEDD5;border-radius:8px;padding:8px 12px;margin:0 0 8px">電能或燃料的化學能 →（馬達／引擎）機械能 →（油壓泵）液壓能 →（油壓缸／油壓馬達）機械能 → 挖斗、貨叉動起來</p>
@@ -50,13 +50,13 @@
         <li>判斷口訣：拔掉引擎或馬達，液壓系統就不會動——所以它是「傳動」，跟齒輪、皮帶、鏈條同一類，只是用液體傳力、管路可以轉彎。</li>
         <li>挖土機就是「引擎帶動油壓泵 → 控制閥分配油 → 油壓缸推動大臂、小臂、挖斗」，原廠用圖解說明：<a href="https://www.volvoce.com/united-states/en-us/resources/blog/2025/understanding-excavator-hydraulics-part-1/" target="_blank" rel="noopener">Understanding Excavator Hydraulic Systems（Volvo 營建設備，英文）</a></li>
         <li>想看油壓泵怎麼把機械能變成油的壓力，可以看技職課程影片：<a href="https://www.youtube.com/watch?v=w33S9VbXSew" target="_blank" rel="noopener">氣液壓概論：液壓泵、液壓動力單元及液壓油（DeltaMOOCx，YouTube）</a></li>
-        <li>本平台的<a href="../../hydraulic-arm/">液壓手臂</a>工具可以動手算帕斯卡原理，課本關卡 5 的電動液壓手臂就是「馬達（動力來源）＋針筒液壓（傳動）」的組合。</li>
+        <li>本平台的<a href="../../hydraulic-arm/pages/module5.html">液壓手臂：液壓工業應用</a>可以動手算帕斯卡原理，課本關卡 5 的電動液壓手臂就是「馬達（動力來源）＋針筒液壓（傳動）」的組合。</li>
       </ul>
     </details>
   </section>
   <div class="module-nav-bottom"><a href="../index.html" class="btn btn-ghost">← 回首頁</a><a href="module2.html" class="btn btn-primary" id="next-btn" style="opacity:.4;pointer-events:none">下一關 →</a></div>
 </main>
-<script src="../../js/main.js"></script><script src="../../js/sheet-config.js?v=1"></script><script src="../../js/sheet-log.js?v=1"></script><script src="../../js/sources.js?v=5"></script><script src="../../js/audio.js"></script><script src="../js/module1.js?v=5"></script>
-<script src="../../js/lesson-videos.js?v=1" data-page="powertrain/pages/module1.html"></script>
-<script type="module" src="../../ltb-3d/auto.js?v=7"></script>
+<script src="../../js/main.js"></script><script src="../../js/sheet-config.js?v=1"></script><script src="../../js/sheet-log.js?v=1"></script><script src="../../js/sources.js?v=6"></script><script src="../../js/audio.js"></script><script src="../js/module1.js?v=5"></script>
+<script src="../../js/lesson-videos.js?v=2" data-page="powertrain/pages/module1.html"></script>
+<script type="module" src="../../ltb-3d/auto.js?v=8"></script>
 </body></html>

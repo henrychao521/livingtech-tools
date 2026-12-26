@@ -72,14 +72,14 @@ function drawLever() {
   ctx.stroke();
   ctx.font = '700 12px Inter';
   ctx.fillStyle = '#0891B2';
-  ctx.fillText(`抗力臂 ${loadArm.toFixed(1)}m`, (startX + pivotX) / 2, beamY + 80);
+  ctx.fillText(`抗力臂 ${loadArm.toFixed(1)} m`, (startX + pivotX) / 2, beamY + 80);
   ctx.strokeStyle = '#16A34A';
   ctx.beginPath();
   ctx.moveTo(pivotX, beamY + 60);
   ctx.lineTo(startX + beamLen, beamY + 60);
   ctx.stroke();
   ctx.fillStyle = '#16A34A';
-  ctx.fillText(`施力臂 ${effortArm.toFixed(1)}m`, (pivotX + startX + beamLen) / 2, beamY + 80);
+  ctx.fillText(`施力臂 ${effortArm.toFixed(1)} m`, (pivotX + startX + beamLen) / 2, beamY + 80);
   return { ma, force, load, loadDist: 1.0, effortDist: ma * 1.0 };
 }
 
@@ -265,13 +265,13 @@ function drawIncline() {
   ctx.rotate(-Math.PI / 2);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(`高 ${height}m`, 0, 0);
+  ctx.fillText(`高 ${height} m`, 0, 0);
   ctx.restore();
   ctx.fillStyle = '#9D174D';
   ctx.font = '800 14px Inter';
   ctx.textAlign = 'left';
   ctx.fillText(`需 ${force.toFixed(1)} kgw 施力`, 30, 50);
-  ctx.fillText(`需走 ${length.toFixed(2)}m 距離`, 30, 75);
+  ctx.fillText(`需走 ${length.toFixed(2)} m 距離`, 30, 75);
   return { ma, force, load, loadDist: height, effortDist: length };
 }
 

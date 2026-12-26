@@ -17,8 +17,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/style.css">
 <link rel="stylesheet" href="../../css/svg-effects.css">
-<link rel="stylesheet" href="../css/onshape.css">
+<link rel="stylesheet" href="../css/onshape.css?v=3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📐%3C/text%3E%3C/svg%3E">
+<style>.fab-cmp td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}</style>
 </head>
 <body data-tool="onshape" class="onshape-theme">
 <header class="topbar">
@@ -45,8 +46,8 @@
   <section class="panel">
     <h3>① 三大數位加工方式對照</h3>
     <p class="muted" style="margin-bottom:14px">每種方式各有適合的材料、輸出檔案、優缺點。設計初期就要決定要用哪種加工，會影響建模方式。</p>
-    <div style="overflow-x:auto;margin-top:10px">
-      <table style="width:100%;border-collapse:collapse;font-size:14px">
+    <div class="swipe" style="overflow-x:auto;margin-top:10px">
+      <table class="fab-cmp" style="width:100%;min-width:700px;border-collapse:collapse;font-size:14px">
         <thead>
           <tr style="background:var(--bg-soft);text-align:left">
             <th style="padding:10px 12px;border-bottom:2px solid var(--border)">加工方式</th>
@@ -75,7 +76,7 @@
       <li>在切片軟體（Cura / PrusaSlicer / Bambu Studio）開啟 → 排版 → 設定參數</li>
       <li>儲存 G-code → 送到 3D 印表機 → 等待列印 → 取件 → 後處理</li>
     </ol>
-    <p style="margin-top:14px;padding:10px 14px;background:#eff6ff;border-left:3px solid #3b82f6;border-radius:6px;font-size:13px">💡 詳細的切片參數、故障排除請參考 <a href="../../printer3d/" style="color:#1d4ed8;font-weight:600">3D 印表機平台 →</a>。本平台 Onshape 模組與 3D 印表機模組是設計與製造的接力關係。</p>
+    <p style="margin-top:14px;padding:10px 14px;background:#eff6ff;border-left:3px solid #3b82f6;border-radius:6px;font-size:13px">💡 切片參數怎麼設，請看 3D 印表機的<a href="../../printer3d/pages/module4.html" style="color:#1d4ed8;font-weight:600">切片參數模擬</a>；印壞了怎麼辦，請看<a href="../../printer3d/pages/module5.html" style="color:#1d4ed8;font-weight:600">故障排除圖鑑</a>。本平台 Onshape 模組與 3D 印表機模組是設計與製造的接力關係。</p>
   </section>
 
   <section class="panel">
@@ -113,7 +114,7 @@
   </div>
 </main>
 
-<script src="../../js/main.js"></script><script src="../../js/sheet-config.js?v=1"></script><script src="../../js/sheet-log.js?v=1"></script><script src="../../js/sources.js?v=5"></script>
+<script src="../../js/main.js"></script><script src="../../js/sheet-config.js?v=1"></script><script src="../../js/sheet-log.js?v=1"></script><script src="../../js/sources.js?v=6"></script>
 <script src="../../js/audio.js"></script>
 <script src="../js/module8.js?v=2"></script>
 </body>

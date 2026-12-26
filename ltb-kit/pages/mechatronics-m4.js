@@ -61,8 +61,8 @@
     var loaded = false;
     det.addEventListener('toggle', function () {
       if (!det.open || loaded) return; loaded = true;
-      import('../../ltb-3d/viewer.js').then(function (V) {
-        return V.mount(det, 'hcsr04', { height: 240, controls: false, view: [0.7, 0.45, 1.2], frameIgnore: ['beam'] });
+      import('../../ltb-3d/viewer.js?v=8').then(function (V) {
+        return V.mount(det, 'hcsr04', { height: 240, controls: false, view: [0.7, 0.45, 1.2], frameIgnore: ['beam'], hideParts: ['beam'] });
       }).then(function (v) { if (v) { v.set('beam', 0); } }).catch(function (e) { console.error('ltb-3d', e); });
     });
   }).catch(function (e) { console.error('ltb-kit', e); host.remove(); });

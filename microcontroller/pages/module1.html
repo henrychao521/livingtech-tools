@@ -18,16 +18,16 @@
   <div class="module-header"><div><span class="module-step">MODULE 01</span><h2>3 大微控制器比較</h2><p class="muted">Arduino / micro:bit / ESP32——選對工具事半功倍。</p></div><div class="muted" id="prog">已認識 0 / 3 種</div></div>
     <!-- TRIPO-3D --><section class="panel">
     <h3>🔭 3D 模型（依實際尺寸建模） <span style="font-size:12px;font-weight:500;color:#64748b;margin-left:6px">旋轉 · 縮放</span></h3>
-    <p class="muted" style="margin-bottom:14px">拖曳可旋轉、滾輪縮放，從各角度認識微控制器(Arduino)的外觀構造。<span style="font-size:12px;color:#94a3b8">（本站依產品規格與標準尺寸，以 build123d 參數化建模；尺寸出處見 models/tool-glb/）</span></p>
+    <p class="muted" style="margin-bottom:14px">拖曳可旋轉、按住 Ctrl（Mac 為 Command）滾輪縮放，從各角度認識微控制器（Arduino）的外觀構造。<span style="font-size:12px;color:#94a3b8">（本站以 build123d 參數化建模；外框與安裝孔依 Arduino 官方技術文件 A000066，元件位置由同一份文件的配置圖量得，元件外形採通用封裝尺寸）</span></p>
     <div style="background:#1e293b;border-radius:14px;overflow:hidden">
-      <model-viewer src="../assets/models/microcontroller.glb?v=6" loading="eager" reveal="auto" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="20deg" environment-image="neutral" shadow-intensity="1" style="width:100%;height:360px;--poster-color:#1e293b"></model-viewer>
+      <model-viewer alt="Arduino Uno 開發板" src="../assets/models/microcontroller.glb?v=7" loading="eager" reveal="auto" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="20deg" environment-image="neutral" shadow-intensity="1" style="width:100%;height:360px;--poster-color:#1e293b"></model-viewer>
     </div>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   </section>
-<section class="panel"><h3>主流微控制器</h3><div id="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px"></div></section>
+<section class="panel"><h3>主流微控制器</h3><div id="grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px"></div></section>
   <section class="panel"><h3>⚡ 用電安全專區</h3>
     <p class="muted" style="margin-bottom:14px">微控制器電壓不高，但接錯線一樣會燒元件、傷電腦。動手前先記住 4 條鐵律。</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px">
       <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;border-left:5px solid #dc2626">
         <h4 style="color:#b91c1c;margin-bottom:6px">🔌 ① 3.3V 與 5V 不可混接</h4>
         <p style="font-size:13px;color:#444;line-height:1.7">ESP32 與多數感測器是 <strong>3.3V 邏輯</strong>，腳位誤接 5V 會直接燒毀；Arduino UNO 則是 <strong>5V 邏輯</strong>。UNO 的 5V 輸出<strong>絕對不能直接</strong>接到 ESP32 的腳位；反過來 ESP32 的 3.3V 輸出接 UNO 輸入，雖然通常會被判為 HIGH（ATmega328P 規格書：HIGH 門檻約 0.6 × 5V = 3.0V），但餘裕很小。兩邊要互接時（尤其 I²C 這類雙向線），一律經過邏輯準位轉換模組（Level Shifter）最保險。</p>
@@ -50,7 +50,7 @@
   </section>
   <div class="module-nav-bottom"><a href="../index.html" class="btn btn-ghost">← 回首頁</a><a href="module2.html" class="btn btn-primary" id="next-btn" style="opacity:.4;pointer-events:none">下一關 →</a></div>
 </main>
-<script src="../../js/main.js"></script><script src="../../js/sheet-config.js?v=1"></script><script src="../../js/sheet-log.js?v=1"></script><script src="../../js/sources.js?v=5"></script><script src="../../js/audio.js"></script><script src="../js/module1.js?v=5"></script>
-<script src="../../js/lesson-videos.js?v=1" data-page="microcontroller/pages/module1.html"></script>
-<script type="module" src="../../ltb-3d/auto.js?v=7"></script>
+<script src="../../js/main.js"></script><script src="../../js/sheet-config.js?v=1"></script><script src="../../js/sheet-log.js?v=1"></script><script src="../../js/sources.js?v=6"></script><script src="../../js/audio.js"></script><script src="../js/module1.js?v=6"></script>
+<script src="../../js/lesson-videos.js?v=2" data-page="microcontroller/pages/module1.html"></script>
+<script type="module" src="../../ltb-3d/auto.js?v=8"></script>
 </body></html>

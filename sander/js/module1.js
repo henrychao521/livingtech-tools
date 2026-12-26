@@ -1,12 +1,12 @@
 // 砂磨機 模組 1：認識部件
 const PARTS = {
-  belt: { name: '砂帶（Sanding Belt）', role: 'BELT SANDER ABRASIVE', desc: '套在前後兩個滾輪上的環形砂紙帶。教室桌上型帶盤式砂磨機常見 4×36 吋（約 100×915mm）或 6×48 吋（約 150×1220mm）；75×457mm、100×610mm 則是手持式砂帶機的尺寸。實際規格以教室機台銘牌為準。粒度（grit）數字越小越粗：60 號粗磨、120 號中磨、240 號細磨、320 號精修。', fact: '砂帶內側印有方向箭頭——箭頭和砂帶接縫的搭接方向有關，裝反時接縫容易在運轉中被掀起、撕裂，砂帶很快就壞。' },
+  belt: { name: '砂帶（Sanding Belt）', role: 'BELT SANDER ABRASIVE', desc: '套在前後兩個滾輪上的環形砂紙帶。教室桌上型帶盤式砂磨機常見 4×36 吋（約 100×915 mm）或 6×48 吋（約 150×1220 mm）；75×457 mm、100×610 mm 則是手持式砂帶機的尺寸。實際規格以教室機台銘牌為準。粒度（grit）數字越小越粗：60 號粗磨、120 號中磨、240 號細磨、320 號精修。', fact: '砂帶內側印有方向箭頭——箭頭和砂帶接縫的搭接方向有關，裝反時接縫容易在運轉中被掀起、撕裂，砂帶很快就壞。' },
   disc: { name: '砂盤（Sanding Disc）', role: 'DISC SANDER ABRASIVE', desc: '圓盤狀砂紙，貼在金屬轉盤上。盤式砂磨機切削力比帶式大，適合快速去料、平面修整、邊角倒角。使用前先空轉觀察旋轉方向，工件只能放在「向下旋轉」那一側才不會被甩起（多數逆時針機型為左半邊；依教室機台實際方向為準）。', fact: '盤式砂磨「往下轉那側才能磨」是鐵則：放到向上旋轉那側，工件會被砂盤甩飛。' },
-  motor: { name: '馬達（Motor）', role: 'POWER UNIT', desc: '桌上型常見約 1/3–3/4 馬力（約 250–550W，各廠牌型號比較見本頁「延伸補充」），透過皮帶或直接驅動砂帶滾輪與砂盤轉軸。能連續使用多久、何時該讓馬達休息，各機型不同，請依機台說明書規定。', fact: '聞到焦味或砂帶轉速下降 = 馬達過熱。立刻停機、拔插頭、報告老師，讓機台自然冷卻；不可自行打開機殼。' },
-  fence: { name: '靠板（Fence）', role: 'WORKPIECE GUIDE', desc: '工作面後方的金屬導向板，提供工件穩定支撐。預設與砂面垂直，可調到 45° 做斜角倒角。靠板與砂帶之間應保持極小間隙（< 2mm）避免工件被夾入。', fact: '工件必須平貼靠板，這樣磨出來才會平直。沒貼靠板 → 工件會在砂帶上「跳舞」，磨出來歪斜不平。' },
+  motor: { name: '馬達（Motor）', role: 'POWER UNIT', desc: '桌上型常見約 1/3–3/4 馬力（約 250–550 W，各廠牌型號比較見本頁「延伸補充」），透過皮帶或直接驅動砂帶滾輪與砂盤轉軸。能連續使用多久、何時該讓馬達休息，各機型不同，請依機台說明書規定。', fact: '聞到焦味或砂帶轉速下降 = 馬達過熱。立刻停機、拔插頭、報告老師，讓機台自然冷卻；不可自行打開機殼。' },
+  fence: { name: '靠板（Fence）', role: 'WORKPIECE GUIDE', desc: '工作面後方的金屬導向板，提供工件穩定支撐。預設與砂面垂直，可調到 45° 做斜角倒角。靠板與砂帶之間應保持極小間隙（< 2 mm）避免工件被夾入。', fact: '工件必須平貼靠板，這樣磨出來才會平直。沒貼靠板 → 工件會在砂帶上「跳舞」，磨出來歪斜不平。' },
   switch: { name: '電源開關（On/Off Switch）', role: 'POWER CONTROL', desc: '機台前方的綠色 ON 按鈕，紅色 OFF 按鈕。多數機台採「拍板式」開關蓋——拍下即停機，方便緊急時不假思索直接拍。', fact: '開機前先確認拍板開關位置，演練一次不用看就能拍下；砂磨時雙手穩住工件。' },
   dust: { name: '集塵口（Dust Collection Port）', role: 'DUST EVACUATION', desc: '砂磨會產生大量粉塵——木屑粉、塑膠粉、金屬粉。集塵口連接工坊吸塵器或集塵桶，是「粉塵爆炸防範」的核心。', fact: '⚠ 木屑粉塵在空氣中達到一定濃度、遇到火源就可能爆炸（爆炸下限依粒徑、含水率而不同）。集塵連接不是選項，是必要設備。' },
-  tension: { name: '砂帶張力調整（Belt Tension）', role: 'BELT ADJUSTER', desc: '帶式砂磨機側面的調整旋鈕，控制前後滾輪間距以調整砂帶張力。張力太鬆砂帶會滑脫飛出，張力太緊砂帶壽命會減半。', fact: '正確張力：徒手按砂帶中央，能下壓約 5mm 且不會晃動。換新砂帶後通常要重新調整。' },
+  tension: { name: '砂帶張力調整（Belt Tension）', role: 'BELT ADJUSTER', desc: '帶式砂磨機側面的調整旋鈕，控制前後滾輪間距以調整砂帶張力。張力太鬆砂帶會滑脫飛出，張力太緊砂帶壽命會減半。', fact: '正確張力：徒手按砂帶中央，能下壓約 5 mm 且不會晃動。換新砂帶後通常要重新調整。' },
   stop: { name: '緊急停止（Emergency Stop）', role: 'E-STOP', desc: '大紅色按鈕，遇到工件飛起、衣物捲入、煙霧等緊急狀況時，用手掌拍下立即斷電。多數機台有「鎖定式」設計——拍下後要拉起才能重新啟動。', fact: '緊急停止位置學生應該背得出來——遇到狀況不用思考、直接伸手拍。' },
 };
 
@@ -103,8 +103,8 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
     <p style="color:#64748b;font-size:14px;margin-bottom:14px">砂紙的磨削效果取決於磨料種類。選對磨料才能事半功倍，選錯則浪費耗材甚至損傷工件。</p>
     <div id="abr-tabs" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div>
     <div id="abr-detail" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:18px"></div>
-    <div style="margin-top:18px;overflow-x:auto">
-      <table style="width:100%;border-collapse:collapse;font-size:13px">
+    <div class="swipe" style="margin-top:18px;overflow-x:auto">
+      <table style="width:100%;min-width:460px;border-collapse:collapse;font-size:13px">
         <thead><tr style="background:#f1f5f9">
           <th style="padding:8px 10px;text-align:left;border:1px solid #e2e8f0">磨料</th>
           <th style="padding:8px 10px;border:1px solid #e2e8f0">硬度 HV</th>
@@ -186,19 +186,19 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
       id: 'belt', name: '帶式砂磨機', en: 'Belt Sander', color: '#7C3AED',
       photo: { url: '../assets/img/belt-sander.jpg', credit: 'CC0 · Arp，Wikimedia Commons', link: 'https://commons.wikimedia.org/wiki/File:Bandslijpmachine_hobbykwaliteit_(Westfalia).jpg' },
       desc: '使用環形砂帶套在前後兩個滾輪上，砂帶持續單向移動。適合大面積平面磨削、去漆、整平。',
-      specs: '砂帶規格：桌上型常見 100×915mm（4×36 吋）或 150×1220mm（6×48 吋）；線速度：每分鐘數百公尺（原廠標示多在 400–650 m/min，依機型而異，見下方延伸補充）',
+      specs: '砂帶規格：桌上型常見 100×915 mm（4×36 吋）或 150×1220 mm（6×48 吋）；線速度：每分鐘數百公尺（原廠標示多在 400–650 m/min，依機型而異，見下方延伸補充）',
       safety: [
         { c:'#dc2626', t:'砂帶內側有箭頭方向印記，必須對齊滾輪旋轉方向安裝——裝反時搭接接縫容易在運轉中被掀起、撕裂，砂帶很快就壞，甚至斷裂。' },
         { c:'#dc2626', t:'工件必須持續橫向移動，不可停在同一點超過 2 秒——摩擦熱會立刻燒焦木材。' },
-        { c:'#f97316', t:'砂帶張力：按下砂帶中央能下壓約 5mm 為正確。太鬆易飛出，太緊縮短壽命。' },
-        { c:'#0891b2', t:'小工件（< 5cm）必須使用推板（push block）或木夾固定，不可徒手捏著磨。' },
+        { c:'#f97316', t:'砂帶張力：按下砂帶中央能下壓約 5 mm 為正確。太鬆易飛出，太緊縮短壽命。' },
+        { c:'#0891b2', t:'小工件（< 5 cm）必須使用推板（push block）或木夾固定，不可徒手捏著磨。' },
       ],
     },
     {
       id: 'disc', name: '盤式砂磨機', en: 'Disc Sander', color: '#dc2626',
       photo: { url: '../assets/img/disc-sander.jpg', credit: 'CC BY-SA 3.0 · Vishwin60，Wikimedia Commons', link: 'https://commons.wikimedia.org/wiki/File:Disc_sander.JPG' },
       desc: '圓盤狀砂紙貼在金屬轉盤上高速旋轉。切削力比帶式大，最適合工件端面整平、倒角、快速去料。常與帶式組合成「帶盤式砂磨機」。',
-      specs: '砂盤直徑：常見 150–300mm（6–12 吋）；轉速：約 1700–3600 RPM（砂盤越大、轉速通常越低，依機型而異）',
+      specs: '砂盤直徑：常見 150–300 mm（6–12 吋）；轉速：約 1700–3600 RPM（砂盤越大、轉速通常越低，依機型而異）',
       safety: [
         { c:'#dc2626', t:'⚠ 核心規則：先空轉觀察旋轉方向，工件只能放在砂盤「向下旋轉」那一側（多數逆時針機型為左半邊；依教室機台實際方向為準）！放到向上旋轉側，工件會瞬間被甩起飛出。' },
         { c:'#dc2626', t:'工件後緣必須平貼靠板（fence），不可懸空或傾斜。' },
@@ -210,7 +210,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
       id: 'orbital', name: '隨機軌道式砂磨機', en: 'Random Orbital Sander', color: '#059669',
       photo: { url: '../assets/img/orbital-sander.jpg', credit: 'CC BY 2.0 · Mark Hunter，Wikimedia Commons', link: 'https://commons.wikimedia.org/wiki/File:Makita_BO5041_Random_Orbit_Sander_(6169160923).jpg' },
       desc: '圓形砂盤同時進行自轉與公轉（橢圓軌跡），雙軌跡使每次接觸路徑不同，避免留下規律性刮痕。適合最終精修、上漆前處理，也是最適合初學者的砂磨機。',
-      specs: '砂盤直徑：125mm 或 150mm；轉速：4000–12000 OPM（軌道/分）',
+      specs: '砂盤直徑：125 mm 或 150 mm；轉速：4000–12000 OPM（軌道/分）',
       safety: [
         { c:'#dc2626', t:'砂盤靜止在同一位置超過 2 秒即會燒焦工件，並留下圓弧形刮痕。操作時必須持續移動砂盤。' },
         { c:'#f97316', t:'砂盤有鉤環式（Velcro）固定，使用前確認砂紙已完全貼合，沒有翹邊。' },
@@ -222,7 +222,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
       id: 'spindle', name: '主軸式（鼓式）砂磨機', en: 'Spindle / Drum Sander', color: '#b45309',
       photo: { url: null, credit: '本站繪製示意圖（Wikimedia Commons 找不到可用授權的近代照片）', link: null },
       desc: '垂直立式砂鼓（drum）高速旋轉，可額外加上「震盪」（oscillating）上下往返運動以均勻分散磨損。專門用於磨削工件的「內弧面」（圓形孔、曲線內側），是其他砂磨機無法替代的機型。',
-      specs: '砂鼓直徑：13–76mm（多組可換）；轉速：1700–2000 RPM',
+      specs: '砂鼓直徑：13–76 mm（多組可換）；轉速：1700–2000 RPM',
       safety: [
         { c:'#dc2626', t:'砂鼓直徑要小於或等於工件內弧直徑——砂鼓太大放不進弧面；小一點的砂鼓也能磨，只是接觸面較小、要沿弧面慢慢移動，選接近內弧的砂鼓效率最好。' },
         { c:'#dc2626', t:'工件必須持續沿弧面緩慢移動，不可停留。砂鼓靜止接觸超過 2 秒即燒焦木材。' },
@@ -248,7 +248,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
     <div id="mtype-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:20px"></div>
     <div id="mtype-detail" style="display:none;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:18px;margin-bottom:20px"></div>
     <h4 style="margin-bottom:10px;color:#374151">機型橫向比較</h4>
-    <div style="overflow-x:auto">
+    <div class="swipe" style="overflow-x:auto">
       <table id="mtype-compare" style="width:100%;border-collapse:collapse;font-size:13px;min-width:560px">
         <thead><tr style="background:#f1f5f9">
           <th style="padding:8px 10px;text-align:left;border:1px solid #e2e8f0">項目</th>
@@ -268,17 +268,17 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
 
   /* ── 延伸補充：不同廠牌型號規格比較（2026-09-28 教師決定 Q42／Q43）── */
   const SPEC_MODELS = [
-    { m: '力山 REXON BD46A', origin: '台灣', kind: '桌上型帶盤式', motor: '1/3 HP（約 250 W）', belt: '4×36 吋（約 100×915mm）', speed: '400 m/min', disc: '6 吋・2070 RPM',
+    { m: '力山 REXON BD46A', origin: '台灣', kind: '桌上型帶盤式', motor: '1/3 HP（約 250 W）', belt: '4×36 吋（約 100×915 mm）', speed: '400 m/min', disc: '6 吋・2070 RPM',
       url: 'https://rexon-taiwan.com.tw/portfolio-item/bd46a-4x6%E6%A1%8C%E4%B8%8A%E5%9E%8B%E5%9C%93%E7%9B%A4-%E7%A0%82%E5%B8%B6%E6%A9%9F/', src: 'REXON 力山台灣' },
-    { m: '力山 REXON BD69', origin: '台灣', kind: '帶盤式（附腳架）', motor: '3/4 HP（約 560 W）', belt: '6×48 吋（約 150×1220mm）', speed: '600 m/min', disc: '9 吋・2450 RPM',
+    { m: '力山 REXON BD69', origin: '台灣', kind: '帶盤式（附腳架）', motor: '3/4 HP（約 560 W）', belt: '6×48 吋（約 150×1220 mm）', speed: '600 m/min', disc: '9 吋・2450 RPM',
       url: 'https://rexon-taiwan.com.tw/portfolio-item/bd69-6x9%E5%9C%93%E7%9B%A4-%E7%A0%82%E5%B8%B6%E6%A9%9F%E9%99%84%E8%85%B3%E6%9E%B6/', src: 'REXON 力山台灣' },
-    { m: 'WEN 6502T', origin: '美國', kind: '桌上型帶盤式', motor: '4.3 A（約 1/2 HP）', belt: '4×36 吋（約 100×915mm）', speed: '1900 ft/min（約 580 m/min，無負載）', disc: '6 吋・3600 RPM',
+    { m: 'WEN 6502T', origin: '美國', kind: '桌上型帶盤式', motor: '4.3 A（約 1/2 HP）', belt: '4×36 吋（約 100×915 mm）', speed: '1900 ft/min（約 580 m/min，無負載）', disc: '6 吋・3600 RPM',
       url: 'https://wenproducts.com/products/wen-6502t-4-3-amp-4-x-36-in-belt-and-6-in-disc-sander', src: 'WEN 原廠' },
-    { m: 'RIKON 50-112', origin: '美國', kind: '桌上型帶盤式', motor: '1/2 HP（約 370 W）', belt: '4×36 吋（約 100×915mm）', speed: '1900 ft/min（約 580 m/min）', disc: '6 吋・3450 RPM',
+    { m: 'RIKON 50-112', origin: '美國', kind: '桌上型帶盤式', motor: '1/2 HP（約 370 W）', belt: '4×36 吋（約 100×915 mm）', speed: '1900 ft/min（約 580 m/min）', disc: '6 吋・3450 RPM',
       url: 'https://rikontools.com/product/model-50-112-4-x-36-belt-6-disc-sander/', src: 'RIKON 原廠' },
-    { m: 'RIKON 50-120', origin: '美國', kind: '桌上型帶盤式（大型）', motor: '3/4 HP（約 560 W）', belt: '6×48 吋（約 150×1220mm）', speed: '2030 ft/min（約 620 m/min）', disc: '10 吋・1720 RPM',
+    { m: 'RIKON 50-120', origin: '美國', kind: '桌上型帶盤式（大型）', motor: '3/4 HP（約 560 W）', belt: '6×48 吋（約 150×1220 mm）', speed: '2030 ft/min（約 620 m/min）', disc: '10 吋・1720 RPM',
       url: 'https://rikontools.com/product/model-50-120-6-x-48-belt-10-disc-sander/', src: 'RIKON 原廠' },
-    { m: 'Makita 9403（對照組）', origin: '日本', kind: '手持式砂帶機', motor: '11 A（美規 120V）', belt: '4×24 吋（約 100×610mm）', speed: '1640 ft/min（約 500 m/min）', disc: '—（無砂盤）',
+    { m: 'Makita 9403（對照組）', origin: '日本', kind: '手持式砂帶機', motor: '11 A（美規 120V）', belt: '4×24 吋（約 100×610 mm）', speed: '1640 ft/min（約 500 m/min）', disc: '—（無砂盤）',
       url: 'https://www.makitatools.com/products/details/9403', src: 'Makita USA 原廠' },
   ];
   const supSpec = document.createElement('details');
@@ -286,7 +286,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
   supSpec.innerHTML = `
     <summary>📎 延伸補充：不同廠牌、型號的砂磨機規格差多少？</summary>
     <p style="font-size:14px;color:#374151;line-height:1.7;margin:10px 0">同樣叫「帶盤式砂磨機」，不同廠牌、型號的馬達、砂帶尺寸與速度都不一樣。下表整理原廠公布的規格（2026 年 9 月查閱），最後一列是手持式砂帶機，給大家對照。<strong>教室機台請以銘牌與說明書為準。</strong></p>
-    <div style="overflow-x:auto">
+    <div class="swipe" style="overflow-x:auto">
       <table style="width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px">
         <thead><tr style="background:#f1f5f9">
           ${['廠牌型號','品牌國別','類型','馬達','砂帶尺寸','砂帶線速度','砂盤','原廠頁面'].map(h => `<th style="padding:7px 8px;border:1px solid #e2e8f0;text-align:left;white-space:nowrap">${h}</th>`).join('')}

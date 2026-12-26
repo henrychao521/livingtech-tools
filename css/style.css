@@ -48,7 +48,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 104px; }   /* 標題列黏在上方：跳到某一段時，那一段的標題不可以被蓋住 */
 
 body {
   font-family: var(--font-sans);
@@ -98,6 +98,15 @@ a { color: inherit; text-decoration: none; transition: color .2s var(--easing); 
 }
 .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
 .subtitle { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+@media (max-width: 480px) {                     /* 手機：標題列收成一行（約 60 px），原本 88～135 px 一直黏在上方 */
+  html { scroll-padding-top: 76px; }
+  .topbar { padding: 8px 14px; gap: 8px; }
+  .brand { gap: 10px; min-width: 0; }
+  .brand .logo { font-size: 26px; }
+  .brand h1 { font-size: 16px; line-height: 1.3; }
+  .subtitle { font-size: 11px; line-height: 1.3; }
+  .topbar .module-back, .topbar .topnav a { margin: 0; padding: 10px 8px; font-size: 13px; white-space: nowrap; flex: none; }
+}
 
 .topnav { display: flex; gap: 8px; }
 .topnav a {
@@ -805,6 +814,8 @@ footer {
   align-items: center;
   padding: 8px 14px;
   border-radius: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all .2s var(--easing);
 }
 .module-back:hover { color: #9e4900; background: var(--primary-light); }
@@ -882,6 +893,11 @@ footer {
   display: block;
 }
 .view-tab.active .tab-desc { color: var(--primary); }
+@media (max-width: 480px) {
+  .view-tabs .view-tab { flex-direction: column; gap: 3px; padding: 8px 4px; min-width: 0; }
+  .view-tabs .view-tab > span:not(.tab-icon) { align-items: center; }
+}
+@media (max-width: 360px) { .view-tabs .view-tab > span.tab-desc { display: none; } }
 .view-tab > span:not(.tab-icon) {
   display: flex;
   flex-direction: column;
@@ -899,6 +915,7 @@ footer {
   border-radius: var(--radius-lg);
   position: relative;
   height: 540px;
+  max-height: max(260px, calc(100vh - 110px));   /* 手機橫放時不比畫面高，才捲得走 */
   overflow: hidden;
   border: 1px solid var(--border);
 }
@@ -970,6 +987,12 @@ footer {
   margin: 0;
 }
 .three-help li { margin-bottom: 2px; }
+.three-help .by-touch { display: none; }
+@media (hover: none), (pointer: coarse) {          /* 手機、平板：只留手指的操作說明，字框縮小，不蓋住模型 */
+  .three-help .by-mouse { display: none; }
+  .three-help .by-touch { display: list-item; }
+  .three-help { top: 10px; right: 10px; padding: 8px 10px; font-size: 11.5px; }
+}
 
 /* 照片相簿 */
 .photo-grid {
@@ -1111,7 +1134,8 @@ footer {
     grid-template-columns: 1fr !important;
   }
   .hero h2 { font-size: 32px; }
-  .topnav { display: none; }
+  .topnav a[href^="#"] { display: none; }          /* 只收起頁內跳轉；「← 平台首頁」要留著，那是手機上唯一回首頁的路 */
+  .topnav a { white-space: nowrap; }
   .module-page { padding: 20px 16px 60px; }
 }
 .saw-stage {
@@ -1372,6 +1396,7 @@ footer {
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
+@media (max-width: 360px) { .choice-grid { grid-template-columns: minmax(0, 1fr) !important; } }   /* 最窄的手機：選項一行一個，不要一字一行 */
 .choice {
   background: #fff;
   border: 2px solid var(--border);
@@ -1557,6 +1582,13 @@ footer {
   background-size: 16px 16px;
   pointer-events: none;
 }
+/* 外框比圖矮的時候(電腦、平板橫向)把圖縮進框內,不裁掉上下緣 */
+.steps-layout .step-anim svg { max-height: 100%; }
+/* 單欄排列(手機、平板直向)時清單在上、內容在下,清單不黏住,否則會疊在內容上 */
+@media (max-width: 900px) { .steps-layout > .step-list { position: static; } }
+/* 窄螢幕:「上一步／下一步」放不下就換行,不把整頁撐寬 */
+.steps-layout > * { min-width: 0; }
+.step-detail div[style*="space-between"] { flex-wrap: wrap; }
 .step-tip {
   background: var(--warning-light);
   border-left: 4px solid var(--warning);
@@ -1719,6 +1751,8 @@ footer {
   line-height: 1.7;
 }
 .help-card strong { color: var(--accent); display: block; margin-bottom: 6px; }
+/* 上一行是給卡片標題用的；條列句子中間的粗體要留在同一行，不然逗號會掉到下一行開頭 */
+.help-card li strong { display: inline; margin-bottom: 0; }
 .help-card ul { padding-left: 18px; }
 .help-card li { margin-bottom: 3px; }
 
@@ -1998,6 +2032,19 @@ dialog.result-modal::backdrop, dialog.photo-modal::backdrop {
   z-index: 50;
 }
 .sound-toggle:hover { transform: scale(1.08); }
+@media (max-width: 640px) {                     /* 手機：縮小、半透明，少擋一點文字 */
+  .sound-toggle { width: 42px; height: 42px; right: 12px; bottom: 12px; font-size: 18px; opacity: .85; }
+}
+/* 比手機寬的表格（外框加 class="swipe"）：先說可以左右滑；寫在 ::before，朗讀不會念出來 */
+@media (max-width: 560px) {
+  .swipe::before { content: "← 表格可以左右滑 →"; display: block; position: sticky; left: 0; padding: 6px 0; font-size: 12px; text-align: center; color: var(--text-muted); }
+}
+/* 排序練習的「重新洗牌」：標題長的時候按鈕不可以被擠成三行 */
+.sp-wrapper .sp-shuffle { white-space: nowrap; flex-shrink: 0; margin-left: 10px; }
+@media (max-width: 480px) {                     /* 手機：面板的左右留白縮小，內容多 24 px 可以用 */
+  .panel { padding: 20px 16px; }
+  .sp-wrapper { padding: 14px 12px !important; }
+}
 
 /* === Print Styles === */
 @media print {
@@ -2025,6 +2072,7 @@ main > * {
 main > *:nth-child(2) { animation-delay: .1s; }
 main > *:nth-child(3) { animation-delay: .2s; }
 main > *:nth-child(4) { animation-delay: .3s; }
+main > .toast { animation: none; }   /* 提示框平常是透明的；套到進場動畫會在開頁時閃一下空的黑框 */
 
 /* === 進度指示器（學習路徑） === */
 .progress-trail {

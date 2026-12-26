@@ -96,6 +96,9 @@ class ScrollSaw3D {
     this.controls.maxPolarAngle = Math.PI / 2.1;
     this.controls.autoRotate = true;
     this.controls.autoRotateSpeed = 0.8;
+    // 手指上下滑、一般滾輪留給捲頁；左右拖是旋轉，按住 Ctrl 或 Command 再滾才縮放
+    this.renderer.domElement.style.touchAction = 'pan-y';
+    this.renderer.domElement.parentNode.addEventListener('wheel', e => { if (e.isTrusted && !e.ctrlKey && !e.metaKey) e.stopPropagation(); }, { capture: true, passive: true });
 
     // Raycaster
     this.raycaster = new THREE.Raycaster();

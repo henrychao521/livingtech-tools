@@ -240,7 +240,7 @@ function drawScene() {
   ctx.fillStyle = '#fbbf24';
   ctx.font = '700 14px Inter';
   ctx.textAlign = 'left';
-  ctx.fillText(`${p.m.name} · ${BIT_NAMES[p.b]} · ⌀${p.dia.toFixed(1)}mm · ${p.rpm} RPM`, 16, 28);
+  ctx.fillText(`${p.m.name} · ${BIT_NAMES[p.b]} · ⌀${p.dia.toFixed(1)} mm · ${p.rpm} RPM`, 16, 28);
 }
 
 function tickSim() {

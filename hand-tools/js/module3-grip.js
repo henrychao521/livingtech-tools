@@ -93,7 +93,7 @@
   // 不在清單裡的一律只顯示示意圖，不送出會 404 的請求。
   const AVAILABLE = new Set([]);
   function card(g) {
-    const ph = `<div class="grip-ph" data-for="${g.no}">${sketch(g.id)}<p><strong>握姿照片待補（清單編號 ${g.no}）</strong><br>示意，待換實拍｜檔名 <code>hand-tools/assets/grip/${g.img}</code></p></div>`;
+    const ph = `<div class="grip-ph" data-for="${g.no}">${sketch(g.id)}<p>示意圖（簡化繪製，不是實拍照片）</p></div>`;
     const vid = g.video && AVAILABLE.has(g.video) ? `<video class="grip-video" controls muted playsinline preload="metadata" hidden><source src="${BASE + g.video}" type="video/mp4"></video>` : '';
     return `<div class="grip-card" id="grip-${g.id}">
       <h4>${g.no}　${g.tool}</h4>

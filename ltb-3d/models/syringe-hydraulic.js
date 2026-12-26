@@ -471,7 +471,7 @@ export function build(THREE) {
       metalness: 0
     });
 
-    const rRib = rIn;
+    const rRib = rIn - 0.05; // 比筒身內壁小 0.05 mm，兩個面貼在一起會閃爍
     const rWaist = rIn - 0.65;
     const profile = [
       new THREE.Vector2(0.0, 0.0),

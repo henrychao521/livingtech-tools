@@ -63,7 +63,7 @@ function buildQuiz() {
     div.className = 'quiz-item';
     div.style.cssText = 'background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px';
     div.innerHTML = `<p style="font-size:14px;margin-bottom:6px"><strong>題 ${i + 1}：</strong>${q.q}</p>
-      <div class="choice-grid" style="grid-template-columns:repeat(4,1fr)">${opts.map(o => `<button class="choice" data-q="${i}" data-c="${o}">${o}</button>`).join('')}</div>
+      <div class="choice-grid" style="grid-template-columns:repeat(auto-fit,minmax(112px,1fr))">${opts.map(o => `<button class="choice" data-q="${i}" data-c="${o}">${o}</button>`).join('')}</div>
       <div class="feedback-slot"></div>`;
     quizEl.appendChild(div);
   });

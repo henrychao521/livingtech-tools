@@ -48,7 +48,7 @@ const _SVG_CHORD_STD = `<line x1="10" y1="78" x2="330" y2="78" stroke="#0f766e" 
 const BRIDGE_INFO = {
   pratt: {
     title: '普拉特桁架 Pratt Truss',
-    year: '1844 年 Thomas Pratt 發明 ／ 適合跨度 15–75m',
+    year: '1844 年 Thomas Pratt 發明 ／ 適合跨度 15–75 m',
     features: [
       '豎桿受<b style="color:#2563eb">壓力</b>（藍），斜桿受<b style="color:#dc2626">張力</b>（紅）',
       '斜桿只受拉力，可做得又細又長，不怕挫曲',
@@ -123,7 +123,7 @@ ${_SVG_NODES_WRN}${_SVG_SUP}</svg>`,
   },
   k: {
     title: 'K 型桁架 K-Truss',
-    year: '適合大跨度（50m+）深桁架橋梁',
+    year: '適合大跨度（50 m+）深桁架橋梁',
     features: [
       '豎桿<b>中點</b>多一個節點，兩根斜桿從這裡分別連到相鄰豎桿的<b>上端</b>與<b>下端</b>',
       '豎桿加上這兩根斜桿就是一個 K 字；上斜桿受<b style="color:#2563eb">壓</b>、下斜桿受<b style="color:#dc2626">拉</b>',
@@ -150,7 +150,7 @@ ${_SVG_NODES_STD}${_SVG_SUP}</svg>`,
   },
   simply: {
     title: '簡支梁橋 Simply Supported Beam',
-    year: '最基本橋型 ／ 短跨度（< 15m）首選',
+    year: '最基本橋型 ／ 短跨度（< 15 m）首選',
     features: [
       '上緣受<b style="color:#2563eb">壓力</b>，下緣受<b style="color:#dc2626">張力</b>（彎矩效應）',
       '結構最簡單，施工快速，成本最低',
@@ -277,14 +277,14 @@ function guidedSolve() {
     <div class="fem-stat"><span class="label">最小安全係數</span><span class="value" style="color:${sfColor}">${isFinite(minSF) ? minSF.toFixed(2) : '∞'} ${sfLabel}</span></div>
     <div class="fem-stat"><span class="label">估計重量</span><span class="value">${(totalWeight).toFixed(0)} kg</span></div>
     <div class="fem-stat"><span class="label">材料</span><span class="value">${mat.name}</span></div>
-    <div style="font-size:12px;line-height:1.6;color:var(--text-muted);margin-top:8px">※ 本模擬只檢查材料強度，沒有算挫曲；細長的受壓桿實際上會更早失效（突然側彎）。</div>
+    <div style="font-size:12px;line-height:1.6;color:var(--text-muted);margin-top:8px">※ 受力用有限元素法（FEM）計算：把結構拆成一根根桿件，再一起算出每根的力。本模擬只檢查材料強度，沒有算挫曲；細長的受壓桿實際上會更早失效（突然側彎）。</div>
   `;
 
   // 年級說明
   const notes = {
     '7': `桿件顏色：紅=張力、藍=壓力。SF=${isFinite(minSF) ? minSF.toFixed(1) : '∞'}，大於 2 才安全。`,
-    '8': `FEM 求解完成。最小 SF=${isFinite(minSF) ? minSF.toFixed(2) : '∞'}；材料用量 ${totalWeight.toFixed(0)}kg。`,
-    '9': `σ_max = F_max / A = ${Math.max(maxTens, Math.abs(maxComp)).toFixed(0)}kN / ${(DEFAULT_AREA*1e4).toFixed(0)}cm² = ${(Math.max(maxTens, Math.abs(maxComp))*1000/DEFAULT_AREA/1e6).toFixed(1)} MPa`,
+    '8': `計算完成。最小 SF=${isFinite(minSF) ? minSF.toFixed(2) : '∞'}；材料用量 ${totalWeight.toFixed(0)} kg。`,
+    '9': `σ_max = F_max / A = ${Math.max(maxTens, Math.abs(maxComp)).toFixed(0)} kN / ${(DEFAULT_AREA*1e4).toFixed(0)} cm² = ${(Math.max(maxTens, Math.abs(maxComp))*1000/DEFAULT_AREA/1e6).toFixed(1)} MPa`,
     'T': `DSM求解：${guidedTruss.nodes.length} nodes, ${guidedTruss.members.length} members, DOF=${guidedTruss.nodes.length*2}`
   };
   const noteEl = document.getElementById('g-grade-note');
@@ -324,13 +324,13 @@ function guidedSolveBeam(span, loadKN, material) {
 
   // 抗拉比抗壓弱的材料（混凝土）由下緣受拉側決定安全係數
   const tensNote = bm.sfTens < bm.sfComp
-    ? `${mat.name}受拉只有 ${((mat.tensileStress || mat.yieldStress) / 1e6).toFixed(0)}MPa，下緣受拉會先裂開（受壓側 SF=${bm.sfComp.toFixed(1)}），所以要加鋼筋。`
+    ? `${mat.name}受拉只有 ${((mat.tensileStress || mat.yieldStress) / 1e6).toFixed(0)} MPa，下緣受拉會先裂開（受壓側 SF=${bm.sfComp.toFixed(1)}），所以要加鋼筋。`
     : '';
   const notes = {
     '7': `簡支梁靠彎曲承重：上緣受壓、下緣受拉，跨中最危險。SF=${bm.sf.toFixed(1)}，大於 2 才安全。${tensNote}`,
-    '8': `荷重 ${loadKN}kN 放在跨中，兩端支承各分擔 ${(loadKN / 2).toFixed(0)}kN。最小 SF=${bm.sf.toFixed(2)}；材料用量 ${bm.weight.toFixed(0)}kg。`,
-    '9': `M = PL/4 = ${loadKN}kN × ${span}m / 4 = ${(bm.M / 1000).toFixed(0)}kN·m；S = bh²/6 = ${(bm.S * 1e6).toFixed(0)}cm³；σ = M/S = ${(bm.sigma / 1e6).toFixed(1)} MPa。${tensNote}`,
-    'T': `梁公式（非桁架求解）：梁深 h = L/${BEAM_SPAN_DEPTH} = ${bm.h.toFixed(2)}m、寬 b = h/2，σ = M/S，SF = σ_y/σ`
+    '8': `荷重 ${loadKN} kN 放在跨中，兩端支承各分擔 ${(loadKN / 2).toFixed(0)} kN。最小 SF=${bm.sf.toFixed(2)}；材料用量 ${bm.weight.toFixed(0)} kg。`,
+    '9': `M = PL/4 = ${loadKN} kN × ${span} m / 4 = ${(bm.M / 1000).toFixed(0)} kN·m；S = bh²/6 = ${(bm.S * 1e6).toFixed(0)} cm³；σ = M/S = ${(bm.sigma / 1e6).toFixed(1)} MPa。${tensNote}`,
+    'T': `梁公式（非桁架求解）：梁深 h = L/${BEAM_SPAN_DEPTH} = ${bm.h.toFixed(2)} m、寬 b = h/2，σ = M/S，SF = σ_y/σ`
   };
   document.getElementById('g-grade-note').textContent = notes[getGrade()] || notes['7'];
 
@@ -349,7 +349,7 @@ document.getElementById('g-collapse-btn').addEventListener('click', () => {
 
 function triggerCollapse(canvas, truss, result) {
   if (typeof Matter === 'undefined') {
-    alert('Matter.js 尚未載入，請確認網路連線後重新整理。');
+    alert('Matter.js 尚未載入，請確認網路連線後，回上一頁再打開。');
     return;
   }
   if (typeof SoundFX !== 'undefined') SoundFX.error();
@@ -455,10 +455,10 @@ const CHALLENGES = [
 // 2026-11-15：原本 c1／c2／c4 寫了預算（maxCost），程式卻從未計算材料費、也不比對預算；
 // 木材、竹子沒有可依據的單價，所以拿掉預算字樣，改用畫面上有顯示的「總重量」當目標。
 // c2 的颱風側風力照模組 4「颱風橋」的做法：每個受載的頂部節點加水平風力 8kN（windFxPerNode，fx 向右）。
-  { id: 'c1', name: '市區人行天橋', span: '8m', load: '30kN', desc: '跨度 8m，承受 30kN 行人荷重', targetSpan: 8, targetLoad: 30000 },
-  { id: 'c2', name: '公路橋', span: '12m', load: '100kN', desc: '跨度 12m，承受 100kN 卡車荷重，需含颱風側風力（每個頂部節點水平 8kN）', targetSpan: 12, targetLoad: 100000, windFxPerNode: 8000 },
-  { id: 'c3', name: '最輕量競賽', span: '6m', load: '20kN', desc: '跨度 6m，承受 20kN，目標設計最輕的安全橋', targetSpan: 6, targetLoad: 20000 },
-  { id: 'c4', name: '紙橋模擬', span: '4m', load: '5kN', desc: '模擬班級紙橋比賽：4m跨度，目標承 5kN，總重量最輕', targetSpan: 4, targetLoad: 5000 },
+  { id: 'c1', name: '市區人行天橋', span: '8 m', load: '30 kN', desc: '跨度 8 m，承受 30 kN 行人荷重', targetSpan: 8, targetLoad: 30000 },
+  { id: 'c2', name: '公路橋', span: '12 m', load: '100 kN', desc: '跨度 12 m，承受 100 kN 卡車荷重，需含颱風側風力（每個頂部節點水平 8 kN）', targetSpan: 12, targetLoad: 100000, windFxPerNode: 8000 },
+  { id: 'c3', name: '最輕量競賽', span: '6 m', load: '20 kN', desc: '跨度 6 m，承受 20 kN，目標設計最輕的安全橋', targetSpan: 6, targetLoad: 20000 },
+  { id: 'c4', name: '紙橋模擬', span: '4 m', load: '5 kN', desc: '模擬班級紙橋比賽：4 m 跨度，目標承 5 kN，總重量最輕', targetSpan: 4, targetLoad: 5000 },
 ];
 
 let currentChallenge = CHALLENGES[0];
@@ -686,9 +686,9 @@ function redrawAdv() {
   // 尺寸標記
   const p0 = m2px(0, 0), ps = m2px(s, 0);
   advCtx.fillStyle = '#94a3b8'; advCtx.font = '11px Inter,sans-serif'; advCtx.textAlign = 'center';
-  advCtx.fillText(`跨度 ${s}m`, (p0.x+ps.x)/2, ground.y+22);
+  advCtx.fillText(`跨度 ${s} m`, (p0.x+ps.x)/2, ground.y+22);
   advCtx.fillText('0', p0.x, ground.y+22);
-  advCtx.fillText(`${s}m`, ps.x, ground.y+22);
+  advCtx.fillText(`${s} m`, ps.x, ground.y+22);
 
   // 桿件
   advMembers.forEach(m => {
@@ -706,7 +706,7 @@ function redrawAdv() {
       const mx = (pi.x+pj.x)/2, my = (pi.y+pj.y)/2;
       advCtx.fillStyle = color; advCtx.font = 'bold 10px Inter';
       advCtx.textAlign = 'center'; advCtx.textBaseline = 'middle';
-      advCtx.fillText(`${(Math.abs(force) < 1 ? 0 : force/1000).toFixed(1)}kN`, mx, my-9);
+      advCtx.fillText(`${(Math.abs(force) < 1 ? 0 : force/1000).toFixed(1)} kN`, mx, my-9);
     }
   });
 
@@ -839,10 +839,10 @@ function updateAdvStats() {
   } else if (minSF < 2) {
     verdict = `<div class="feedback warn">⚠ SF=${minSF.toFixed(2)} < 2.0，未達安全標準。</div>`;
   } else {
-    verdict = `<div class="feedback success">✅ SF=${minSF.toFixed(2)} ≥ 2.0，結構安全！重量 ${totalWeight.toFixed(0)}kg</div>`;
+    verdict = `<div class="feedback success">✅ SF=${minSF.toFixed(2)} ≥ 2.0，結構安全！重量 ${totalWeight.toFixed(0)} kg</div>`;
   }
   // 2026-11-15 三輪檢查：SF 只算材料強度，沒有算受壓桿挫曲，要在畫面上講明
-  verdict += `<div style="font-size:12px;line-height:1.6;color:var(--text-muted);margin-top:8px">※ 本模擬只檢查材料強度，沒有算挫曲；細長的受壓桿實際上會更早失效（突然側彎）。</div>`;
+  verdict += `<div style="font-size:12px;line-height:1.6;color:var(--text-muted);margin-top:8px">※ 受力用有限元素法（FEM）計算：把結構拆成一根根桿件，再一起算出每根的力。本模擬只檢查材料強度，沒有算挫曲；細長的受壓桿實際上會更早失效（突然側彎）。</div>`;
   document.getElementById('adv-verdict').innerHTML = verdict;
   redrawAdv();
 }

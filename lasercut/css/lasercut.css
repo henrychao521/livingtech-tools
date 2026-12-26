@@ -62,7 +62,7 @@
 .layer-sw { width:18px; height:18px; border-radius:4px; border:1px solid rgba(0,0,0,.2); }
 
 /* 步驟排序 */
-.step-list { list-style:none; padding:0; margin:12px 0 0; display:flex; flex-direction:column; gap:8px; }
+.step-list { list-style:none; padding:0; margin:12px 0 0; display:flex; flex-direction:column; gap:8px; position:static; }
 .step-item { display:flex; align-items:center; gap:12px; background:#fff; border:2px solid #e2e8f0;
   border-radius:10px; padding:12px 14px; cursor:grab; transition:all .18s; }
 .step-item:hover { border-color:var(--primary); }

@@ -201,7 +201,7 @@
 .os-steps-cap { margin: 10px 2px 0; font-size: 14px; line-height: 1.7; }
 .os-steps-cap b { color: var(--primary-dark); }
 .os-steps-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
-.os-steps-nav button { min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; }
+.os-steps-nav button { white-space: nowrap; flex: none; min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font-weight: 700; cursor: pointer; }
 .os-steps-dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
 .os-steps-dots button { width: 28px; min-height: 28px; padding: 0; border-radius: 50%; font-size: 12px; }
 .os-steps-dots button.on { background: #006B8C; color: #fff; border-color: var(--primary); }

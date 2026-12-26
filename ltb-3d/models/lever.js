@@ -13,7 +13,8 @@ const COLORS = {
   highlight: 0x446688   // 零件選取加亮色
 };
 
-const BEAM_LENGTH = 300;
+const BEAM_LENGTH = 330;
+const ARM_SPAN = 300;        // 重物中心到施力點的距離；力臂、支點位置都用這個算，畫面上量到的才會等於公式
 const BEAM_HEIGHT = 8;
 const BEAM_DEPTH = 24;
 const BASE_HEIGHT = 6;
@@ -23,26 +24,27 @@ const FULCRUM_DEPTH = 40;
 const LOAD_SIZE = 30;
 const LOAD_FORCE = 10;
 const DEADBAND_RATIO = 0.02;
-const MAX_TILT_DEG = 15;
-const EFFORT_ATTACH_X = 140; // 右端施力點相對於橫樑中心之 X 座標
-const LOAD_CENTER_X = -135;  // 重物中心相對於橫樑中心之 X 座標（左側齊平 -150）
+const MAX_TILT_DEG = 13;     // 支點在 0.2 或 0.8 時，梁端離支點最遠 255 mm：傾角 13° 梁端底面高 8.6 mm，在底座頂面（6 mm）之上；15° 會插進底座
+const EFFORT_ATTACH_X = ARM_SPAN / 2; // 右端施力點相對於橫樑中心之 X 座標（+150）
+const LOAD_CENTER_X = -ARM_SPAN / 2;  // 重物中心相對於橫樑中心之 X 座標（-150；方塊左側齊平橫樑左端 -165）
 
 export const meta = {
   id: 'lever',
   name: '第一類槓桿教學模型',
   units: 'mm',
-  size: { x: 300, y: 74, z: 60 },
+  size: { x: 330, y: 74, z: 60 },
   sizeTolerance: 0.02,
   sizeSource: '教學示意模型（尺寸為設計值，不對應特定產品）',
   sizeIgnores: ['load', 'effort'],
+  frameBox: [[-172, 0, -30], [166, 234, 30]], // 支點 0.2～0.8、施力 0～40 全部組合掃出來的外框（mm）；箭頭最長 160，頂端到 y = 234。取景照這個範圍，拉滑桿才不會超出畫面
   controls: [
-    { key: 'fulcrum', label: '支點位置（離左端）', min: 0.2, max: 0.8, step: 0.01, value: 0.5, unit: '' },
+    { key: 'fulcrum', label: '支點位置（離重物）', min: 0.2, max: 0.8, step: 0.01, value: 0.5, unit: '' },
     { key: 'effort', label: '施力大小', min: 0, max: 40, step: 1, value: 10, unit: ' kgw' }
   ],
   parts: [
     { key: 'base', label: '底座', desc: '放槓桿的底板，上面有刻度。' },
     { key: 'fulcrum', label: '支點三角柱', desc: '支點。左右移動它，抗力臂和施力臂的長度就跟著改變。' },
-    { key: 'beam', label: '槓桿橫樑', desc: '繞著支點轉動的橫桿。' },
+    { key: 'beam', label: '槓桿橫梁', desc: '繞著支點轉動的橫桿。' },
     { key: 'load', label: '重物（抗力）', desc: '放在左端的重物，重 10 kgw，就是抗力。' },
     { key: 'effort', label: '施力箭頭', desc: '在右端往下壓的力，箭頭越長代表施力越大。' }
   ]
@@ -69,7 +71,7 @@ export function build(THREE) {
     return mat;
   }
 
-  // 1. 底座（base）：300 x 6 x 60 mm，底面位於 y = 0
+  // 1. 底座（base）：330 x 6 x 60 mm，底面位於 y = 0
   const baseGroup = new THREE.Group();
   baseGroup.name = 'base';
   const baseMat = trackMat(
@@ -96,7 +98,7 @@ export function build(THREE) {
   for (let i = 2; i <= 8; i += 1) {
     const frac = i / 10;
     const markMesh = new THREE.Mesh(markGeo, markMat);
-    markMesh.position.set(-BEAM_LENGTH * 0.5 + frac * BEAM_LENGTH, BASE_HEIGHT + 0.1, 24);
+    markMesh.position.set(-ARM_SPAN * 0.5 + frac * ARM_SPAN, BASE_HEIGHT + 0.1, 24);
     baseGroup.add(markMesh);
   }
   root.add(baseGroup);
@@ -137,7 +139,7 @@ export function build(THREE) {
   pivotGroup.position.set(0, BASE_HEIGHT + FULCRUM_HEIGHT, 0);
   root.add(pivotGroup);
 
-  // 3. 槓桿橫樑（beam）：300 x 8 x 24 mm，底面貼齊支點頂尖並繞其旋轉
+  // 3. 槓桿橫樑（beam）：330 x 8 x 24 mm，底面貼齊支點頂尖並繞其旋轉
   const beamGroup = new THREE.Group();
   beamGroup.name = 'beam';
   const beamGeo = trackGeo(new THREE.BoxGeometry(BEAM_LENGTH, BEAM_HEIGHT, BEAM_DEPTH));
@@ -213,8 +215,8 @@ export function build(THREE) {
     const effortForce = state.effort;
 
     // 力臂與力矩計算
-    const dl = fulcrumFrac * BEAM_LENGTH;
-    const de = (1 - fulcrumFrac) * BEAM_LENGTH;
+    const dl = fulcrumFrac * ARM_SPAN;
+    const de = (1 - fulcrumFrac) * ARM_SPAN;
     const tl = LOAD_FORCE * dl;
     const te = effortForce * de;
     const relDiff = (te - tl) / tl;
@@ -227,7 +229,7 @@ export function build(THREE) {
     currentMA = de / dl;
 
     const tiltRad = (currentTiltDeg * Math.PI) / 180;
-    const fulcrumX = -BEAM_LENGTH * 0.5 + fulcrumFrac * BEAM_LENGTH;
+    const fulcrumX = -ARM_SPAN * 0.5 + fulcrumFrac * ARM_SPAN;
     const pivotY = BASE_HEIGHT + FULCRUM_HEIGHT;
 
     // 移動支點三角柱與旋轉樞軸至指定 X 位置
@@ -235,7 +237,7 @@ export function build(THREE) {
     pivotGroup.position.set(fulcrumX, pivotY, 0);
     pivotGroup.rotation.z = tiltRad;
 
-    // 橫樑在水平時永遠置中於底座上方 (X: -150 ~ +150)，不隨支點平移
+    // 橫樑在水平時永遠置中於底座上方 (X: -165 ~ +165)，不隨支點平移
     beamGroup.position.set(-fulcrumX, 0, 0);
     loadGroup.position.set(-fulcrumX + LOAD_CENTER_X, BEAM_HEIGHT, 0);
 

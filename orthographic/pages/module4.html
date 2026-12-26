@@ -13,7 +13,8 @@
 <link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/svg-effects.css"><link rel="stylesheet" href="../css/orthographic.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📐%3C/text%3E%3C/svg%3E">
 <style>
-  .m4-3d{position:relative;border-radius:12px;background:#0F172A;overflow:hidden;height:clamp(320px,92vw,520px);touch-action:none}
+  .m4-3d{position:relative;border-radius:12px;background:#0F172A;overflow:hidden;height:clamp(320px,92vw,520px);max-height:max(240px,calc(100vh - 140px));touch-action:none}
+@media (hover:none),(pointer:coarse){.mouse-only{display:none}}
   .m4-3d canvas{display:block;width:100%;height:100%}
   .vp-label{position:absolute;top:8px;left:10px;font-size:11.5px;color:#FBBF24;font-family:Inter,sans-serif;font-weight:700;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:4px;z-index:2;pointer-events:none}
   .vp-legend{position:absolute;bottom:8px;left:10px;font-size:11.5px;color:#FDBA74;font-weight:700;z-index:2;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:4px;pointer-events:none}
@@ -47,12 +48,12 @@
   <section class="panel">
     <div id="m4-picker" aria-label="選擇物件"></div>
     <div id="vp-main" class="m4-3d" style="margin-top:8px">
-      <span class="vp-label">🖱 拖曳旋轉・雙指或滾輪縮放</span>
+      <span class="vp-label">🖱 拖曳旋轉・雙指縮放<span class="mouse-only">・按住 Ctrl（Mac 為 Command）滾輪縮放</span></span>
       <button class="reset-btn" id="btn-reset" type="button">↺ 重置視角</button>
       <span class="vp-legend">橘色箭頭＝正視方向</span>
     </div>
     <div id="info"></div>
-    <p style="margin-top:8px;font-size:11.5px;color:#94A3B8">🔧 18 個物件由 <a href="https://openscad.org/" target="_blank" rel="noopener" style="color:#4F46E5">OpenSCAD</a> 參數化建模（models/orthographic/library/），下方視圖由同一個 3D 模型正投影計算產生（本站繪製）。</p>
+    <p style="margin-top:8px;font-size:11.5px;color:#94A3B8">🔧 18 個物件由 <a href="https://openscad.org/" target="_blank" rel="noopener" style="color:#4F46E5">OpenSCAD</a> 參數化建模，下方視圖由同一個 3D 模型正投影計算產生（本站繪製）。</p>
   </section>
 
   <section class="panel">
@@ -93,8 +94,8 @@
 }
 </script>
 
-<script src="../../js/main.js"></script><script src="../../js/sheet-config.js?v=1"></script><script src="../../js/sheet-log.js?v=1"></script><script src="../../js/sources.js?v=5"></script><script src="../../js/audio.js"></script>
+<script src="../../js/main.js"></script><script src="../../js/sheet-config.js?v=1"></script><script src="../../js/sheet-log.js?v=1"></script><script src="../../js/sources.js?v=6"></script><script src="../../js/audio.js"></script>
 <script src="../../models/orthographic/library/library-data.js?v=3"></script><script src="../js/ortho-views.js?v=2"></script>
-<script type="module" src="../js/module4.js?v=4"></script>
-<script src="../../js/lesson-videos.js?v=1" data-page="orthographic/pages/module4.html"></script>
+<script type="module" src="../js/module4.js?v=6"></script>
+<script src="../../js/lesson-videos.js?v=2" data-page="orthographic/pages/module4.html"></script>
 </body></html>

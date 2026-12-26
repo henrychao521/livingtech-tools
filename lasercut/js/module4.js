@@ -130,7 +130,7 @@ function draw(res) {
   ctx.strokeStyle = '#475569'; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(slabX - 16, slabY); ctx.lineTo(slabX - 16, slabY + slabH); ctx.stroke();
   ctx.textAlign = 'right'; ctx.fillStyle = '#94a3b8'; ctx.font = '11px Inter, sans-serif';
-  ctx.fillText(state.t + 'mm', slabX - 22, slabY + slabH / 2 + 4);
+  ctx.fillText(state.t + ' mm', slabX - 22, slabY + slabH / 2 + 4);
 }
 
 // ---------- 更新 ----------

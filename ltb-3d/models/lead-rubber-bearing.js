@@ -39,6 +39,11 @@ const TOTAL_H = Y_FLANGE_TOP + FLANGE_T;       // 400 mm
 const CUT_START_ANGLE = (3 * Math.PI) / 4;
 const CUT_END_ANGLE = (9 * Math.PI) / 4;
 
+// 拆開時一層一層往上分開，相鄰兩層之間空 LAYER_GAP；全部走垂直方向，才不會互相穿過
+const LAYER_GAP = 16;
+const LAYER_LIFT = 40;
+const spread = (name, count, first) => Object.fromEntries(Array.from({ length: count }, (_, i) => [name + i, [0, (first + 2 * i) * LAYER_GAP, 0]]));
+
 const SHIFT_MIN = -200;
 const SHIFT_MAX = 200;
 
@@ -51,45 +56,48 @@ export const meta = {
   sizeTolerance: 0.02,
   sizeSource: '教學示意模型（直徑 800 mm 級隔震支承墊的常見比例，尺寸為設計值）',
   sizeIgnores: [],
+  zoom: 0.78, // 開場退遠一點，滑桿拉到 ±200 mm 時下連接板才不會被切掉
   controls: [
-    { key: 'shift', label: '地震水平位移', min: SHIFT_MIN, max: SHIFT_MAX, step: 5, value: 0, unit: ' mm' }
+    { key: 'shift', label: '地震水平位移', min: SHIFT_MIN, max: SHIFT_MAX, step: 5, value: 0, unit: ' mm', rest: 0 }
   ],
   parts: [
     {
       key: 'bottom',
       label: '下連接板',
       desc: '固定在橋墩或基礎上的下鋼板與下封板，穩固支承整座隔震墊並傳遞地震力。',
-      ex: [0, 0, 0]
+      ex: [0, 0, 0], pin: [118.9, 30, 225.8]
     },
     {
       key: 'rubber',
       label: '橡膠層',
       desc: '十二層高彈性黑色橡膠圓片，地震時能水平錯動變形並靠彈性回復原位。',
-      ex: [-420, 460, 0]
+      ex: [0, LAYER_LIFT, 0], pin: [-77.9, 150.3, -18.2],
+      sub: spread('rubber', RUBBER_COUNT, 0)
     },
     {
       key: 'shims',
       label: '薄鋼板',
       desc: '夾在橡膠層間的十一片薄鋼板，限制橡膠往側邊鼓出以承受上方巨大重量。',
-      ex: [420, 460, 0]
+      ex: [0, LAYER_LIFT, 0], pin: [-51.7, 137.7, -61],
+      sub: spread('shim', SHIM_COUNT, 1)
     },
     {
       key: 'lead',
       label: '鉛心',
       desc: '中心直徑 160 mm 的圓柱鉛心，地震時產生塑性剪切變形來吸收能量。',
-      ex: [0, 100, 0]
+      ex: [0, 700, 0]
     },
     {
       key: 'cover',
       label: '橡膠保護層',
       desc: '包覆在疊層外側的橡膠護套，保護內部薄鋼板與橡膠層免受日曬與鏽蝕。',
-      ex: [0, 770, 0]
+      ex: [0, 800, 0], pin: [346.3, 241.3, 199.9]
     },
     {
       key: 'top',
       label: '上連接板',
       desc: '鎖固在建築或橋梁底部的上鋼板與上封板，將上部結構重量均勻傳入支承墊。',
-      ex: [0, 830, 0]
+      ex: [0, 840, 0]
     }
   ]
 };
@@ -294,6 +302,7 @@ export function build(THREE) {
       const yBot = Y_STACK_BOT + i * (RUBBER_T + SHIM_T);
       const layerGeo = createCutRingSectorGeometry(LEAD_RADIUS, CORE_RADIUS, RUBBER_T, 1, 48);
       const layerMesh = new THREE.Mesh(layerGeo, rubberMat);
+      layerMesh.name = 'rubber' + i;
       layerMesh.position.y = yBot;
       group.add(layerMesh);
 
@@ -326,6 +335,7 @@ export function build(THREE) {
       const yBot = Y_STACK_BOT + RUBBER_T + j * (RUBBER_T + SHIM_T);
       const yCenter = yBot + SHIM_T * 0.5;
       const shimMesh = new THREE.Mesh(shimGeo, shimMat);
+      shimMesh.name = 'shim' + j;
       shimMesh.position.y = yBot;
       group.add(shimMesh);
 
@@ -459,8 +469,11 @@ export function build(THREE) {
   });
 
   function updateShift(rawShift) {
-    const shift = Math.min(SHIFT_MAX, Math.max(SHIFT_MIN, rawShift));
-    top.position.x = shift;
+    // 滑桿往右拉，地面就往右移。shift 是「上面比下面多錯開多少」，方向和地面相反，所以取負號
+    const shift = -Math.min(SHIFT_MAX, Math.max(SHIFT_MIN, rawShift));
+    // 地震時動的是地面：下連接板跟著地面移動，上連接板（建築物）留在原位；
+    // 中間各層以下連接板為基準往上錯開，所以整組一起平移 -shift
+    for (const key of Object.keys(parts)) parts[key].position.x = key === 'top' ? 0 : -shift;
 
     for (const entry of shimEntries) {
       entry.mesh.position.x = shift * entry.frac;

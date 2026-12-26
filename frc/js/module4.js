@@ -43,7 +43,7 @@ document.querySelectorAll('.config-option').forEach(opt => {
     document.querySelectorAll(`.config-option[data-cat="${cat}"]`).forEach(o => o.classList.toggle('selected', o === opt));
     CONFIG[cat] = id;
     if (typeof SoundFX !== 'undefined') SoundFX.click();
-    update();
+    markDone(update());
   });
 });
 
@@ -141,11 +141,14 @@ function update() {
   document.getElementById('recommendation').innerHTML = `<div class="recommendation ${recClass}">${rec}</div>`;
 
   drawField();
+  return totalScore;
+}
 
-  // 完成模組 4 標記
+// 完成模組 4 標記：選過任何一項配置才算；以前開頁先算一次預設配置時就記完成，學生什麼都沒做也會打勾（2026-12-26）
+function markDone(score) {
   let p; try { p = JSON.parse(localStorage.getItem(PK)) || {}; } catch { p = {}; }
   p.module4 = true;
-  p.module4_score = totalScore;
+  p.module4_score = score;
   localStorage.setItem(PK, JSON.stringify(p));
 }
 

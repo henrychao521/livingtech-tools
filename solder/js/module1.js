@@ -13,7 +13,7 @@ const PARTS = {
     fact: '從冷態加熱到 350°C 約需 30–60 秒，這也是為什麼上課要先開電源讓它預熱。'
   },
   handle: {
-    photo: '../assets/livingtech-photos/iron.jpg',
+    photo: '../assets/wiki-photos/iron-handle.webp', by: 'HutheMeow', lic: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:Solder_iron_1.jpg',
     name: '隔熱握柄（Handle）',
     role: '隔熱握持',
     desc: '由耐高溫塑膠或軟木製成的握把，避免操作者燙傷。手持時應像握筆一樣握在握柄前段（不接觸金屬段為原則）以提高精度。',
@@ -32,24 +32,24 @@ const PARTS = {
     fact: '電源線若有破皮、銅絲外露、發燙等狀況，必須立即停用更換。'
   },
   stand: {
-    photo: '../assets/livingtech-photos/iron-stand.jpeg',
+    photo: '../assets/wiki-photos/iron-stand.webp', by: 'Ab11', lic: 'CC0', page: 'https://commons.wikimedia.org/wiki/File:Handagote-dai.JPG',
     name: '烙鐵架（Stand）',
     role: '安全擺放',
     desc: '金屬底座 + 螺旋彈簧，讓加熱中的烙鐵有安全停放處。烙鐵離手必須立刻放架上，<strong>絕對不可以</strong>直接放桌面或紙上。',
     fact: '直接放桌面是焊接最常見的火災與燙傷成因之一（依 Illinois DRS、MIT EHS 等安全教材）。'
   },
   sponge: {
-    photo: '../assets/livingtech-photos/sponge.png',
+    photo: '../assets/wiki-photos/cleaning-sponge.webp', by: 'Simon A. Eugster', lic: 'CC BY-SA 3.0', page: 'https://commons.wikimedia.org/wiki/File:Soldering_Station_Weller_2.jpeg',
     name: '清潔海綿（Cleaning Sponge）',
     role: '烙鐵頭清潔',
     desc: '使用前要先用水沾濕並擰乾。焊接過程中烙鐵頭容易黏上焊渣，每幾次焊接要在海綿上擦一下。',
     fact: '進階款用「黃銅球」清潔器，比海綿溫和不會驟冷烙鐵頭。'
   },
   'solder-wire': {
-    photo: '../assets/livingtech-photos/solder-wire.jpg',
+    photo: '../assets/wiki-photos/solder-wire.webp', by: 'T. Kebert', lic: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:Tin_soldering_wire.jpg',
     name: '焊錫絲（Solder Wire）',
     role: '填充金屬',
-    desc: '中空管狀，內含助焊劑（flux）。常見直徑 0.6mm（精細）、0.8mm（一般）、1.0mm（粗）。課堂常用 0.8mm 含鉛錫（Sn63Pb37）；若使用無鉛錫（例如 SAC305），熔點較高，可對照比較。',
+    desc: '中空管狀，內含助焊劑（flux）。常見直徑 0.6 mm（精細）、0.8 mm（一般）、1.0 mm（粗）。課堂常用 0.8 mm 含鉛錫（Sn63Pb37）；若使用無鉛錫（例如 SAC305），熔點較高，可對照比較。',
     fact: '含鉛錫熔點 183°C、較好上手，但焊完一定要洗手；無鉛錫熔點較高，比較見下方「焊錫絲種類」。'
   },
 };
@@ -107,7 +107,7 @@ function render(id) {
     <div style="margin-top:18px;padding:14px;background:var(--accent-light);border-radius:10px;border-left:4px solid var(--accent);font-size:13px;color:var(--text-soft)">
       <strong style="color:var(--accent)">💡 冷知識：</strong>${p.fact}
     </div>
-    ${p.photo ? `<div class="part-photo"><img src="${p.photo}" alt="${p.name.split('（')[0]}實物照片"><span>實物照片<br>來源：<a href="https://livingtech.education/2017/03/30/%e5%9f%ba%e6%9c%ac%e9%9b%bb%e5%ad%90%e9%8a%b2%e6%8e%a5%ef%bc%88%e7%b7%a8%e8%bc%af%e4%b8%ad%ef%bc%89/" target="_blank" rel="noopener">珩宇老師「基本電子銲接」</a></span></div>` : ''}
+    ${p.photo ? `<div class="part-photo"><img src="${p.photo}" alt="${p.name.split('（')[0]}實物照片"><span>實物照片（已裁切）<br>作者：${p.by}<br>授權：${p.lic}<br><a href="${p.page}" target="_blank" rel="noopener">Wikimedia Commons 原檔</a></span></div>` : ''}
   `;
   if (!seenSet.has(id)) {
     seenSet.add(id);
@@ -340,7 +340,7 @@ document.querySelectorAll('.part-chip').forEach(c => {
   const HOTSPOTS = [];
 
   // 確認 GLB 檔案是否已上傳
-  const glbPath = '../../solder/assets/3d/iron.glb?v=6';
+  const glbPath = '../../solder/assets/3d/iron.glb?v=7';
   const hasAsset = true; // ← iron.glb 由 models/tool-glb/iron.py 產生（2026-11 重建）
 
   const sec = document.createElement('section');
@@ -356,9 +356,9 @@ document.querySelectorAll('.part-chip').forEach(c => {
     }
     sec.innerHTML = `
       <h3>🔭 烙鐵 3D 互動模型 <span style="font-size:12px;font-weight:500;color:#64748b;margin-left:6px">旋轉 · 縮放</span></h3>
-      <p class="muted" style="margin-bottom:14px">拖曳可旋轉、滾輪縮放，從各角度認識電烙鐵與支架的構造。<span style="font-size:12px;color:#94a3b8">（依常見 30～60W 筆式烙鐵比例建模）</span></p>
+      <p class="muted" style="margin-bottom:14px">拖曳可旋轉、按住 Ctrl（Mac 為 Command）滾輪縮放，從各角度認識電烙鐵與支架的構造。<span style="font-size:12px;color:#94a3b8">（依常見 30～60W 筆式烙鐵比例建模）</span></p>
       <div style="background:#1e293b;border-radius:14px;overflow:hidden">
-        <model-viewer
+        <model-viewer alt="電烙鐵與烙鐵架"
           src="${glbPath}"
           auto-rotate auto-rotate-delay="0" rotation-per-second="15deg"
           camera-controls min-camera-orbit="auto auto 5%" max-camera-orbit="auto auto 200%"

@@ -186,7 +186,7 @@ function renderData() {
     `<div class="xr-card ${state.dataMode === m.id ? 'sel' : ''}" data-d="${m.id}" style="border-color:${m.color}55">
       <span class="xr-icon">${m.ico}</span>
       <h4 style="color:${m.color}">${m.name}</h4>
-      <p>風險等級 ${'●'.repeat(m.risk)}${'○'.repeat(5 - m.risk)}</p></div>`).join('');
+      <p>風險等級 ${m.risk}（最高 5）<span aria-hidden="true">${'●'.repeat(m.risk)}${'○'.repeat(5 - m.risk)}</span></p></div>`).join('');
 }
 renderData();
 

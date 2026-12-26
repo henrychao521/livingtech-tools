@@ -100,6 +100,13 @@ body.hub .topnav a {
   display: inline-flex;
   align-items: center;
 }
+@media (max-width: 767px) {   /* 手機：選單固定一行，放不下就左右滑。原本折成兩行又黏在上方，捲到哪都佔掉 217 px */
+  body.hub .topbar { padding: 10px 16px 0; gap: 2px; }
+  body.hub .topnav { width: 100%; flex-wrap: nowrap; gap: 0; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
+  body.hub .topnav::-webkit-scrollbar { display: none; }
+  body.hub .topnav a { white-space: nowrap; flex: none; padding: 0 6px; }
+  html:has(body.hub) { scroll-padding-top: 128px; }
+}
 
 /* Hero Section */
 .hero-workshop {

@@ -11,6 +11,10 @@ window.__LESSON_VIDEOS__ = {
 {
 "t": "正投影與三視圖（三）：尺度標註、找錯與等角圖",
 "u": "https://youtu.be/7S9_4Ys2Ygs"
+},
+{
+"t": "AI 畫的圖不是設計圖：從概念草圖變成可製作的三視圖",
+"u": "https://youtu.be/go8WEUPl90E"
 }
 ],
 "orthographic/pages/module3.html": [
@@ -25,6 +29,10 @@ window.__LESSON_VIDEOS__ = {
 {
 "t": "正投影與三視圖（三）：尺度標註、找錯與等角圖",
 "u": "https://youtu.be/7S9_4Ys2Ygs"
+},
+{
+"t": "AI 畫的圖不是設計圖：從概念草圖變成可製作的三視圖",
+"u": "https://youtu.be/go8WEUPl90E"
 }
 ],
 "orthographic/pages/module4.html": [
@@ -39,6 +47,10 @@ window.__LESSON_VIDEOS__ = {
 {
 "t": "正投影與三視圖（三）：尺度標註、找錯與等角圖",
 "u": "https://youtu.be/7S9_4Ys2Ygs"
+},
+{
+"t": "AI 畫的圖不是設計圖：從概念草圖變成可製作的三視圖",
+"u": "https://youtu.be/go8WEUPl90E"
 }
 ],
 "orthographic/pages/module5.html": [
@@ -53,6 +65,10 @@ window.__LESSON_VIDEOS__ = {
 {
 "t": "正投影與三視圖（三）：尺度標註、找錯與等角圖",
 "u": "https://youtu.be/7S9_4Ys2Ygs"
+},
+{
+"t": "AI 畫的圖不是設計圖：從概念草圖變成可製作的三視圖",
+"u": "https://youtu.be/go8WEUPl90E"
 }
 ],
 "onshape/pages/module3.html": [
@@ -293,24 +309,40 @@ window.__LESSON_VIDEOS__ = {
 {
 "t": "線鋸機：構造認識與板材切削技巧",
 "u": "https://youtu.be/x_gbL_8UOqU"
+},
+{
+"t": "問 AI 怎麼用機具，答案要先查證：先對說明書再動手",
+"u": "https://youtu.be/zUGH9L_W2OU"
 }
 ],
 "scrollsaw/pages/module2.html": [
 {
 "t": "線鋸機：構造認識與板材切削技巧",
 "u": "https://youtu.be/x_gbL_8UOqU"
+},
+{
+"t": "問 AI 怎麼用機具，答案要先查證：先對說明書再動手",
+"u": "https://youtu.be/zUGH9L_W2OU"
 }
 ],
 "scrollsaw/pages/module3.html": [
 {
 "t": "線鋸機：構造認識與板材切削技巧",
 "u": "https://youtu.be/x_gbL_8UOqU"
+},
+{
+"t": "問 AI 怎麼用機具，答案要先查證：先對說明書再動手",
+"u": "https://youtu.be/zUGH9L_W2OU"
 }
 ],
 "scrollsaw/pages/module4.html": [
 {
 "t": "線鋸機：構造認識與板材切削技巧",
 "u": "https://youtu.be/x_gbL_8UOqU"
+},
+{
+"t": "問 AI 怎麼用機具，答案要先查證：先對說明書再動手",
+"u": "https://youtu.be/zUGH9L_W2OU"
 }
 ],
 "drill/pages/module1.html": [
@@ -601,6 +633,10 @@ window.__LESSON_VIDEOS__ = {
 {
 "t": "焊點品質鑑定：看懂好壞接點的火眼金睛",
 "u": "https://youtu.be/lFQMHbbIfWI"
+},
+{
+"t": "機器怎麼挑出壞焊點：AI 自動光學檢測",
+"u": "https://youtu.be/1Gq1FKTQr-I"
 }
 ],
 "microcontroller/pages/module4.html": [
@@ -617,6 +653,10 @@ window.__LESSON_VIDEOS__ = {
 {
 "t": "群體公平性：一視同仁就等於公平嗎？",
 "u": "https://youtu.be/IO2V0BZfXZc"
+},
+{
+"t": "這個產品真的需要 AI 嗎？：規則控制還是 AI 的工程取捨",
+"u": "https://youtu.be/S6MZ1kM6qmQ"
 }
 ],
 "emerging-tech/pages/module2.html": [
@@ -633,18 +673,30 @@ window.__LESSON_VIDEOS__ = {
 {
 "t": "群體公平性：一視同仁就等於公平嗎？",
 "u": "https://youtu.be/IO2V0BZfXZc"
+},
+{
+"t": "這個產品真的需要 AI 嗎？：規則控制還是 AI 的工程取捨",
+"u": "https://youtu.be/S6MZ1kM6qmQ"
 }
 ],
 "emerging-tech/pages/module4.html": [
 {
 "t": "物聯網建築與穿戴裝置：從感測數據到智慧生活決策",
 "u": "https://youtu.be/SZXsI4HMzxI"
+},
+{
+"t": "買 AI 產品前，先問資料去哪裡：選購與設定的評估清單",
+"u": "https://youtu.be/VthlN38j7yo"
 }
 ],
 "emerging-tech/pages/module5.html": [
 {
 "t": "物聯網建築與穿戴裝置：從感測數據到智慧生活決策",
 "u": "https://youtu.be/SZXsI4HMzxI"
+},
+{
+"t": "買 AI 產品前，先問資料去哪裡：選購與設定的評估清單",
+"u": "https://youtu.be/VthlN38j7yo"
 }
 ],
 "steam/pages/module1.html": [
@@ -752,11 +804,11 @@ window.__LESSON_VIDEOS__ = {
     p.textContent = '先看動畫再動手操作，或做完回頭複習（在 YouTube 開啟）。';
     p.style.cssText = 'margin:0 0 10px;color:var(--text-soft,#52606d);font-size:14px';
     var ul = document.createElement('ul');
-    ul.style.cssText = 'margin:0;padding:0;list-style:none;display:grid;gap:6px';
+    ul.style.cssText = 'margin:0;padding:0;list-style:none;display:grid;gap:0';
     list.forEach(function (v) {
       var li = document.createElement('li'), a = document.createElement('a');
       a.href = v.u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '▶ ' + v.t;
-      a.style.cssText = 'color:var(--primary,#1d4ed8);text-decoration:underline;text-underline-offset:3px';
+      a.style.cssText = 'display:flex;align-items:center;min-height:44px;color:var(--primary,#1d4ed8);text-decoration:underline;text-underline-offset:3px'; // 原本 18px 高，手指不好按
       li.appendChild(a); ul.appendChild(li);
     });
     box.appendChild(h); box.appendChild(p); box.appendChild(ul);

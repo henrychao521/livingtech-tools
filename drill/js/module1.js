@@ -3,8 +3,8 @@ const PARTS = {
   trigger: { name: '扳機（Trigger / Variable Speed）', role: 'SPEED CONTROL', desc: '控制鑽頭轉速的關鍵元件。輕扣慢轉、深扣全速。多數型號為「無段變速」（0–2000 RPM）：可從零開始穩定加速，方便起鑽不打滑。', fact: '起鑽一定要「輕扣」慢速定位後再加速，直接全速會打滑、偏鑽、傷工件。' },
   reverse: { name: '正反轉開關（Forward / Reverse）', role: 'DIRECTION SWITCH', desc: '位於扳機正上方的撥桿。FWD（正轉）= 鎖緊、鑽孔；REV（反轉）= 退鑽、拆螺絲。中間位置為「鎖定」可防止誤觸扳機。', fact: '反轉除了退鑽，也能在鑽頭卡住時「微抖」鬆開——但要先停機、雙手扶穩再切換。' },
   torque: { name: '扭力環 / 離合器（Torque Collar）', role: 'CLUTCH SELECTOR', desc: '位於夾頭後方，可旋轉的環圈。刻度 1–20+ 段代表離合器跳脫的扭力大小：數字越大，鎖入越深。最後的「鑽頭符號」表示鎖死不跳脫（純鑽孔用）。下方互動只取 1、5、10、15 與鑽孔檔示範。', fact: '鎖石膏板 1–3、薄夾板 4–7、硬木／厚板 10–16、鑽孔模式關閉離合器。刻度依廠牌而異，先在廢料上試鎖。鎖螺絲時設對扭力可避免崩牙或斷頭。' },
-  chuck: { name: '夾頭（Keyless Chuck）', role: 'BIT HOLDER', desc: '夾持鑽頭的金屬機構。新型多為「免鑰匙夾頭」：手轉前環即可鬆緊三爪。常見規格 10mm / 13mm（可夾的最大鑽頭「柄徑」；鏟形鑽、開孔器是細柄，可以鑽比夾頭大的孔）。', fact: '有棘輪的夾頭要轉到「咔咔咔」聽到聲音才算真正夾緊；沒有棘輪的要轉到轉不動，裝好都要搖一搖確認不晃。沒夾緊鑽頭會在工件裡甩動造成偏鑽或飛出。' },
-  bit: { name: '鑽頭（Drill Bit）', role: 'CUTTING EDGE', desc: '實際切削材料的部分。常見三類：高速鋼（HSS）鑽金屬與塑膠、木工螺旋鑽頭（含中心尖）鑽木材、磚石鑽頭（碳化鎢頭）鑽磚牆。直徑通常 1.5–13mm。', fact: '鑽頭鈍了會「燒黑」、出粉變少。木工鑽鑽金屬會立刻崩刃；磚石鑽鑽木材會很慢且燒焦。選錯鑽頭容易崩刃、損壞工件；不論用哪種鑽頭，操作電鑽都要全程戴護目鏡。' },
+  chuck: { name: '夾頭（Keyless Chuck）', role: 'BIT HOLDER', desc: '夾持鑽頭的金屬機構。新型多為「免鑰匙夾頭」：手轉前環即可鬆緊三爪。常見規格 10 mm / 13 mm（可夾的最大鑽頭「柄徑」；鏟形鑽、開孔器是細柄，可以鑽比夾頭大的孔）。', fact: '有棘輪的夾頭要轉到「咔咔咔」聽到聲音才算真正夾緊；沒有棘輪的要轉到轉不動，裝好都要搖一搖確認不晃。沒夾緊鑽頭會在工件裡甩動造成偏鑽或飛出。' },
+  bit: { name: '鑽頭（Drill Bit）', role: 'CUTTING EDGE', desc: '實際切削材料的部分。常見三類：高速鋼（HSS）鑽金屬與塑膠、木工螺旋鑽頭（含中心尖）鑽木材、磚石鑽頭（碳化鎢頭）鑽磚牆。直徑通常 1.5–13 mm。', fact: '鑽頭鈍了會「燒黑」、出粉變少。木工鑽鑽金屬會立刻崩刃；磚石鑽鑽木材會很慢且燒焦。選錯鑽頭容易崩刃、損壞工件；不論用哪種鑽頭，操作電鑽都要全程戴護目鏡。' },
   battery: { name: '電池組（Battery Pack）', role: 'POWER SOURCE', desc: '可拆式鋰電池，常見規格 18V 5Ah（亦有 12V/20V/40V）。電量指示燈顯示剩餘電量。連續鑽硬材或大孔時電池會發燙——要讓它休息。', fact: '鋰電池儲存時請放在 40–60% 電量（不要充滿也不要放光），可以減緩電池老化。' },
   motor: { name: '馬達（Brushless Motor）', role: 'POWER UNIT', desc: '提供旋轉動力的電動機。新型多為「無刷馬達」（BLDC）：扭力大、發熱少、壽命長。後方有散熱孔，使用時不要堵住。', fact: '長時間連續鑽會讓馬達過熱觸發保護（自動停轉）。聞到燒焦味要立刻停止、放在通風處 5–10 分鐘。' },
   grip: { name: '握把（Pistol Grip）', role: 'ERGONOMIC HANDLE', desc: '槍型把手，含防滑橡膠紋理。正確握法：主手握把、食指放扳機、虎口頂頭部。另一手托住電池底座或機身下方；有側把手（輔助手柄）就一定要用，手不要靠近夾頭—— 切勿單手操作。輔助手放哪裡各廠牌說法略有不同，使用前先看你手上這台的說明書（見本頁下方「延伸補充」）。', fact: '雙手握的姿勢能在鑽頭突然卡住時用身體吸收反作用力，避免手電鑽「翻轉甩飛」。' },
@@ -107,7 +107,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
       material: '磚牆 · 混凝土（磁磚請改用磁磚專用鑽頭）',
       rpm: '低速（300–600 RPM）', tip: '壓製碳化鎢硬頭',
       desc: '前端為壓製燒結碳化鎢，硬度極高。配電鎚模式（旋轉＋衝擊）才能有效打磚牆。鑽木材或金屬完全無效，且尖頭會快速崩裂。',
-      photo: { url: '../assets/photos/schlagbohrer-f-r-mauerwerk-18mm-durchmes.webp', caption: '18mm 磚石鑽頭：前端淡黃色即為碳化鎢硬頭', page: 'https://commons.wikimedia.org/wiki/File:Schlagbohrer_f%C3%BCr_Mauerwerk_18mm_Durchmesser,_Masonry_bit_1671.JPG', license: 'CC BY-SA 3.0 · Hedwig Storch / Wikimedia Commons' },
+      photo: { url: '../assets/photos/schlagbohrer-f-r-mauerwerk-18mm-durchmes.webp', caption: '18 mm 磚石鑽頭：前端淡黃色即為碳化鎢硬頭', page: 'https://commons.wikimedia.org/wiki/File:Schlagbohrer_f%C3%BCr_Mauerwerk_18mm_Durchmesser,_Masonry_bit_1671.JPG', license: 'CC BY-SA 3.0 · Hedwig Storch / Wikimedia Commons' },
       svg: `<rect x="10" y="44" width="120" height="12" rx="2" fill="#78716c"/>
         <polygon points="130,41 150,44 150,56 130,59" fill="#a8a29e"/>
         <rect x="132" y="44" width="16" height="12" fill="#d4d4aa"/>
@@ -118,9 +118,9 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
     },
     {
       id: 'spade', name: '鏟形鑽頭', color: '#0369a1',
-      material: '木材 · 夾板（大孔專用 20–50mm）',
+      material: '木材 · 夾板（大孔專用 20–50 mm）',
       rpm: '中速（600–1200 RPM）', tip: '中心尖 + 兩翼鏟刃',
-      desc: '前端有銳利中心定位尖，兩側寬扁鏟刃，適合在木材上快速鑽出大孔（20–50mm）。不適合金屬，孔邊較粗糙，但速度快、價格低。常用於走線孔、管道穿孔。',
+      desc: '前端有銳利中心定位尖，兩側寬扁鏟刃，適合在木材上快速鑽出大孔（20–50 mm）。不適合金屬，孔邊較粗糙，但速度快、價格低。常用於走線孔、管道穿孔。',
       svg: `<rect x="8" y="43" width="100" height="14" rx="2" fill="#0369a1"/>
         <rect x="108" y="33" width="34" height="34" rx="1" fill="#0284c7"/>
         <polygon points="142,47 158,50 142,53" fill="#0c4a6e"/>
@@ -128,13 +128,13 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
         <line x1="108" y1="67" x2="118" y2="57" stroke="#0c4a6e" stroke-width="2"/>
         <line x1="122" y1="33" x2="122" y2="67" stroke="#0284c7" stroke-width="1" opacity=".5"/>
         <line x1="134" y1="33" x2="134" y2="67" stroke="#0284c7" stroke-width="1" opacity=".3"/>
-        <text x="85" y="80" text-anchor="middle" font-size="9" fill="#0369a1" font-family="Inter">鏟刃寬頭 · 木材大孔 20–50mm</text>`
+        <text x="85" y="80" text-anchor="middle" font-size="9" fill="#0369a1" font-family="Inter">鏟刃寬頭 · 木材大孔 20–50 mm</text>`
     },
     {
       id: 'forstner', name: '平底鑽頭', color: '#7c3aed',
       material: '木材 · 夾板（鉸鏈槽 / 平底盲孔）',
       rpm: '低速（200–800 RPM）', tip: '環形切刃 + 中心尖',
-      desc: '外圍環形刀刃先切圓周、中心尖定位，切出完美平底盲孔。最常用於安裝鉸鏈的圓槽（35mm Blum 型）和木塞孔。轉速必須低，否則焦黑燒損材料。',
+      desc: '外圍環形刀刃先切圓周、中心尖定位，切出完美平底盲孔。最常用於安裝鉸鏈的圓槽（35 mm Blum 型）和木塞孔。轉速必須低，否則焦黑燒損材料。',
       svg: `<rect x="8" y="44" width="90" height="12" rx="2" fill="#7c3aed"/>
         <rect x="98" y="37" width="42" height="26" rx="2" fill="#6d28d9"/>
         <rect x="138" y="37" width="4" height="26" fill="#4c1d95"/>
@@ -169,7 +169,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
     { mat: '鋁 / 銅', bit: 'hss', rpm: '600–1500', note: '可加切削油冷卻' },
     { mat: '塑膠 / 壓克力', bit: 'hss', rpm: '600–1200', note: '慢速防龜裂' },
     { mat: '磚牆 / 混凝土', bit: 'masonry', rpm: '300–600', note: '配電鎚衝擊模式' },
-    { mat: '木材大孔 >20mm', bit: 'spade', rpm: '600–1200', note: '中速、輕進刀防木材撕裂' },
+    { mat: '木材大孔 >20 mm', bit: 'spade', rpm: '600–1200', note: '中速、輕進刀防木材撕裂' },
     { mat: '鉸鏈槽 / 圓盲孔', bit: 'forstner', rpm: '200–800', note: '必須極低速，防焦黑' },
     { mat: '螺絲埋頭槽', bit: 'countersink', rpm: '600–1500', note: '一鑽搞定導孔+錐槽' },
   ];
@@ -252,7 +252,7 @@ document.querySelectorAll('.part-chip').forEach(c => c.addEventListener('click',
   sec.innerHTML = `
     <h3 style="margin-bottom:6px">🎛️ 功能旋鈕互動展示台</h3>
     <p class="muted" style="margin-bottom:18px">點擊或切換各控制件，觀察手電鑽如何回應。</p>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(240px,40%)),1fr));gap:14px">
 
       <div style="${CS}">
         <div style="font-weight:700;font-size:14px">① 扭力環（離合器）</div>

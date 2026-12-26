@@ -1,8 +1,8 @@
 # 圖片授權清單 ｜ Image Attribution
 
-本平台 `/assets/wiki-photos/` 目錄下的實物照片均取自 [Wikimedia Commons](https://commons.wikimedia.org/)，依各圖片的授權條款合法使用。
+本平台各單元 `assets/wiki-photos/`、`assets/photos/`、`assets/img/` 目錄下的實物照片均取自 [Wikimedia Commons](https://commons.wikimedia.org/)，依各圖片的授權條款合法使用。
 
-每張圖片在平台介面（模組 1 → 實物照片標籤）上都顯示有作者姓名、授權類型、來源連結與授權條款連結。
+每張照片旁邊都標示作者、授權類型與來源連結；授權條款的連結列在下面的清單。
 
 ---
 
@@ -12,9 +12,10 @@
 
 | 授權代號 | 全名 | 義務 |
 |---|---|---|
-| **CC BY-SA 2.5 / 3.0 / 4.0** | Creative Commons Attribution-ShareAlike | 標示原作者 + 衍生作品須以相同授權釋出 |
+| **CC BY-SA 2.0 / 2.5 / 3.0 / 4.0** | Creative Commons Attribution-ShareAlike | 標示原作者 + 衍生作品須以相同授權釋出 |
+| **CC BY 2.0 / 3.0 / 4.0** | Creative Commons Attribution | 標示原作者 |
 | **GFDL** | GNU Free Documentation License | 標示原作者 + 衍生作品須以 GFDL 釋出 |
-| **PD** | Public Domain（公有領域） | 無義務（建議仍標明來源） |
+| **CC0 / PD** | 放棄著作權／公有領域 | 無義務（建議仍標明來源） |
 
 ---
 
@@ -97,11 +98,12 @@
 - **來源**：https://commons.wikimedia.org/wiki/File:Dekupiersaege_scroll_saw.jpg
 - **下載日期**：2026-05-10
 
-### 9. Drillpress.jpg ｜ 落地式立式鑽床（鑽床模組 1 機型卡片，直接引用 Commons 縮圖網址）
+### 9. Drillpress.jpg ｜ 落地式立式鑽床（鑽床模組 1 機型卡片）
 - **作者**：LHOON（英文維基百科帳號）
 - **授權**：CC BY-SA 2.5（[條款連結](https://creativecommons.org/licenses/by-sa/2.5/)）
 - **來源**：https://commons.wikimedia.org/wiki/File:Drillpress.jpg
-- **核對日期**：2026-10-28（以 Commons API 查作者與授權；卡片原本缺作者，已補上）
+- **下載日期**：2026-10-28
+- **位置**：/drill-press/assets/photos/drillpress.webp
 
 ---
 
@@ -131,6 +133,13 @@
 - 手工具模組 1 工具卡模型圖（OpenSCAD）、模組 3 握姿示意圖；電烙鐵烙鐵頭外形圖、安全場景與焊接剖面動畫
 - 2026-10-28 全章檢查修正時重畫或新增：雷射切割模組 4 試切卡示意圖、麵包板模組 5 故障接線圖、3D 列印模組 1 翹曲／層位移圖與鐵氟龍導管
 - **授權**：本站自製（程式繪製），隨網站授權使用
+
+### 3D 教學模型與零件小圖
+- `ltb-3d/models/`：可以拆開、可以操作的教學模型（槓桿、齒輪、凸輪、曲柄滑塊、滾珠軸承、直流馬達、TT 馬達、SG90 伺服馬達、繼電器、超音波感測器、LED、晶片封裝、針筒液壓、鉛心橡膠支承墊、雷射切割機、CNC 雕刻機、智慧手環）
+- 各單元 `assets/models/` 與 `solder/assets/3d/`：可旋轉的工具、機台、控制板、能源、動力、簡單機械、立體與結構模型
+- `models/`：上面這些模型的原始檔、可列印的 STL 與清單用的小圖
+- **製作**：依型錄或標準尺寸用程式建模（three.js、build123d、OpenSCAD、Blender）
+- **授權**：本站自製，隨網站授權使用
 
 ---
 
@@ -325,52 +334,96 @@
 - **下載日期**：2026-10-27
 - **位置**：/solder/assets/wiki-photos/desoldering-pump.webp（縮成 320×200 以內 WebP）
 
+## 電烙鐵單元的器材照片（Wikimedia Commons，2026-12-25 下載）
+
+### SO-01. Solder iron 1.jpg ｜ 電烙鐵與隔熱握柄
+- **作者**：HutheMeow
+- **授權**：CC BY-SA 4.0（[條款連結](https://creativecommons.org/licenses/by-sa/4.0/)）
+- **來源**：https://commons.wikimedia.org/wiki/File:Solder_iron_1.jpg
+- **下載日期**：2026-12-25
+- **位置**：/solder/assets/wiki-photos/iron-handle.webp（裁成正方形，縮成 360 px WebP）
+
+### SO-02. Handagote-dai.JPG ｜ 烙鐵架
+- **作者**：Ab11
+- **授權**：CC0（[條款連結](https://creativecommons.org/publicdomain/zero/1.0/)）
+- **來源**：https://commons.wikimedia.org/wiki/File:Handagote-dai.JPG
+- **下載日期**：2026-12-25
+- **位置**：/solder/assets/wiki-photos/iron-stand.webp（裁成正方形，縮成 360 px WebP）
+
+### SO-03. Soldering Station Weller 2.jpeg ｜ 清潔海綿
+- **作者**：Simon A. Eugster
+- **授權**：CC BY-SA 3.0（[條款連結](https://creativecommons.org/licenses/by-sa/3.0/)）
+- **來源**：https://commons.wikimedia.org/wiki/File:Soldering_Station_Weller_2.jpeg
+- **下載日期**：2026-12-25
+- **位置**：/solder/assets/wiki-photos/cleaning-sponge.webp（裁成正方形，縮成 360 px WebP）
+
+### SO-04. Tin soldering wire.jpg ｜ 焊錫絲
+- **作者**：T. Kebert
+- **授權**：CC BY-SA 4.0（[條款連結](https://creativecommons.org/licenses/by-sa/4.0/)）
+- **來源**：https://commons.wikimedia.org/wiki/File:Tin_soldering_wire.jpg
+- **下載日期**：2026-12-25
+- **位置**：/solder/assets/wiki-photos/solder-wire.webp（裁成正方形，縮成 360 px WebP）
+
+## 砂磨機照片（Wikimedia Commons，2026-05-15 下載）
+
+### SA-01. Bandslijpmachine hobbykwaliteit (Westfalia).jpg ｜ 帶式砂磨機
+- **作者**：Arp
+- **授權**：CC0（[條款連結](https://creativecommons.org/publicdomain/zero/1.0/)）
+- **來源**：https://commons.wikimedia.org/wiki/File:Bandslijpmachine_hobbykwaliteit_(Westfalia).jpg
+- **下載日期**：2026-05-15
+- **位置**：/sander/assets/img/belt-sander.jpg
+
+### SA-02. Disc sander.JPG ｜ 盤式砂磨機
+- **作者**：Vishwin60
+- **授權**：CC BY-SA 3.0（[條款連結](https://creativecommons.org/licenses/by-sa/3.0/)）
+- **來源**：https://commons.wikimedia.org/wiki/File:Disc_sander.JPG
+- **下載日期**：2026-05-15
+- **位置**：/sander/assets/img/disc-sander.jpg
+
+### SA-03. Makita BO5041 Random Orbit Sander (6169160923).jpg ｜ 隨機軌道式砂磨機
+- **作者**：Mark Hunter
+- **授權**：CC BY 2.0（[條款連結](https://creativecommons.org/licenses/by/2.0/)）
+- **來源**：https://commons.wikimedia.org/wiki/File:Makita_BO5041_Random_Orbit_Sander_(6169160923).jpg
+- **下載日期**：2026-05-15
+- **位置**：/sander/assets/img/orbital-sander.jpg
+
+## 鑽床、手電鑽與麵包板照片（Wikimedia Commons，2026-10-28 下載）
+
 ### DP-01. Tempering_colors_in_steel.jpg ｜ 鋼的回火色（drill-press/assets/photos/tempering-colors.webp）
 - **作者**：Zaereth
 - **授權**：CC0（[條款連結](https://creativecommons.org/publicdomain/zero/1.0/)）
 - **來源**：https://commons.wikimedia.org/wiki/File:Tempering_colors_in_steel.jpg
 - **下載日期**：2026-10-28
-- **位置**：/drill-press/assets/photos/tempering-colors.webp（縮成寬 660 WebP；原本直接連 Commons，App 離線看不到）
+- **位置**：/drill-press/assets/photos/tempering-colors.webp（縮成寬 660 WebP）
 
 ### Schlagbohrer_für_Mauerwerk_18mm_Durchmesser,_Masonry_bit_1671.JPG ｜ /drill/assets/photos/schlagbohrer-f-r-mauerwerk-18mm-durchmes.webp
 - **作者**：Hedwig Storch
 - **授權**：CC BY-SA 3.0（[條款連結](https://creativecommons.org/licenses/by-sa/3.0)）
 - **來源**：https://commons.wikimedia.org/wiki/File:Schlagbohrer_f%C3%BCr_Mauerwerk_18mm_Durchmesser%2C_Masonry_bit_1671.JPG
 - **下載日期**：2026-10-28
-- **位置**：/drill/assets/photos/schlagbohrer-f-r-mauerwerk-18mm-durchmes.webp（縮成寬 660 以內 WebP；原本直接連 Commons，App 離線看不到）
+- **位置**：/drill/assets/photos/schlagbohrer-f-r-mauerwerk-18mm-durchmes.webp（縮成寬 660 以內 WebP）
 
 ### HSS_Twist_Drill_into_Aluminium_with_Lubricant.jpg ｜ /drill/assets/photos/hss-twist-drill-into-aluminium-with-lubr.webp
 - **作者**：JJ Harrison (https://www.jjharrison.com.au/)
 - **授權**：CC BY-SA 3.0（[條款連結](https://creativecommons.org/licenses/by-sa/3.0)）
 - **來源**：https://commons.wikimedia.org/wiki/File:HSS_Twist_Drill_into_Aluminium_with_Lubricant.jpg
 - **下載日期**：2026-10-28
-- **位置**：/drill/assets/photos/hss-twist-drill-into-aluminium-with-lubr.webp、/drill-press/assets/photos/hss-twist-drill-into-aluminium-with-lubr.webp（縮成寬 660 以內 WebP；原本直接連 Commons，App 離線看不到）
+- **位置**：/drill/assets/photos/hss-twist-drill-into-aluminium-with-lubr.webp、/drill-press/assets/photos/hss-twist-drill-into-aluminium-with-lubr.webp（縮成寬 660 以內 WebP）
 
 ### Group_of_drill_bits.jpg ｜ /drill/assets/photos/group-of-drill-bits.webp
 - **作者**：Mo7amedsalim
 - **授權**：CC BY-SA 3.0（[條款連結](https://creativecommons.org/licenses/by-sa/3.0)）
 - **來源**：https://commons.wikimedia.org/wiki/File:Group_of_drill_bits.jpg
 - **下載日期**：2026-10-28
-- **位置**：/drill/assets/photos/group-of-drill-bits.webp（縮成寬 660 以內 WebP；原本直接連 Commons，App 離線看不到）
+- **位置**：/drill/assets/photos/group-of-drill-bits.webp（縮成寬 660 以內 WebP）
 
 ### Metal_contacts_within_a_breadboard.jpg ｜ /breadboard/assets/photos/metal-contacts-within-a-breadboard.webp
 - **作者**：Zeroping
 - **授權**：CC BY 4.0（[條款連結](https://creativecommons.org/licenses/by/4.0)）
 - **來源**：https://commons.wikimedia.org/wiki/File:Metal_contacts_within_a_breadboard.jpg
 - **下載日期**：2026-10-28
-- **位置**：/breadboard/assets/photos/metal-contacts-within-a-breadboard.webp（縮成寬 660 以內 WebP；原本直接連 Commons，App 離線看不到）
+- **位置**：/breadboard/assets/photos/metal-contacts-within-a-breadboard.webp（縮成寬 660 以內 WebP）
 
 ---
 
-## 維護指引
-
-如有圖片授權變更或新增/移除：
-
-1. 更新本檔案的圖片清單
-2. 同步修改 `js/module1.js` 中的 `PHOTOS` 陣列
-3. 重新下載圖片時請同樣保存來源 URL 與下載日期
-4. 若取代為其他授權，請確認新授權與本平台目前授權相容（CC BY-SA 4.0 為最寬鬆）
-
----
-
-最後更新：2026-10-28
+最後更新：2026-12-25

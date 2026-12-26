@@ -67,14 +67,14 @@
   <section class="panel">
     <h3>① WPILib 三大框架對比</h3>
     <p class="muted" style="margin-bottom:14px">FRC 程式有三種寫法，現在 90% 競爭隊伍用 Command-based。其他兩種是歷史。</p>
-    <table class="compare-table">
+    <div class="swipe" style="overflow-x:auto"><table class="compare-table">
       <thead><tr><th>框架</th><th>架構</th><th>適合</th><th>2026 狀態</th></tr></thead>
       <tbody>
         <tr><td>TimedRobot</td><td>類似 Arduino，loop() 每 20ms 執行</td><td>新手第一週入門、SimpleBot</td><td>仍可用，KOP 內建</td></tr>
         <tr><td>Iterative</td><td>State machine 寫法</td><td>—</td><td>⚠ 已淘汰，不推薦</td></tr>
         <tr class="best"><td>★ Command-based</td><td>Subsystem + Command + Trigger，CommandScheduler 驅動</td><td>所有競爭隊伍、複雜機構</td><td>主流（目前是 Commands v2）；WPILib 2027 測試版另外新增 Java 用的 Commands v3</td></tr>
       </tbody>
-    </table>
+    </table></div>
   </section>
 
   <section class="panel">
@@ -146,7 +146,7 @@ drive.<span class="fn">setDefaultCommand</span>(drive.<span class="fn">driveComm
   <section class="panel">
     <h3>④ Path Planning：PathPlanner vs Choreo</h3>
     <p class="muted" style="margin-bottom:14px">自動期（autonomous）的 15 秒，機器人要自己跑完整套路徑。兩大主流工具：</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px">
       <div style="background:#fff;border:2px solid var(--primary);border-radius:14px;padding:16px">
         <h4 style="font-size:16px;margin:0 0 8px;color:var(--primary-dark)">PathPlanner</h4>
         <p style="font-size:13px;color:var(--text-soft);line-height:1.7;margin:0">
@@ -187,7 +187,7 @@ drive.<span class="fn">setDefaultCommand</span>(drive.<span class="fn">driveComm
 
   <section class="panel">
     <h3>⑥ 三大除錯／儀表板介面定位</h3>
-    <table class="compare-table">
+    <div style="overflow-x:auto"><table class="compare-table">
       <thead><tr><th>工具</th><th>誰開發</th><th>2026 狀態</th></tr></thead>
       <tbody>
         <tr><td>SmartDashboard</td><td>WPILib（最古老）</td><td>陽春、已過時</td></tr>
@@ -195,7 +195,7 @@ drive.<span class="fn">setDefaultCommand</span>(drive.<span class="fn">driveComm
         <tr class="best"><td>★ Elastic</td><td>Gold872（Flutter 開源）</td><td>2023 後最流行，<strong>比賽 driver station 主流</strong></td></tr>
         <tr class="best"><td>★ AdvantageScope + AdvantageKit</td><td>Team 6328（Mechanical Advantage）</td><td><strong>日誌回放</strong>必備、2026 支援 unit-aware</td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p style="font-size:13px;color:var(--text-soft);margin-top:14px">建議：比賽 driver station 用 <strong>Elastic</strong>（精簡、快），開發中用 <strong>AdvantageScope</strong>（log replay 看 swerve module state 等）。</p>
   </section>
 

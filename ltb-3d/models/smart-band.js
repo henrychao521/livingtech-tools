@@ -82,13 +82,13 @@ export const meta = {
       key: 'board',
       label: '主機板',
       desc: '綠色電路板，裝有主控晶片、藍牙天線與加速度計。',
-      ex: [0, 0, -14]
+      ex: [0, 0, -14], pin: [3.5, 25.3, 2.5]
     },
     {
       key: 'battery',
       label: '鋰電池',
       desc: '鋁箔軟包充電電池，提供手環運作所需的電力。',
-      ex: [0, 0, -24]
+      ex: [0, 0, -24], pin: [6.3, 38.9, 0.5]
     },
     {
       key: 'vibrator',
@@ -97,16 +97,16 @@ export const meta = {
       ex: [0, 0, -35]
     },
     {
-      key: 'back',
-      label: '底殼',
-      desc: '貼近手腕的背蓋，中央設有讓感測光線通過的透明窗。',
-      ex: [0, 0, -47]
-    },
-    {
       key: 'ppg',
       label: '心率感測器',
       desc: '兩顆綠光發射燈與中央光感測器，用來量測脈搏血流。',
-      ex: [0, 0, -60]
+      ex: [0, 0, -47]
+    },
+    {
+      key: 'back',
+      label: '底殼',
+      desc: '貼近手腕的背蓋，中央設有讓感測光線通過的透明窗。',
+      ex: [0, 0, -60], pin: [-2.7, 26.3, -3.5]
     },
     {
       key: 'strap',
@@ -204,7 +204,7 @@ export function build(THREE) {
     // 背面四周黑色遮框（18.0 × 45.0 mm，中央開 13.4 × 30.8 mm 透視窗，z = 4.8 ~ 4.95）
     const maskGeo = createHollowBevelBox(18.0, 45.0, 6.0, 0.15, 13.4, 30.8, 1.4, 0);
     const maskMesh = new THREE.Mesh(maskGeo, maskMat);
-    maskMesh.position.set(0, BODY_CY, 4.8);
+    maskMesh.position.set(0, BODY_CY, 4.75); // 比玻璃背面多出 0.05，兩面不重疊
     group.add(maskMesh);
 
     // 下方電容觸控圓環記號（幾何環形，不含文字）
@@ -313,7 +313,7 @@ export function build(THREE) {
 
     // 螢幕下緣軟性排線（FPC 接腳折片）
     const fpcTab = new THREE.Mesh(new THREE.BoxGeometry(6.8, 2.4, 0.2), fpcMat);
-    fpcTab.position.set(0, 6.2, 3.6);
+    fpcTab.position.set(0, 6.2, 3.55);
     group.add(fpcTab);
 
     return group;
@@ -367,10 +367,10 @@ export function build(THREE) {
       group.add(boss);
     }
 
-    // 右側齊平感應側鍵金屬飾條（嚴格不超出 x = 10.0）
+    // 右側齊平感應側鍵金屬飾條（表面在 x = 10.05）
     const sideButtonGeo = createHollowBevelBox(0.35, 9.0, 0.15, 2.6, 0, 0, 0, 0.1);
     const sideButton = new THREE.Mesh(sideButtonGeo, metalTrimMat);
-    sideButton.position.set(9.825, BODY_CY, 0.3);
+    sideButton.position.set(9.875, BODY_CY, 0.3); // 比外殼凸出 0.05，兩面不重疊
     group.add(sideButton);
 
     // 上下錶帶固定槽內的金屬彈簧軸銷（y = 1.1 與 y = 45.9）

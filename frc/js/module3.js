@@ -4,7 +4,7 @@ const STEPS = [
     short: '定義',
     title: 'Define：問題定義 + 遊戲分析',
     desc: 'Kickoff 後立刻做：拆解今年遊戲規則、找出得分點、評估每種策略的「分數/秒」 ROI。決定機器人「要解決的核心問題」。',
-    deliverable: '策略一頁紙 (Strategy 1-Pager)：要解決的問題、目標排名、得分機制優先順序',
+    deliverable: '策略一頁紙（Strategy 1-Pager）：要解決的問題、目標排名、得分機制優先順序',
     tip: 'Team 254 用「Mock Tournament」模擬比賽，從旁觀者角度看哪些策略效益最高。',
     warn: '不要急著想機構！策略確定前所有 mechanism brainstorm 都是浪費。',
   },
@@ -20,7 +20,7 @@ const STEPS = [
     short: '構想',
     title: 'Ideate：腦力激盪 + 概念設計',
     desc: '每個 subsystem 至少想 3 個方案。畫草圖、做 quick sketch、用紙板做 mockup。子隊間 cross-pollinate。',
-    deliverable: 'Concept sketches (5+ 個 mechanism 變體) + 評分矩陣',
+    deliverable: 'Concept sketches（5+ 個 mechanism 變體） + 評分矩陣',
     tip: '用「Pugh chart」決策：列出評估指標（重量、可靠度、可製造、成本），逐項打分。',
     warn: '不要「愛上第一個想法」。沒比較就沒有最佳。',
   },
@@ -37,7 +37,7 @@ const STEPS = [
     title: 'Build：CAD + 製造 + 組裝',
     desc: '原型驗證 OK 後，CAD 出最終版 → CNC/銑床/3D 列印製造 → 組裝。同時電氣組接線、軟體組寫程式。',
     deliverable: 'CAD 圖（含工程圖標註）、BOM 清單、組裝程序',
-    tip: '頂尖隊伍如 254 用「設計凍結」(Design Freeze)：到某個時間點所有 CAD 不再改。否則無止盡修改會吃掉所有時間。',
+    tip: '頂尖隊伍如 254 用「設計凍結」（Design Freeze）：到某個時間點所有 CAD 不再改。否則無止盡修改會吃掉所有時間。',
     warn: '不要邊組裝邊改 CAD。一定要先有完整 CAD 再開始製造。',
   },
   {
@@ -94,7 +94,7 @@ function selectStep(i) {
     </div>
     <p style="font-size:15px;line-height:1.75;color:var(--text-soft);margin-bottom:14px">${s.desc}</p>
     <div style="background:var(--primary-light);border-left:4px solid var(--primary);padding:12px 16px;border-radius:0 10px 10px 0;margin-bottom:10px">
-      <strong style="color:var(--primary-dark)">📋 產出 (Deliverable)：</strong>${s.deliverable}
+      <strong style="color:var(--primary-dark)">📋 產出（Deliverable）：</strong>${s.deliverable}
     </div>
     <div class="step-tip"><strong>💡 頂尖隊伍經驗：</strong>${s.tip}</div>
     ${s.warn ? `<div class="step-warn"><strong>⚠️ 常見陷阱：</strong>${s.warn}</div>` : ''}

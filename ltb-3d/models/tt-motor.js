@@ -38,13 +38,16 @@ const MOTOR_RADIUS = 10.2;   // 130 馬達高 20.4 mm
 const MOTOR_FLAT = 7.7;      // 130 馬達寬 15.4 mm
 const MOTOR_TAIL_X = -44.0;  // 電源端子最尾端（馬達＋齒輪箱總長 70.0 mm）
 
-// 1:48 四組複式齒輪（模數 m = 0.36 mm，各對中心距精準齧合）
+// 1:48 四級減速：24/10 × 25/10 × 25/10 × 32/10 = 48（馬達軸上的主動小齒輪也是 10 齒）
+// 模數 m = 0.36 mm、末級 0.38 mm；相鄰兩輪的軸心距＝兩節圓半徑和（6.30、6.30、7.98 mm）
+// 第 1 組是冠齒輪，軸心和馬達軸同高（y = Y_SHAFT），小齒輪才會正對齒圈
 const GEAR_MODULE = 0.36;
+const PINION_TEETH = 10;
 const GEAR_SPECS = [
-  { x: -5.0, y: 29.9, bigTeeth: 20, smallTeeth: 10, bigZ0: -4.2, bigZ1: -2.2, smZ0: -2.2, smZ1: 0.2 },
-  { x: -0.3, y: 34.1, bigTeeth: 25, smallTeeth: 10, bigZ0: -2.2, bigZ1: 0.2, smZ0: 0.4, smZ1: 2.8 },
-  { x: 4.8, y: 29.0, bigTeeth: 30, smallTeeth: 10, bigZ0: 0.4, bigZ1: 2.8, smZ0: 3.0, smZ1: 5.6 },
-  { x: X_SHAFT, y: Y_SHAFT, bigTeeth: 32, smallTeeth: 0, bigZ0: 3.0, bigZ1: 5.6, smZ0: -5.6, smZ1: 3.0 }
+  { x: -5.0, y: Y_SHAFT, bigTeeth: 24, smallTeeth: 10, bigZ0: -4.2, bigZ1: -2.25, smZ0: -2.25, smZ1: 0.2 },
+  { x: 1.167, y: 33.789, bigTeeth: 25, smallTeeth: 10, bigZ0: -1.2, bigZ1: 0.2, smZ0: 0.4, smZ1: 2.8 },
+  { x: 4.593, y: 28.503, bigTeeth: 25, smallTeeth: 10, smMod: 0.38, bigZ0: 0.4, bigZ1: 2.8, smZ0: 3.0, smZ1: 5.6 },
+  { x: X_SHAFT, y: Y_SHAFT, bigTeeth: 32, smallTeeth: 0, bigMod: 0.38, bigZ0: 3.0, bigZ1: 5.6, smZ0: -5.6, smZ1: 3.0 }
 ];
 
 export const meta = {
@@ -65,19 +68,19 @@ export const meta = {
       key: 'tire',
       label: '輪胎',
       desc: '直徑 65 mm 黑色橡膠胎皮，外側有防滑胎紋並包覆黃色輪框。',
-      ex: [0, 0, 54]
+      ex: [0, 0, 54], pin: [-27.4, 16.2, 10]
     },
     {
       key: 'hub',
       label: '輪框',
       desc: '黃色塑膠輪框與六輻條結構，中央扁孔套合輸出軸帶動輪胎旋轉。',
-      ex: [0, 0, 20]
+      ex: [0, 0, 20], pin: [-4.5, 4.2, 22.6]
     },
     {
       key: 'cover_r',
       label: '右側殼',
       desc: '齒輪箱右半邊黃色中空外殼，設有輸出軸孔、安裝孔與齒輪定位槽。',
-      ex: [0, 0, 13]
+      ex: [0, 0, 13], pin: [-0.6, 33.1, -3.4]
     },
     {
       key: 'gears',
@@ -89,7 +92,7 @@ export const meta = {
       key: 'outshaft',
       label: '輸出軸',
       desc: '穿出左右兩側的雙扁輸出軸，與輪框扁孔卡合並同步傳遞動力。',
-      ex: [0, 0, -30]
+      ex: [0, 0, -30], pin: [-0.5, 2.7, -3.3]
     },
     {
       key: 'cover_l',
@@ -107,7 +110,7 @@ export const meta = {
       key: 'clip',
       label: '馬達固定帶',
       desc: '套在馬達本體上的黃色塑膠束帶，用來將直流馬達緊緊固定於齒輪箱。',
-      ex: [-56, 0, 0]
+      ex: [-56, 0, 0], pin: [-31.2, 30.1, -0.9]
     }
   ]
 };
@@ -182,7 +185,7 @@ export function build(THREE) {
   function createGearShape(teeth, mod, boreRadius, doubleDFlat) {
     const rPitch = (teeth * mod) / 2;
     const rOuter = rPitch + mod * 0.9;
-    const rRoot = Math.max(boreRadius + 0.6, rPitch - mod * 1.15);
+    const rRoot = Math.max(boreRadius + 0.35, rPitch - mod * 1.15);
     const shape = new THREE.Shape();
     const step = (Math.PI * 2) / teeth;
 
@@ -223,21 +226,22 @@ export function build(THREE) {
     group.name = 'tire';
     group.position.set(X_SHAFT, Y_SHAFT, 0);
 
-    // 胎體斷面（含內側卡住輪框凸緣的凹槽）
+    // 胎體斷面（含內側卡住輪框凸緣的凹槽）。點的順序決定面朝哪一邊：外圈往 +y 走、內圈往回走，面才會朝外；
+    // 反過來繞的話面會朝內，看不到靠近自己這一側的胎側
     const hw = WHEEL_WIDTH / 2; // 13.0 mm
     const profile = [
       new THREE.Vector2(25.0, -hw + 0.8),
-      new THREE.Vector2(25.0, -hw + 2.4),
-      new THREE.Vector2(26.3, -hw + 2.7),
-      new THREE.Vector2(26.3, hw - 2.7),
-      new THREE.Vector2(25.0, hw - 2.4),
-      new THREE.Vector2(25.0, hw - 0.8),
-      new THREE.Vector2(26.0, hw),
-      new THREE.Vector2(30.8, hw),
-      new THREE.Vector2(31.6, hw - 0.9),
-      new THREE.Vector2(31.6, -hw + 0.9),
-      new THREE.Vector2(30.8, -hw),
       new THREE.Vector2(26.0, -hw),
+      new THREE.Vector2(30.8, -hw),
+      new THREE.Vector2(31.6, -hw + 0.9),
+      new THREE.Vector2(31.6, hw - 0.9),
+      new THREE.Vector2(30.8, hw),
+      new THREE.Vector2(26.0, hw),
+      new THREE.Vector2(25.0, hw - 0.8),
+      new THREE.Vector2(25.0, hw - 2.4),
+      new THREE.Vector2(26.3, hw - 2.7),
+      new THREE.Vector2(26.3, -hw + 2.7),
+      new THREE.Vector2(25.0, -hw + 2.4),
       new THREE.Vector2(25.0, -hw + 0.8)
     ];
     const carcassGeo = new THREE.LatheGeometry(profile, 64);
@@ -282,15 +286,15 @@ export function build(THREE) {
     group.name = 'hub';
     group.position.set(X_SHAFT, Y_SHAFT, 0);
 
-    // 外輪緣圓筒與兩側卡榫凸緣
+    // 外輪緣圓筒：中段凸起（半徑 26.2）嵌在胎皮內側凹槽（半徑 26.3）裡，兩端留給胎唇（半徑 25.0）
     const rimProfile = [
       new THREE.Vector2(22.6, -11.4),
-      new THREE.Vector2(25.7, -11.4),
-      new THREE.Vector2(26.2, -10.5),
-      new THREE.Vector2(25.7, -9.6),
-      new THREE.Vector2(25.7, 9.6),
-      new THREE.Vector2(26.2, 10.5),
-      new THREE.Vector2(25.7, 11.4),
+      new THREE.Vector2(24.9, -11.4),
+      new THREE.Vector2(24.9, -10.5),
+      new THREE.Vector2(26.2, -10.2),
+      new THREE.Vector2(26.2, 10.2),
+      new THREE.Vector2(24.9, 10.5),
+      new THREE.Vector2(24.9, 11.4),
       new THREE.Vector2(22.6, 11.4),
       new THREE.Vector2(22.6, -11.4)
     ];
@@ -313,6 +317,7 @@ export function build(THREE) {
       bevelEnabled: true,
       bevelThickness: 0.25,
       bevelSize: 0.2,
+      bevelOffset: -0.2, // 倒角只往內收，雙扁孔才不會變小而卡進輸出軸
       bevelSegments: 2,
       curveSegments: 32
     });
@@ -482,6 +487,24 @@ export function build(THREE) {
     );
     group.add(collarMesh);
 
+    // 右側殼的輸出軸襯套（z = -2.9 ~ -0.1 mm）：外圍填滿殼孔，中間留孔讓軸轉動。
+    // 這一圈不能做在輸出軸上，否則拆開時軸往左抽出，它會穿過第 4 組大齒輪
+    if (side > 0) {
+      const bushShape = new THREE.Shape();
+      bushShape.absarc(0, 0, 3.55, 0, Math.PI * 2, false);
+      const bushHole = new THREE.Path();
+      bushHole.absarc(0, 0, SHAFT_RADIUS + 0.1, 0, Math.PI * 2, true);
+      bushShape.holes.push(bushHole);
+      const bushGeo = new THREE.ExtrudeGeometry(bushShape, {
+        depth: 2.8,
+        bevelEnabled: false,
+        curveSegments: 32
+      });
+      const bush = new THREE.Mesh(bushGeo, yellowPlasticMat);
+      bush.position.set(X_SHAFT, Y_SHAFT, Z_GB + GB_HALF_W - 3.0);
+      group.add(bush);
+    }
+
     // 內壁齒輪軸定位凹槽（供 3 支鋼軸插置）
     const pinPocketShape = new THREE.Shape();
     pinPocketShape.absarc(0, 0, 2.0, 0, Math.PI * 2, false);
@@ -504,37 +527,23 @@ export function build(THREE) {
       group.add(pocket);
     }
 
-    // 尾端半圓形馬達夾持定位座（x = -15.5 ~ -11.0 mm）
-    const socketLen = GB_BACK_X - GB_COLLAR_X;
+    // 尾端半圓形馬達夾持定位座（x = -15.5 ~ -11.0 mm）：右殼取 +Z 半圈、左殼取 -Z 半圈，
+    // 做成封閉的實心半圓環，拆開後從裡面或外面看都完整
     const socketOuter = 6.7;
     const socketInner = 5.1;
-    const socketGeo = new THREE.CylinderGeometry(
-      socketOuter,
-      socketOuter,
-      socketLen,
-      32,
-      1,
-      true,
-      side > 0 ? 0 : Math.PI,
-      Math.PI
-    );
-    socketGeo.rotateZ(-Math.PI / 2);
-    const socketWallGeo = new THREE.RingGeometry(
-      socketInner,
-      socketOuter,
-      32,
-      1,
-      side > 0 ? -Math.PI / 2 : Math.PI / 2,
-      Math.PI
-    );
-    const socketArc = new THREE.Mesh(socketGeo, yellowPlasticMat);
-    socketArc.position.set((GB_COLLAR_X + GB_BACK_X) / 2, Y_SHAFT, Z_GB);
-    group.add(socketArc);
-
-    const socketFace = new THREE.Mesh(socketWallGeo, yellowPlasticMat);
-    socketFace.rotation.y = -Math.PI / 2;
-    socketFace.position.set(GB_COLLAR_X, Y_SHAFT, Z_GB);
-    group.add(socketFace);
+    const socketShape = new THREE.Shape();
+    socketShape.absarc(0, 0, socketOuter, -Math.PI / 2, Math.PI / 2, false);
+    socketShape.absarc(0, 0, socketInner, Math.PI / 2, -Math.PI / 2, true);
+    socketShape.closePath();
+    const socketGeo = new THREE.ExtrudeGeometry(socketShape, {
+      depth: GB_BACK_X - GB_COLLAR_X,
+      bevelEnabled: false,
+      curveSegments: 32
+    });
+    socketGeo.rotateY(side > 0 ? -Math.PI / 2 : Math.PI / 2);
+    const socket = new THREE.Mesh(socketGeo, yellowPlasticMat);
+    socket.position.set(side > 0 ? GB_BACK_X : GB_COLLAR_X, Y_SHAFT, Z_GB);
+    group.add(socket);
 
     // 外殼上下邊緣扣合定位凸耳
     const tabGeo = new THREE.BoxGeometry(4.2, 1.3, 2.0);
@@ -562,54 +571,77 @@ export function build(THREE) {
       const boreR = isOutput ? SHAFT_RADIUS + 0.06 : 0.92;
       const flatHalf = isOutput ? SHAFT_FLAT + 0.05 : 0;
 
-      // 大齒輪本體
-      const bigShape = createGearShape(spec.bigTeeth, GEAR_MODULE, boreR, flatHalf);
       const bigDepth = spec.bigZ1 - spec.bigZ0;
-      const bigGeo = new THREE.ExtrudeGeometry(bigShape, {
-        depth: bigDepth,
-        bevelEnabled: true,
-        bevelThickness: 0.06,
-        bevelSize: 0.04,
-        bevelSegments: 1,
-        curveSegments: 32
-      });
-      const bigMesh = new THREE.Mesh(bigGeo, gearWhiteMat);
-      bigMesh.position.z = spec.bigZ0;
-      gearNode.add(bigMesh);
-
       if (i === 0) {
-        // 第 1 組大齒輪正面加上冠齒（面齒），與 130 馬達軸上主動小齒輪 90° 齧合
-        const crownTeeth = 20;
-        const crownR = 3.1;
-        const crownToothGeo = new THREE.BoxGeometry(0.45, 1.0, 0.75);
-        for (let c = 0; c < crownTeeth; c++) {
-          const a = (c / crownTeeth) * Math.PI * 2;
-          const ct = new THREE.Mesh(crownToothGeo, gearWhiteMat);
-          ct.position.set(Math.cos(a) * crownR, Math.sin(a) * crownR, spec.bigZ1 + 0.3);
-          ct.rotation.z = a + Math.PI / 2;
-          gearNode.add(ct);
+        // 第 1 組是冠齒輪：圓盤正面有一圈 24 個面齒（節圓半徑 4.32 mm），與馬達軸上的主動小齒輪垂直嚙合
+        const discShape = new THREE.Shape();
+        discShape.absarc(0, 0, 4.75, 0, Math.PI * 2, false);
+        const discHole = new THREE.Path();
+        discHole.absarc(0, 0, boreR, 0, Math.PI * 2, true);
+        discShape.holes.push(discHole);
+        const discGeo = new THREE.ExtrudeGeometry(discShape, { depth: bigDepth, bevelEnabled: false, curveSegments: 32 });
+        const disc = new THREE.Mesh(discGeo, gearWhiteMat);
+        disc.position.z = spec.bigZ0;
+        gearNode.add(disc);
+
+        // 面齒：由內（半徑 3.95）往外（4.70）等比例加寬，齒根寬、齒頂窄；底部埋進圓盤 0.05 mm
+        const rIn = 3.95;
+        const rOut = 4.70;
+        const toothH = 0.80;
+        const crownStep = (Math.PI * 2) / spec.bigTeeth;
+        const toothGeo = new THREE.BoxGeometry(rOut - rIn, 1, toothH);
+        const tp = toothGeo.attributes.position;
+        for (let v = 0; v < tp.count; v++) {
+          const r = tp.getX(v) + (rIn + rOut) / 2;
+          const half = r * crownStep * (tp.getZ(v) < 0 ? 0.24 : 0.12);
+          tp.setXYZ(v, r, tp.getY(v) < 0 ? -half : half, tp.getZ(v));
         }
+        toothGeo.computeVertexNormals();
+        for (let c = 0; c < spec.bigTeeth; c++) {
+          const tooth = new THREE.Mesh(toothGeo, gearWhiteMat);
+          tooth.name = 'crown-tooth';
+          tooth.position.z = spec.bigZ1 - 0.05 + toothH / 2;
+          tooth.rotation.z = c * crownStep;
+          gearNode.add(tooth);
+        }
+      } else {
+        // 第 2～4 組的大齒輪
+        const bigGeo = new THREE.ExtrudeGeometry(createGearShape(spec.bigTeeth, spec.bigMod || GEAR_MODULE, boreR, flatHalf), {
+          depth: bigDepth,
+          bevelEnabled: true,
+          bevelThickness: 0.06,
+          bevelSize: 0.04,
+          bevelOffset: -0.04, // 倒角只往內收，齒厚才不會變胖
+          bevelSegments: 1,
+          curveSegments: 32
+        });
+        const bigMesh = new THREE.Mesh(bigGeo, gearWhiteMat);
+        bigMesh.name = 'gear-big';
+        bigMesh.position.z = spec.bigZ0;
+        gearNode.add(bigMesh);
       }
 
       if (spec.smallTeeth > 0) {
         // 同軸小齒輪（前 3 組）
-        const smShape = createGearShape(spec.smallTeeth, GEAR_MODULE, boreR, 0);
+        const smShape = createGearShape(spec.smallTeeth, spec.smMod || GEAR_MODULE, boreR, 0);
         const smDepth = spec.smZ1 - spec.smZ0;
         const smGeo = new THREE.ExtrudeGeometry(smShape, {
           depth: smDepth,
           bevelEnabled: true,
           bevelThickness: 0.05,
           bevelSize: 0.03,
+          bevelOffset: -0.03,
           bevelSegments: 1,
           curveSegments: 32
         });
         const smMesh = new THREE.Mesh(smGeo, gearWhiteMat);
+        smMesh.name = 'gear-small';
         smMesh.position.z = spec.smZ0;
         gearNode.add(smMesh);
       } else {
-        // 第 4 組輸出齒輪的同軸階梯離合軸套（保留雙扁軸孔）
+        // 第 4 組輸出齒輪的同軸階梯離合軸套（保留雙扁軸孔；外半徑 3.05，讓第 3 組大齒輪轉得過去）
         const hubShape = new THREE.Shape();
-        hubShape.absarc(0, 0, 3.6, 0, Math.PI * 2, false);
+        hubShape.absarc(0, 0, 3.05, 0, Math.PI * 2, false);
         const hubHole = traceDoubleD(new THREE.Path(), boreR, flatHalf, true);
         hubShape.holes.push(hubHole);
         const hubDepth = spec.smZ1 - spec.smZ0;
@@ -623,12 +655,13 @@ export function build(THREE) {
         gearNode.add(hubMesh);
       }
 
+      gearNode.name = `stage-${i + 1}`;
       group.add(gearNode);
       gearMeshes.push(gearNode);
     }
 
-    // 前 3 組複式齒輪共用的固定鋼軸（Z 跨度 -15.1 ~ -3.5 mm）
-    const pinLen = 11.6;
+    // 前 3 組複式齒輪各自的固定鋼軸（長 14.2 mm，兩端插進左右殼內壁的定位凹槽）
+    const pinLen = 14.2;
     const pinGeo = new THREE.CylinderGeometry(0.88, 0.88, pinLen, 32);
     pinGeo.rotateX(Math.PI / 2);
     for (let i = 0; i < 3; i++) {
@@ -654,6 +687,7 @@ export function build(THREE) {
       bevelEnabled: true,
       bevelThickness: 0.25,
       bevelSize: 0.15,
+      bevelOffset: -0.15, // 倒角只往內收，軸徑維持 5.4 mm、雙扁厚 3.66 mm
       bevelSegments: 2,
       curveSegments: 32
     });
@@ -661,27 +695,29 @@ export function build(THREE) {
     shaftMesh.position.z = Z_GB - SHAFT_HALF_LEN + 0.25;
     group.add(shaftMesh);
 
-    // 穿過齒輪箱殼體處的圓柱軸承環（與外殼 3.55 mm 圓孔貼合）
+    // 穿過左側殼處的圓柱軸承環（與外殼 3.55 mm 圓孔貼合）；靠輪子那一圈做在右側殼上
     const bearingGeo = new THREE.CylinderGeometry(3.45, 3.45, 2.8, 32);
     bearingGeo.rotateX(Math.PI / 2);
-    for (const side of [-1, 1]) {
-      const bearing = new THREE.Mesh(bearingGeo, shaftWhiteMat);
-      bearing.position.z = Z_GB + side * (GB_HALF_W - 1.6);
-      group.add(bearing);
-    }
+    const bearing = new THREE.Mesh(bearingGeo, shaftWhiteMat);
+    bearing.position.z = Z_GB - (GB_HALF_W - 1.6);
+    group.add(bearing);
 
     return group;
   }
 
-  // 7. 直流馬達（motor）：130 型銀色馬達、尾蓋、電源端子與主動小齒輪
+  // 7. 直流馬達（motor）：130 型銀色馬達、尾蓋、電源端子，以及會轉的馬達軸與主動小齒輪
   function buildMotor() {
     const group = new THREE.Group();
     group.name = 'motor';
+    const rotor = new THREE.Group(); // 原點在馬達軸線上，繞 X 軸旋轉
+    rotor.name = 'rotor';
+    rotor.position.set(0, Y_SHAFT, Z_GB);
+    group.add(rotor);
 
-    // 馬達金屬主殼（雙扁橢圓柱，x = -40.5 ~ -15.5 mm）
+    // 馬達金屬主殼（雙扁橢圓柱，兩端倒角各 0.3 mm 含在 25 mm 裡，x = -40.5 ~ -15.5 mm，不插進殼尾定位座）
     const canShape = traceDoubleD(new THREE.Shape(), MOTOR_RADIUS, MOTOR_FLAT, false);
     const canGeo = new THREE.ExtrudeGeometry(canShape, {
-      depth: MOTOR_CAN_LEN,
+      depth: MOTOR_CAN_LEN - 0.6,
       bevelEnabled: true,
       bevelThickness: 0.3,
       bevelSize: 0.25,
@@ -690,7 +726,7 @@ export function build(THREE) {
     });
     canGeo.rotateY(Math.PI / 2);
     const canMesh = new THREE.Mesh(canGeo, motorSilverMat);
-    canMesh.position.set(GB_COLLAR_X - MOTOR_CAN_LEN, Y_SHAFT, Z_GB);
+    canMesh.position.set(GB_COLLAR_X - MOTOR_CAN_LEN + 0.3, Y_SHAFT, Z_GB);
     group.add(canMesh);
 
     // 前端塑膠/金屬定位凸台（伸入齒輪箱尾端座，x = -15.5 ~ -11.0 mm）
@@ -700,31 +736,34 @@ export function build(THREE) {
     frontBoss.position.set(GB_COLLAR_X + 2.25, Y_SHAFT, Z_GB);
     group.add(frontBoss);
 
-    // 馬達鋼軸（伸入齒輪箱至 x = -3.8 mm）
-    const mShaftLen = 12.2;
+    // 馬達鋼軸（伸入齒輪箱至 x = -8.25 mm，不碰到第 1 組的小齒輪）
+    const mShaftLen = 7.25;
     const mShaftGeo = new THREE.CylinderGeometry(1.0, 1.0, mShaftLen, 32);
     mShaftGeo.rotateZ(Math.PI / 2);
     const mShaft = new THREE.Mesh(mShaftGeo, steelMat);
-    mShaft.position.set(GB_COLLAR_X + mShaftLen / 2, Y_SHAFT, Z_GB);
-    group.add(mShaft);
+    mShaft.position.x = GB_COLLAR_X + mShaftLen / 2;
+    rotor.add(mShaft);
 
-    // 馬達軸端 10 齒主動小齒輪（x = -5.6 ~ -3.8 mm，與第 1 組冠齒輪齧合）
-    const pinionShape = createGearShape(10, GEAR_MODULE, 0.98, 0);
+    // 馬達軸端 10 齒主動小齒輪（x = -10.2 ~ -8.4 mm，壓在第 1 組冠齒輪的面齒上）
+    const pinionShape = createGearShape(PINION_TEETH, GEAR_MODULE, 0.98, 0);
     const pinionGeo = new THREE.ExtrudeGeometry(pinionShape, {
       depth: 1.8,
       bevelEnabled: true,
       bevelThickness: 0.05,
       bevelSize: 0.03,
+      bevelOffset: -0.03,
       bevelSegments: 1,
       curveSegments: 32
     });
     pinionGeo.rotateY(Math.PI / 2);
     const pinionMesh = new THREE.Mesh(pinionGeo, gearWhiteMat);
-    pinionMesh.position.set(-5.6, Y_SHAFT, Z_GB);
-    group.add(pinionMesh);
+    pinionMesh.name = 'pinion';
+    pinionMesh.position.x = -10.2;
+    rotor.add(pinionMesh);
 
-    // 尾端黑色塑膠端蓋（x = -43.0 ~ -40.5 mm）
-    const endbellShape = traceDoubleD(new THREE.Shape(), MOTOR_RADIUS - 0.15, MOTOR_FLAT - 0.15, false);
+    // 尾端黑色塑膠端蓋（x = -43.0 ~ -40.5 mm）；外形比金屬殼端面小 0.3 mm，
+    // 一樣大的話兩個面會交錯，交界處出現黑白鋸齒線
+    const endbellShape = traceDoubleD(new THREE.Shape(), MOTOR_RADIUS - 0.45, MOTOR_FLAT - 0.45, false);
     const endbellGeo = new THREE.ExtrudeGeometry(endbellShape, {
       depth: 2.5,
       bevelEnabled: true,
@@ -753,7 +792,7 @@ export function build(THREE) {
       group.add(tab);
     }
 
-    return group;
+    return { group, rotor };
   }
 
   // 8. 馬達固定帶（clip）：黃色塑膠束帶（套於馬達中段 x = -31.0 ~ -23.0 mm）
@@ -763,7 +802,8 @@ export function build(THREE) {
 
     const bandWidth = 8.0;
     const bandShape = traceDoubleD(new THREE.Shape(), MOTOR_RADIUS + 1.2, MOTOR_FLAT + 1.2, false);
-    const bandHole = traceDoubleD(new THREE.Path(), MOTOR_RADIUS + 0.08, MOTOR_FLAT + 0.08, true);
+    // 內孔＝馬達殼（含倒角外擴 0.25）＋固定帶自己的倒角 0.12＋間隙 0.05
+    const bandHole = traceDoubleD(new THREE.Path(), MOTOR_RADIUS + 0.42, MOTOR_FLAT + 0.42, true);
     bandShape.holes.push(bandHole);
 
     const bandGeo = new THREE.ExtrudeGeometry(bandShape, {
@@ -796,7 +836,7 @@ export function build(THREE) {
   const { group: gears, gearMeshes } = buildGears();
   const outshaft = buildOutshaft();
   const cover_l = buildGearboxHalf(-1);
-  const motor = buildMotor();
+  const { group: motor, rotor } = buildMotor();
   const clip = buildClip();
 
   root.add(tire, hub, cover_r, gears, outshaft, cover_l, motor, clip);
@@ -811,6 +851,16 @@ export function build(THREE) {
     motor,
     clip
   };
+
+  // 每個零件各用一份自己的材質（同一零件內仍共用），點選時才只會亮那一件
+  for (const part of Object.values(parts)) {
+    const own = new Map();
+    part.traverse((obj) => {
+      if (!obj.isMesh) return;
+      if (!own.has(obj.material)) own.set(obj.material, obj.material.clone());
+      obj.material = own.get(obj.material);
+    });
+  }
 
   // 記錄所有材質原始自發光設定，供 highlight() 安全還原
   const originalEmissive = new Map();
@@ -827,6 +877,22 @@ export function build(THREE) {
     }
   });
 
+  // 各組轉角是輸出軸的幾倍：由齒數比往前推，相鄰兩輪轉向相反 → [-20, 8, -3.2, 1]
+  // 起始角（phases）讓每一對嚙合的齒輪在軸心連線上「一邊是齒、另一邊是齒縫」
+  const ratios = [0, 0, 0, 1];
+  const phases = [0, 0, 0, 0];
+  for (let i = GEAR_SPECS.length - 2; i >= 0; i--) {
+    const a = GEAR_SPECS[i];
+    const b = GEAR_SPECS[i + 1];
+    ratios[i] = (-ratios[i + 1] * b.bigTeeth) / a.smallTeeth;
+    const dir = Math.atan2(b.y - a.y, b.x - a.x);
+    const uBig = ((dir + Math.PI - phases[i + 1]) * b.bigTeeth) / (Math.PI * 2);
+    phases[i] = dir - ((0.5 - uBig) * Math.PI * 2) / a.smallTeeth;
+  }
+  // 馬達小齒輪：24/10 再加速一次 → 48 倍；起始角讓它的齒縫對著冠齒輪最靠近馬達的那一齒
+  const pinionRatio = (-ratios[0] * GEAR_SPECS[0].bigTeeth) / PINION_TEETH;
+  const pinionPhase = ((Math.PI - phases[0]) * GEAR_SPECS[0].bigTeeth) / PINION_TEETH + Math.PI / PINION_TEETH;
+
   function set(key, value) {
     const num = Number(value);
     if (!Number.isFinite(num)) return;
@@ -837,11 +903,11 @@ export function build(THREE) {
       hub.rotation.z = rad;
       outshaft.rotation.z = rad;
 
-      // 依 1:48 齒數比連動內部齒輪旋轉（32/10、30/10、25/10）
-      gearMeshes[3].rotation.z = rad;
-      gearMeshes[2].rotation.z = -rad * 3.2;
-      gearMeshes[1].rotation.z = rad * 9.6;
-      gearMeshes[0].rotation.z = -rad * 24.0;
+      // 整條傳動鏈一起轉：輸出軸轉 1 圈，馬達軸轉 48 圈
+      gearMeshes.forEach((node, i) => {
+        node.rotation.z = phases[i] + rad * ratios[i];
+      });
+      rotor.rotation.x = pinionPhase + rad * pinionRatio;
     }
   }
 

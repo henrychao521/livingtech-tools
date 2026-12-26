@@ -65,7 +65,7 @@ window.SOURCES = {
 
   mechatronics: [
     { tag: 'ARDU', text: 'Arduino 官方文件（docs.arduino.cc）— 微控制器類比輸出說明頁。', url: 'https://docs.arduino.cc/learn/microcontrollers/analog-output/' },
-    { tag: 'CTRL', text: 'Åström & Murray《Feedback Systems: An Introduction for Scientists and Engineers》(Princeton, 開放取用) — 比例／微分控制與過度增益振盪的理論依據。', url: 'https://www.cds.caltech.edu/~murray/amwiki/' },
+    { tag: 'CTRL', text: 'Åström & Murray《Feedback Systems: An Introduction for Scientists and Engineers》（Princeton, 開放取用）— 比例／微分控制與過度增益振盪的理論依據。', url: 'https://www.cds.caltech.edu/~murray/amwiki/' },
     { tag: 'HCSR', text: 'HC-SR04 超音波模組 Datasheet — 量測範圍約 2–400 cm、波束角約 15°、盲區與時序規格。', url: 'https://www.handsontec.com/dataspecs/HC-SR04-Ultrasonic.pdf' },
     { tag: 'IPC', text: 'IPC/WHMA-A-620《Requirements and Acceptance for Cable and Wire Harness Assemblies》— 線纜與線束組裝的要求與允收標準。', url: 'https://www.ipc.org/' },
     { tag: 'CURR', text: '教育部十二年國教科技領域課程綱要 — 生 A-IV-5「日常科技產品的電與控制應用」、設 c-IV-1「能運用設計流程，實際設計並製作科技產品以解決問題」；3 下統整專題「自動化裝置」。', url: 'https://cirn.k12ea.gov.tw/' },
@@ -206,7 +206,7 @@ function _renderSourcesBlock(toolId) {
 
   const section = document.createElement('section');
   section.className = 'sources-section';
-  section.style.cssText = 'background:#0F172A;color:#CBD5E1;padding:28px 22px;margin:36px auto;border-radius:14px;font-size:13px;line-height:1.8;max-width:1200px';
+  section.style.cssText = 'background:#0F172A;color:#CBD5E1;padding:28px 22px;margin:36px auto;border-radius:14px;font-size:13px;line-height:1.8;max-width:1200px;overflow-wrap:anywhere';
 
   const li = all.map((s, i) => {
     const linkText = s.url
@@ -219,7 +219,7 @@ function _renderSourcesBlock(toolId) {
     <details>
       <summary style="cursor:pointer;font-size:15px;font-weight:700;color:#FBBF24;list-style:none">📚 資料來源與延伸閱讀（點此展開 ${all.length} 條）</summary>
       <ol style="padding-left:0;margin-top:14px;list-style:none">${li}</ol>
-      <p style="margin-top:14px;font-size:12px;color:#64748B">📝 教學內容為「教師示範用簡化版」，實際操作仍應以教師現場示範、廠商隨機文件、勞安署正式規範為準。對任何內容有疑慮，歡迎開 <a href="https://github.com/henrychao521/livingtech-tools/issues" target="_blank" rel="noopener" style="color:#93C5FD">GitHub Issue</a>。</p>
+      <p style="margin-top:14px;font-size:12px;color:#64748B">📝 教學內容為「教師示範用簡化版」，實際操作仍應以教師現場示範、廠商隨機文件、職業安全衛生署（職安署）的規範為準。內容有疑問，請用本頁最下方的信箱告訴我們。</p>
     </details>
   `;
   return section;

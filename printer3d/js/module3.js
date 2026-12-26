@@ -2,10 +2,10 @@
 const STEPS = [
   { title: '建模 / 取得 STL', desc: '從 Tinkercad、Fusion 360、Blender 等軟體匯出 STL 檔案，或從 Thingiverse、Printables 下載現成模型。', tip: 'STL 檔本身沒有顏色與材質資訊，只記錄三角面。', warn: null, anim: 'stl' },
   { title: '匯入切片軟體', desc: '常用切片軟體：Cura（免費）、PrusaSlicer（免費）、Bambu Studio。把 STL 拖入軟體，選擇你的印表機型號。', tip: '確認模型擺放方向：底面要平、避免懸空。', warn: null, anim: 'slicer' },
-  { title: '調整切片參數', desc: '層高（0.2mm 標準）、填充密度（15–20% 一般、約 50% 結構件、80% 以上只用在特別要求強度的零件）、列印速度（50–100mm/s）、支撐（懸空角度 > 45° 才需要）。', tip: '初學者：使用內建「PLA 標準」配置即可。', warn: null, anim: 'params' },
+  { title: '調整切片參數', desc: '層高（0.2 mm 標準）、填充密度（15–20% 一般、約 50% 結構件、80% 以上只用在特別要求強度的零件）、列印速度（50–100 mm/s）、支撐（懸空角度 > 45° 才需要）。', tip: '初學者：使用內建「PLA 標準」配置即可。', warn: null, anim: 'params' },
   { title: '匯出 G-code', desc: '切片完成後匯出 .gcode 檔，存到 SD 卡或透過 Wi-Fi / USB 傳給印表機。預估時間和耗材重量會顯示在切片軟體中。', tip: '檔名要避免中文與空格，部分機型不認得。', warn: null, anim: 'gcode' },
   { title: '預熱噴頭與熱床', desc: 'PLA：噴頭 200°C / 熱床 60°C\nPETG：噴頭 240°C / 熱床 85°C\nABS：噴頭 250°C / 熱床 100°C\n預熱完成才進行校正——熱脹冷縮會改變高度。', tip: '可在切片時順便預熱，等到列印開始溫度也達標。', warn: '預熱後噴頭與熱床都很燙，校正時手只拿紙，不要碰噴嘴、加熱塊與熱床表面。', anim: 'heat' },
-  { title: '熱床校正', desc: '預熱完成後 → 將噴頭手動移到四角 → 用 A4 紙確認摩擦阻力 → 微調螺絲。某些機型有自動調平（auto bed leveling）。', tip: 'A4 紙能略微通過、有阻力是最佳距離（約 0.1mm）。', warn: '校正不準是「首層失敗」最大原因。', anim: 'calibrate' },
+  { title: '熱床校正', desc: '預熱完成後 → 將噴頭手動移到四角 → 用 A4 紙確認摩擦阻力 → 微調螺絲。某些機型有自動調平（auto bed leveling）。', tip: 'A4 紙能略微通過、有阻力是最佳距離（約 0.1 mm）。', warn: '校正不準是「首層失敗」最大原因。', anim: 'calibrate' },
   { title: '開始列印 ＆ 觀察首層', desc: '前 3–5 層是關鍵。守在機台旁觀察：線材有沒有黏熱床？有沒有跑位？有沒有漏層、缺料？', tip: '首層 OK 後就可以放心離開（但仍要定期巡視）。', warn: null, anim: 'print' },
   { title: '取件 ＆ 後處理', desc: '等熱床冷卻到 < 40°C → 用鏟刀斜插底部撬起 → 移除支撐結構 → 用銼刀或砂紙修平接縫 → 必要時噴漆/上色。', tip: 'PLA 可用 400→1000 號砂紙沾水由粗到細研磨，表面會更平滑。', warn: '熱床還燙的時候強拔會傷模型也傷熱床。', anim: 'remove' },
 ];
@@ -56,9 +56,9 @@ function renderAnim(type) {
       </g>
       <!-- 右側參數面板 -->
       <rect x="270" y="50" width="100" height="110" fill="#0f172a"/>
-      <text x="280" y="65" font-size="8" fill="#94a3b8" font-family="Inter">層高 0.2mm</text>
+      <text x="280" y="65" font-size="8" fill="#94a3b8" font-family="Inter">層高 0.2 mm</text>
       <text x="280" y="80" font-size="8" fill="#94a3b8" font-family="Inter">填充 20%</text>
-      <text x="280" y="95" font-size="8" fill="#94a3b8" font-family="Inter">速度 60mm/s</text>
+      <text x="280" y="95" font-size="8" fill="#94a3b8" font-family="Inter">速度 60 mm/s</text>
       <text x="280" y="110" font-size="8" fill="#94a3b8" font-family="Inter">材料 PLA</text>
       <rect x="280" y="125" width="80" height="20" rx="3" fill="#06b6d4"/>
       <text x="320" y="139" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">切片</text>
@@ -69,7 +69,7 @@ function renderAnim(type) {
       <!-- 三個參數對比視覺 -->
       <g>
         <rect x="20" y="40" width="100" height="120" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
-        <text x="70" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" font-family="Noto Sans TC">層高 0.1mm</text>
+        <text x="70" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" font-family="Noto Sans TC">層高 0.1 mm</text>
         <!-- 細密層紋 -->
         <g stroke="#8b5cf6" stroke-width=".8">
           ${Array.from({length: 22}, (_, i) => `<line x1="35" y1="${75 + i*3.5}" x2="105" y2="${75 + i*3.5}"/>`).join('')}
@@ -78,7 +78,7 @@ function renderAnim(type) {
       </g>
       <g>
         <rect x="150" y="40" width="100" height="120" rx="6" fill="#ecfdf5" stroke="#86efac"/>
-        <text x="200" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d" font-family="Noto Sans TC">層高 0.2mm</text>
+        <text x="200" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d" font-family="Noto Sans TC">層高 0.2 mm</text>
         <g stroke="#8b5cf6" stroke-width="1.2">
           ${Array.from({length: 12}, (_, i) => `<line x1="165" y1="${75 + i*7}" x2="235" y2="${75 + i*7}"/>`).join('')}
         </g>
@@ -86,7 +86,7 @@ function renderAnim(type) {
       </g>
       <g>
         <rect x="280" y="40" width="100" height="120" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
-        <text x="330" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e" font-family="Noto Sans TC">層高 0.3mm</text>
+        <text x="330" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e" font-family="Noto Sans TC">層高 0.3 mm</text>
         <g stroke="#8b5cf6" stroke-width="2">
           ${Array.from({length: 8}, (_, i) => `<line x1="295" y1="${78 + i*11}" x2="365" y2="${78 + i*11}"/>`).join('')}
         </g>
@@ -109,7 +109,7 @@ function renderAnim(type) {
       <text x="50" y="146" font-size="8" fill="#86efac" font-family="monospace">G1 X40 Y160 E6.5</text>
       <text x="50" y="159" font-size="8" fill="#86efac" font-family="monospace">G1 Z0.4 ; 下一層</text>
       <text x="50" y="172" font-size="8" fill="#65a30d" font-family="monospace">; ... 8421 行</text>
-      <text x="50" y="185" font-size="8" fill="#fbbf24" font-family="monospace">; 預估 2h 38m</text>
+      <text x="50" y="185" font-size="8" fill="#fbbf24" font-family="monospace">; 預估 2h 38 m</text>
       <!-- SD 卡或 USB -->
       <g transform="translate(280,80)">
         <rect x="0" y="0" width="50" height="60" rx="3" fill="#1f2937"/>
@@ -139,7 +139,7 @@ function renderAnim(type) {
       <text x="146" y="118" text-anchor="start" font-size="8" fill="#475569" font-family="Noto Sans TC">A4 紙</text>
       <!-- 標示間距 -->
       <line x1="60" y1="125" x2="60" y2="113" stroke="#16a34a" stroke-width=".5"/>
-      <text x="50" y="108" font-size="8" fill="#16a34a" font-weight="700">0.1mm</text>
+      <text x="50" y="108" font-size="8" fill="#16a34a" font-weight="700">0.1 mm</text>
       <!-- 校正螺絲（四角）-->
       <g transform="translate(60,140)">
         <circle cx="0" cy="0" r="6" fill="#94a3b8"/>
@@ -236,7 +236,7 @@ function renderAnim(type) {
       <rect x="40" y="20" width="320" height="32" rx="6" fill="#0a2a0a"/>
       <text x="60" y="40" font-size="11" fill="#3aff6a" font-family="monospace">▶ PRINTING</text>
       <text x="200" y="40" font-size="11" fill="#3aff6a" font-family="monospace">42%</text>
-      <text x="290" y="40" font-size="11" fill="#3aff6a" font-family="monospace">1h 23m</text>
+      <text x="290" y="40" font-size="11" fill="#3aff6a" font-family="monospace">1h 23 m</text>
       <rect x="40" y="56" width="320" height="6" rx="2" fill="#1e293b"/>
       <rect x="40" y="56" width="135" height="6" rx="2" fill="#06b6d4"/>
       <text x="200" y="206" text-anchor="middle" font-size="11" fill="#444" font-family="Noto Sans TC">首層最關鍵 → 守在旁邊觀察</text>
@@ -483,7 +483,7 @@ window.selectStep = selectStep; window.markDone = markDone;
         <span style="color:#64748b">估算時間</span><strong style="color:var(--accent,#7c3aed)">${timeStr}</strong>
       </div>
       <div style="margin-top:12px;background:#ede9fe;border-radius:8px;padding:10px;font-size:12px;color:#5b21b6">
-        💡 ${lh.mm === '0.10' ? '精細層高表面最光滑，但耗時最長。用於展示品或需要精緻外觀的零件。' : lh.mm === '0.30' ? '快速列印省時間，層紋較明顯。適合結構測試版本或不需要精緻表面的零件。' : '0.2mm 是最常見的標準設定，平衡品質與速度。大多數情況下使用此設定。'}
+        💡 ${lh.mm === '0.10' ? '精細層高表面最光滑，但耗時最長。用於展示品或需要精緻外觀的零件。' : lh.mm === '0.30' ? '快速列印省時間，層紋較明顯。適合結構測試版本或不需要精緻表面的零件。' : '0.2 mm 是最常見的標準設定，平衡品質與速度。大多數情況下使用此設定。'}
       </div>`;
     drawSlice();
   }
@@ -498,8 +498,9 @@ if (typeof Interactions !== 'undefined') {
   Interactions.SequencePuzzle({
     container: '#seq-puzzle',
     items: STEPS.map(s => s.title),
-    // 2026-11 審查：預熱其實可以和切片同時進行，但排序題只認一種順序，題目先講清楚以哪個順序為準
-    title: '把打亂的步驟排回上方教學的順序（先完成切片、匯出，再預熱、校正）',
+    title: '把打亂的步驟排回可行的順序（預熱可以和切片同時進行）',
+    // 預熱（第 5 步）只要在匯入切片軟體之後；校正（第 6 步）要等 G-code 匯出、預熱都完成
+    after: { 4: [1], 5: [3, 4] },
     onComplete: () => {
       try {
         const k = 'printer3d_progress_v1';

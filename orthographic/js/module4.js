@@ -49,6 +49,8 @@ const camera = new THREE.PerspectiveCamera(32, 1, 1, 3000);
 camera.up.set(0, 0, 1);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enablePan = false;
+/* 一般滾輪留給捲頁，按住 Ctrl 或 Command 再滾才縮放 */
+host.addEventListener('wheel', e => { if (e.isTrusted && !e.ctrlKey && !e.metaKey) e.stopPropagation(); }, { capture: true, passive: true });
 const group = new THREE.Group(); scene.add(group);
 const grid = new THREE.GridHelper(200, 20, 0x334155, 0x1E293B); grid.rotation.x = Math.PI / 2; scene.add(grid);
 
@@ -122,22 +124,31 @@ function setShape(id) {
   const o = LIB.objects[id];
   document.getElementById('info').innerHTML = `<strong>${o.name}</strong>（${LEVELS[o.level]}，寬 ${o.size[0]}、深 ${o.size[1]}、高 ${o.size[2]} mm）：${o.desc}<br><span style="color:#1E1B4B">👀 ${HINTS[id] || ''}</span>`;
   show3D(id); drawViews();
-  const p = loadP(); p.module4 = true; p['module4_' + id] = true; saveP(p);
 }
+/* 換過物件、轉過 3D、切過六視圖或投影線才算完成；以前開頁顯示預設物件時就記完成，學生什麼都沒做也會打勾（2026-12-26） */
+function markDone() {
+  const p = loadP();
+  if (p.module4 && p['module4_' + cur]) return;
+  p.module4 = true; p['module4_' + cur] = true; saveP(p);
+}
+let turning = false;                       /* change 在程式自己擺鏡頭、慣性滑行時也會發，手指按著的時候才算 */
+controls.addEventListener('start', () => { turning = true; });
+controls.addEventListener('end', () => { turning = false; });
+controls.addEventListener('change', () => { if (turning) markDone(); });
 
 /* 物件選單：依難度分組 */
 (function buildPicker() {
   const wrap = document.getElementById('m4-picker');
   wrap.innerHTML = [1, 2, 3, 4].map(lv => `<div class="m4-lv"><span class="m4-lv-t lv${lv}">${LEVELS[lv]}</span>` +
     LIB.order.filter(id => LIB.objects[id].level === lv).map(id => `<button type="button" class="m4-obj" data-s="${id}">${LIB.objects[id].name}</button>`).join('') + '</div>').join('');
-  wrap.querySelectorAll('.m4-obj').forEach(b => b.addEventListener('click', () => { setShape(b.dataset.s); if (typeof SoundFX !== 'undefined') SoundFX.click(); }));
+  wrap.querySelectorAll('.m4-obj').forEach(b => b.addEventListener('click', () => { setShape(b.dataset.s); markDone(); if (typeof SoundFX !== 'undefined') SoundFX.click(); }));
 })();
 document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
   mode = b.dataset.mode;
   document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('active', x === b));
-  drawViews();
+  drawViews(); markDone();
 }));
-document.getElementById('m4-proj').addEventListener('change', drawViews);
+document.getElementById('m4-proj').addEventListener('change', () => { drawViews(); markDone(); });
 document.getElementById('btn-reset').addEventListener('click', () => frameCamera(true));
 
 let rsT = 0;

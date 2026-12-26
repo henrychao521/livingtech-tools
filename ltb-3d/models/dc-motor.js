@@ -72,24 +72,26 @@ export const meta = {
   controls: [
     { key: 'angle', label: '轉子轉角', min: 0, max: 360, step: 1, value: 0, unit: '°' }
   ],
+  // 拆開量（ex）：全長要在原本 38 mm 的 3 倍以內。轉軸最長，只抽出一段，尾端留在鋼殼的軸孔裡；
+  // 線圈的 10 不能再縮，再小就和鐵心疊在一起
   parts: [
     {
       key: 'case',
       label: '鋼殼',
       desc: '中空扁圓形鍍鋅鋼殼，保護內部磁鐵與轉子，並形成磁路導磁外框。',
-      ex: [42, 0, 0]
+      ex: [39.5, 0, 0]
     },
     {
       key: 'magnets',
       label: '永久磁鐵',
-      desc: '貼附在鋼殼上下內壁的兩片弧形磁鐵，提供轉子旋轉所需的穩定磁場。',
-      ex: [24, 0, 0]
+      desc: '貼附在鋼殼左右兩側圓弧內壁的兩片弧形磁鐵，提供轉子旋轉所需的穩定磁場。',
+      ex: [22.5, 0, 0], pin: [-7.5, 5.4, 7.3]
     },
     {
       key: 'core',
       label: '轉子鐵心',
       desc: '三極 T 字形矽鋼片疊壓鐵心，用來集中線圈磁力線並減少渦流損耗。',
-      ex: [0, 0, 0]
+      ex: [0, 0, 0], pin: [0.2, 4.6, 2.5]
     },
     {
       key: 'coils',
@@ -101,25 +103,25 @@ export const meta = {
       key: 'shaft',
       label: '轉軸',
       desc: '貫穿轉子與前後軸承的直徑 2 mm 鋼軸，將馬達旋轉動力輸出到外部。',
-      ex: [68, 0, 0]
+      ex: [55, 0, 0], pin: [7.9, 0.5, 0.8]
     },
     {
       key: 'commutator',
       label: '換向器',
       desc: '由三片彼此絕緣的銅片組成，隨轉子旋轉並配合電刷切換電流方向。',
-      ex: [-8, 0, 0]
+      ex: [-6, 0, 0]
     },
     {
       key: 'brushes',
       label: '電刷與端子',
       desc: '兩片彈性銅片電刷與後方接線端子，將外部電源的電流傳導至換向器。',
-      ex: [-16, 0, 0]
+      ex: [-12.5, 0, 0], pin: [-10, 1, 3.6]
     },
     {
       key: 'cap',
       label: '尾蓋',
       desc: '白色塑膠尾蓋，固定電刷端子、支撐轉軸後端軸承並封閉馬達尾部。',
-      ex: [-28, 0, 0]
+      ex: [-22, 0, 0]
     }
   ]
 };
@@ -291,7 +293,7 @@ export function build(THREE) {
     return group;
   }
 
-  // 2. 永久磁鐵（magnets）：上下兩片貼附鋼殼內壁的弧形鐵氧體磁鐵
+  // 2. 永久磁鐵（magnets）：左右兩片貼附鋼殼圓弧內壁的弧形鐵氧體磁鐵（上下平面側不放磁鐵）
   function buildMagnets() {
     const group = new THREE.Group();
     group.name = 'magnets';
@@ -303,26 +305,22 @@ export function build(THREE) {
       roughness: 0.75
     });
 
-    // 外輪廓預留 0.10 mm 倒角空間，使擠出後恰好貼合鋼殼內壁（9.20 / 6.70）
+    // 外輪廓預留 0.10 mm 倒角空間，使擠出後恰好貼合鋼殼圓弧內壁（半徑 9.20）
+    // 每片涵蓋 ±45°，上下緣高 ±6.5 mm，在鋼殼平面內壁（±6.75 mm）以內
     const bevel = 0.10;
     const outR = 9.20 - bevel;
-    const outHalfH = 6.70 - bevel;
     const inR = 5.65 + bevel;
-    const spanStart = (36 * Math.PI) / 180;
-    const spanEnd = Math.PI - spanStart;
-    const flatTheta = Math.asin(outHalfH / outR);
-    const zFlat = Math.sqrt(outR * outR - outHalfH * outHalfH);
+    const spanStart = (-45 * Math.PI) / 180;
+    const spanEnd = -spanStart;
 
-    const topShape = new THREE.Shape();
-    topShape.moveTo(inR * Math.cos(spanStart), inR * Math.sin(spanStart));
-    topShape.lineTo(outR * Math.cos(spanStart), outR * Math.sin(spanStart));
-    topShape.absarc(0, 0, outR, spanStart, flatTheta, false);
-    topShape.lineTo(-zFlat, outHalfH);
-    topShape.absarc(0, 0, outR, Math.PI - flatTheta, spanEnd, false);
-    topShape.lineTo(inR * Math.cos(spanEnd), inR * Math.sin(spanEnd));
-    topShape.absarc(0, 0, inR, spanEnd, spanStart, true);
+    const sideShape = new THREE.Shape();
+    sideShape.moveTo(inR * Math.cos(spanStart), inR * Math.sin(spanStart));
+    sideShape.lineTo(outR * Math.cos(spanStart), outR * Math.sin(spanStart));
+    sideShape.absarc(0, 0, outR, spanStart, spanEnd, false);
+    sideShape.lineTo(inR * Math.cos(spanEnd), inR * Math.sin(spanEnd));
+    sideShape.absarc(0, 0, inR, spanEnd, spanStart, true);
 
-    const magGeo = new THREE.ExtrudeGeometry(topShape, {
+    const magGeo = new THREE.ExtrudeGeometry(sideShape, {
       depth: (MAGNET_X_MAX - MAGNET_X_MIN) - 2 * bevel,
       bevelEnabled: true,
       bevelThickness: bevel,
@@ -332,14 +330,13 @@ export function build(THREE) {
     });
     magGeo.rotateY(Math.PI / 2);
 
-    const topMagnet = new THREE.Mesh(magGeo, magnetMat);
-    topMagnet.position.x = MAGNET_X_MIN + bevel;
-    group.add(topMagnet);
-
-    const bottomMagnet = new THREE.Mesh(magGeo, magnetMat);
-    bottomMagnet.rotation.x = Math.PI;
-    bottomMagnet.position.x = MAGNET_X_MIN + bevel;
-    group.add(bottomMagnet);
+    // 截面轉到 x 軸方向後，第一片在 -Z 側；第二片繞 x 軸轉 180° 到 +Z 側
+    for (const turn of [0, Math.PI]) {
+      const magnet = new THREE.Mesh(magGeo, magnetMat);
+      magnet.rotation.x = turn;
+      magnet.position.x = MAGNET_X_MIN + bevel;
+      group.add(magnet);
+    }
 
     return group;
   }
@@ -476,7 +473,7 @@ export function build(THREE) {
 
     // 漆包銅線單層線圈環（含單段斜角倒角模擬線徑），堆疊 4 層呈現纏繞質感
     const wireRingShape = createRoundedRectPath(coilLen - 0.20, 3.30, 0.70, coilCenterX, 0, false);
-    wireRingShape.holes.push(createRectPath(7.35, 2.50, coilCenterX, 0, true));
+    wireRingShape.holes.push(createRectPath(7.55, 2.70, coilCenterX, 0, true)); // 內緣收在絕緣護套裡面，不和護套內壁疊在同一面
     const wireRingGeo = new THREE.ExtrudeGeometry(wireRingShape, {
       depth: 0.16,
       bevelEnabled: true,
@@ -487,9 +484,10 @@ export function build(THREE) {
     });
     wireRingGeo.rotateX(Math.PI / 2);
 
-    // 連接到換向器的短引線（位於 x = -5.6 ~ -4.6）
-    const leadGeo = new THREE.CylinderGeometry(0.16, 0.16, 1.0, 32);
-    leadGeo.rotateZ(Math.PI / 2);
+    // 引線：每個線圈的頭、尾各一條，接到兩側相鄰換向片的接線勾（勾在極中心兩側各 60° 的槽口）
+    const leadR = 0.13;
+    const leadFrom = [-5.25, 2.57, 1.30]; // 線圈最內層的端部
+    const leadTo = [COMM_X_MAX - 0.05, 1.30, 2.00]; // 接線勾朝鐵心的那一面
 
     for (let k = 0; k < POLE_COUNT; k++) {
       const poleCoil = new THREE.Group();
@@ -508,9 +506,15 @@ export function build(THREE) {
         poleCoil.add(ring);
       }
 
-      const lead = new THREE.Mesh(leadGeo, copperMat);
-      lead.position.set(COIL_X_MIN + 0.5, 2.48, 0.35);
-      poleCoil.add(lead);
+      for (const side of [-1, 1]) {
+        const from = new THREE.Vector3(leadFrom[0], leadFrom[1], side * leadFrom[2]);
+        const to = new THREE.Vector3(leadTo[0], leadTo[1], side * leadTo[2]);
+        const dir = to.clone().sub(from);
+        const lead = new THREE.Mesh(new THREE.CylinderGeometry(leadR, leadR, dir.length(), 16), copperMat);
+        lead.position.copy(from).add(to).multiplyScalar(0.5);
+        lead.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+        poleCoil.add(lead);
+      }
 
       group.add(poleCoil);
     }
@@ -577,13 +581,14 @@ export function build(THREE) {
     group.add(hubMesh);
 
     // 三片彼此絕緣的銅片（每片涵蓋 106° 圓弧，留 14° 絕緣間隙）
+    // 片中心對著兩極之間的槽、縫對準極中心：磁鐵與電刷都在左右兩側，極轉到正對磁鐵時才換向
     const segArc = (106 * Math.PI) / 180;
     const segRIn = 2.05;
     const segROut = 2.45;
     const segLen = 3.0; // x = -9.6 ~ -6.6
 
     for (let k = 0; k < POLE_COUNT; k++) {
-      const aCenter = Math.PI / 2 + (k * 2 * Math.PI) / POLE_COUNT;
+      const aCenter = Math.PI / 2 + ((k + 0.5) * 2 * Math.PI) / POLE_COUNT;
       const aStart = aCenter - segArc / 2;
       const aEnd = aCenter + segArc / 2;
 
@@ -648,7 +653,7 @@ export function build(THREE) {
 
     // 內部彎折固定座與彈性電刷臂
     const mountGeo = new THREE.BoxGeometry(2.4, 3.2, 0.45);
-    const fingerGeo = new THREE.BoxGeometry(4.6, 0.85, 0.24);
+    const fingerGeo = new THREE.BoxGeometry(5.6, 0.85, 0.24); // 兩端分別接到固定座與換向片
 
     for (const side of [-1, 1]) {
       const zTab = side * 5.8;

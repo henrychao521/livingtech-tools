@@ -15,7 +15,7 @@ function saveP(p) { localStorage.setItem(PK, JSON.stringify(p)); }
 const rowsEl = document.getElementById('rows');
 CRITERIA.forEach((c, i) => {
   const tr = document.createElement('tr');
-  tr.innerHTML = `<td style="text-align:left;font-weight:600">${c.name}</td>
+  tr.innerHTML = `<td style="text-align:left;font-weight:600;min-width:6.5em">${c.name}</td>
     <td><input type="number" min="1" max="5" data-r="${i}" data-c="w" value="${c.weight}"></td>
     <td><input type="number" min="1" max="5" data-r="${i}" data-c="A" value="${c.A}"></td>
     <td><input type="number" min="1" max="5" data-r="${i}" data-c="B" value="${c.B}"></td>

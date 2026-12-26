@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/style.css">
 <link rel="stylesheet" href="../../css/svg-effects.css">
-<link rel="stylesheet" href="../css/structure.css?v=2">
+<link rel="stylesheet" href="../css/structure.css?v=3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏗️%3C/text%3E%3C/svg%3E">
 </head>
 <body data-tool="structure" class="structure-theme">
@@ -29,7 +29,7 @@
     <div>
       <span class="module-step" style="background:var(--primary-light);color:var(--primary-dark)">MODULE 03 ★ 核心</span>
       <h2>橋梁設計實驗室</h2>
-      <p class="muted">基礎模式：5 種橋型 FEM 三色分析 + Matter.js 崩塌動畫；進階挑戰：自由畫節點桿件設計。</p>
+      <p class="muted">基礎模式：5 種橋型，用顏色看每根桿件受拉或受壓，還能看崩塌動畫。進階挑戰：自己畫節點與桿件。</p>
     </div>
   </div>
 
@@ -79,10 +79,10 @@
       <div class="material-select-row">
         <label>桿件材料</label>
         <select id="g-material">
-          <option value="steel">🔩 鋼 Steel（E=200GPa，250MPa）</option>
-          <option value="wood">🪵 木材 Wood（E=12GPa，30MPa）</option>
-          <option value="bamboo">🎋 竹子 Bamboo（E=17GPa，80MPa）</option>
-          <option value="concrete">🧱 混凝土 Concrete（E=30GPa，抗壓 25MPa／抗拉約 2MPa）</option>
+          <option value="steel">🔩 鋼 Steel（E=200 GPa，250 MPa）</option>
+          <option value="wood">🪵 木材 Wood（E=12 GPa，30 MPa）</option>
+          <option value="bamboo">🎋 竹子 Bamboo（E=17 GPa，80 MPa）</option>
+          <option value="concrete">🧱 混凝土 Concrete（E=30 GPa，抗壓 25 MPa／抗拉約 2 MPa）</option>
         </select>
       </div>
       <!-- 載重設定 -->
@@ -102,7 +102,7 @@
           <input id="g-load" type="number" value="100" min="10" max="500" step="10"
             style="width:90px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--border);font-size:13px">
         </div>
-        <button class="btn btn-primary" id="g-solve-btn" style="margin-top:0;padding:8px 18px;font-size:14px">▶ 求解 FEM</button>
+        <button class="btn btn-primary" id="g-solve-btn" style="margin-top:0;padding:8px 18px;font-size:14px">▶ 計算受力</button>
       </div>
 
       <!-- FEM Canvas + Panel -->
@@ -111,18 +111,18 @@
           <canvas id="guided-canvas" width="600" height="360"></canvas>
           <div class="collapse-overlay" id="guided-collapse-overlay"></div>
           <div id="guided-canvas-hint" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#94a3b8;font-size:14px;font-weight:600;pointer-events:none">
-            點擊「求解 FEM」顯示桁架
+            按「計算受力」顯示桁架
           </div>
         </div>
         <div class="fem-panel">
-          <h4>📊 FEM 分析結果</h4>
-          <div id="fem-results" style="color:var(--text-muted);font-size:13px">求解後顯示</div>
+          <h4>📊 受力分析結果</h4>
+          <div id="fem-results" style="color:var(--text-muted);font-size:13px">計算後顯示</div>
           <div class="fem-legend" style="margin-top:14px">
             <span><span class="dot" style="background:#dc2626"></span>張力</span>
             <span><span class="dot" style="background:#2563eb"></span>壓力</span>
             <span><span class="dot" style="background:#94a3b8"></span>零力</span>
-            <span><span class="dot" style="background:#f97316"></span>危險(SF&lt;1.5)</span>
-            <span><span class="dot" style="background:#ca8a04"></span>偏低(SF&lt;2)</span>
+            <span><span class="dot" style="background:#f97316"></span>危險（SF&lt;1.5）</span>
+            <span><span class="dot" style="background:#ca8a04"></span>偏低（SF&lt;2）</span>
           </div>
           <div style="margin-top:16px">
             <button class="btn" id="g-collapse-btn" style="width:100%;background:#dc2626;color:#fff;opacity:.4;pointer-events:none;font-size:13px">
@@ -159,7 +159,7 @@
           <option value="wood">木材</option>
           <option value="bamboo">竹子</option>
         </select>
-        <button class="btn btn-primary" id="adv-solve-btn" style="font-size:13px;padding:8px 18px;margin-left:4px">▶ FEM 求解</button>
+        <button class="btn btn-primary" id="adv-solve-btn" style="font-size:13px;padding:8px 18px;margin-left:4px">▶ 計算受力</button>
       </div>
 
       <!-- Canvas -->
@@ -205,10 +205,10 @@
 <!-- Matter.js CDN（崩塌動畫） -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
 <script src="../../js/main.js"></script><script src="../../js/sheet-config.js?v=1"></script><script src="../../js/sheet-log.js?v=1"></script>
-<script src="../../js/sources.js?v=5"></script>
+<script src="../../js/sources.js?v=6"></script>
 <script src="../../js/audio.js"></script>
-<script src="../js/solver.js?v=6"></script>
-<script src="../js/module3.js?v=10"></script>
-<script src="../../js/lesson-videos.js?v=1" data-page="structure/pages/module3.html"></script>
+<script src="../js/solver.js?v=7"></script>
+<script src="../js/module3.js?v=11"></script>
+<script src="../../js/lesson-videos.js?v=2" data-page="structure/pages/module3.html"></script>
 </body>
 </html>

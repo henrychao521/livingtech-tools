@@ -12,12 +12,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>橋梁工程師實驗室 ｜ 生活科技互動教學平台</title>
+<meta name="description" content="從認識桁架橋、選材料、算安全係數，到設計自己的橋，看每根橋桿受的是拉力還是壓力。">
+<!-- 分享用 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="生活科技互動教學平台">
+<meta property="og:title" content="橋梁工程師實驗室 ｜ 生活科技互動教學平台">
+<meta property="og:description" content="從認識桁架橋、選材料、算安全係數，到設計自己的橋，看每根橋桿受的是拉力還是壓力。">
+<meta property="og:url" content="https://henrychao521.github.io/livingtech-tools/structure/">
+<meta property="og:image" content="https://henrychao521.github.io/livingtech-tools/assets/og/structure.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /分享用 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/svg-effects.css">
-<link rel="stylesheet" href="css/structure.css?v=dialog1">
+<link rel="stylesheet" href="css/structure.css?v=3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏗️%3C/text%3E%3C/svg%3E">
 </head>
 <body data-tool="structure" class="home structure-theme">
@@ -75,7 +87,7 @@
   <section class="hero">
     <div class="hero-text">
       <span class="badge">108 課綱・結構與力學 ｜ 國中生活科技</span>
-      <h2>用真實 FEM 力學，<br>看懂每根橋桿的故事</h2>
+      <h2>算出真實受力，<br>看懂每根橋桿的故事</h2>
       <p>從認識桁架橋、選材料、算安全係數，到動手設計自己的橋——每根桿件有數學根據可查，<br>每次崩塌都有物理原因可學。</p>
       <div class="hero-cta">
         <a href="pages/module1.html" class="btn btn-primary">開始學習 →</a>
@@ -169,7 +181,7 @@
         <div class="card-num">03</div>
         <div class="card-icon">🏗️</div>
         <h4>橋梁設計實驗室 ★</h4>
-        <p>基礎模式：5 種橋型 FEM 三色桿件＋崩塌動畫；進階挑戰：自由畫節點桿件。</p>
+        <p>基礎模式：5 種橋型，用顏色看桿件受拉或受壓，還有崩塌動畫；進階挑戰：自己畫節點與桿件。</p>
         <span class="card-tag">核心・30 分鐘</span>
       </a>
       <a class="card card-4" href="pages/module4.html">
@@ -200,8 +212,8 @@
   <section class="about">
     <h3 class="section-title">橋梁為什麼是學結構的最佳教材？</h3>
     <div class="reason-grid">
-      <div class="reason"><span>📐</span><h4>力可視化</h4><p>FEM 計算讓每根桿件的張力（紅）或壓力（藍）直接顯示，學生看到就懂。</p></div>
-      <div class="reason"><span>💥</span><h4>失效有視覺</h4><p>Matter.js 崩塌動畫：超出安全係數的桿件「斷開」，橋段落入水中，衝擊感超強。</p></div>
+      <div class="reason"><span>📐</span><h4>力的視覺化</h4><p>算出每根桿件的受力，張力畫紅色、壓力畫藍色，一看就懂。</p></div>
+      <div class="reason"><span>💥</span><h4>失效有視覺</h4><p>崩塌動畫：超出安全係數的桿件「斷開」，橋段落入水中，衝擊感超強。</p></div>
       <div class="reason"><span>🧑‍💻</span><h4>真實工程計算</h4><p>直接剛度法（DSM）求解器，每個數字都有工程根據，不是「玩遊戲」。</p></div>
       <div class="reason"><span>🏆</span><h4>競賽前模擬</h4><p>紙橋負重賽前先在電腦測試設計，找到最輕量又最強的桁架型態。</p></div>
     </div>
@@ -209,7 +221,7 @@
 </main>
 
 <script src="../js/main.js"></script><script src="../js/sheet-config.js?v=1"></script><script src="../js/sheet-log.js?v=1"></script>
-<script src="../js/sources.js?v=5"></script>
+<script src="../js/sources.js?v=6"></script>
 <script src="../js/audio.js"></script>
 <script>
 // 年級系統

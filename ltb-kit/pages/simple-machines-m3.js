@@ -13,8 +13,8 @@
   out.style.cssText = 'margin-top:8px;padding:10px 12px;border-radius:10px;background:#f4f1ea;font-size:14px;line-height:1.7';
   sec.appendChild(out);
   panel.parentNode.insertBefore(sec, panel.nextSibling);
-  import('../../ltb-3d/viewer.js').then(function (V) {
-    return V.mount(host, 'lever', { height: 260, view: [0.15, 0.35, 1.2] });
+  import('../../ltb-3d/viewer.js?v=8').then(function (V) {
+    return V.mount(host, 'lever', { height: innerWidth > 700 ? 360 : 260, view: [0.15, 0.35, 1.2] });
   }).then(function (v) {
     if (!v) return;
     function show() {
