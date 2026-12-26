@@ -25,7 +25,7 @@ function renderAnim(type) {
       <text x="200" y="210" text-anchor="middle" font-size="11" fill="#444">護目鏡、口罩、綁頭髮，禁戴手套</text>
     </svg>`,
     install: `<svg viewBox="0 0 400 220" style="width:90%;max-width:380px">
-      <g transform="translate(200,110)">
+      <g transform="translate(200,80)">
         <rect x="-30" y="-30" width="60" height="60" rx="3" fill="#9ca3af"/>
         <circle cx="-20" cy="-22" r="4" fill="#0f172a"/>
         <circle cx="20" cy="-22" r="4" fill="#0f172a"/>
@@ -39,7 +39,7 @@ function renderAnim(type) {
           <circle cx="32" cy="0" r="4" fill="#fbbf24"/>
         </g>
       </g>
-      <text x="200" y="200" text-anchor="middle" font-size="11" fill="#444">三個鑰匙孔各鎖一次，鎖完搖一搖</text>
+      <text x="200" y="208" text-anchor="middle" font-size="12" fill="#444">三個鑰匙孔各鎖一次，鎖完搖一搖</text>
     </svg>`,
     key: `<svg viewBox="0 0 400 220" style="width:90%;max-width:380px">
       <g transform="translate(200,110)">
