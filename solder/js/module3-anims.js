@@ -142,7 +142,7 @@
     <path d="${SMALL}" fill="url(#m3Sn)"><animate attributeName="d" values="${SMALL};${SMALL};${FULL};${FULL}" keyTimes="0;.25;.8;1" dur="3.2s" repeatCount="indefinite"/></path>
     ${iron()}
     <g><animateTransform attributeName="transform" type="translate" values="30,-30;0,0;-2,2;-2,2" keyTimes="0;.25;.8;1" dur="3.2s" repeatCount="indefinite"/>${wire(204.8, 144.2)}</g>
-    ${tag(262, 92, 392, 64, '焊錫絲（從對側送）', 'end')}
+    ${tag(248, 108, 392, 122, '焊錫絲（從對側送）', 'end')}
     ${tag(130, 80, 40, 60, '烙鐵頭', 'start')}
     <text x="200" y="232" text-anchor="middle" font-size="12" fill="#334155" ${F}>錫絲碰焊墊與元件腳，不是碰烙鐵頭</text>
     ${seq(1)}`, '焊錫絲從烙鐵對側送到焊墊與元件腳上');
